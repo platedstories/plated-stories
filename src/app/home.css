@@ -43,7 +43,11 @@
 }
 
 .featured-work .featured-work-header-content .featured-work-header-copy {
-  width: 50%;
+  width: min(100%, 45rem);
+}
+
+.featured-work .featured-work-header-content .featured-work-header-copy p {
+  text-wrap: balance;
 }
 
 .client-reviews-header-container {

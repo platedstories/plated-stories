@@ -72,9 +72,10 @@ const Page = () => {
             <div className="featured-work-header-copy">
               <Copy animateOnScroll={true} delay={0.25}>
                 <p className="lg">
-                  A look at the brands we&rsquo;ve helped grow - content
-                  built on storytelling, strategy and premium production across
-                  food, hospitality and lifestyle.
+                  A collection of stories we&rsquo;ve brought to life. From
+                  concept to creation, every project reflects our approach to
+                  creative thinking, thoughtful storytelling and quality
+                  production.
                 </p>
               </Copy>
             </div>
