@@ -3,6 +3,7 @@ import { cafeTohSections } from "@/lib/cafe-toh-media";
 import { dineAndDiscoverSections } from "@/lib/dine-and-discover-media";
 import { hiveCafeSections } from "@/lib/hive-cafe-media";
 import { homeBakersSections } from "@/lib/home-bakers-media";
+import { maisonFauxSections } from "@/lib/maison-faux-media";
 import { mediaFromSections } from "@/components/CaseStudy/media";
 
 // The three niches we shoot for, and the client projects under each.
@@ -58,7 +59,15 @@ const categoriesData = [
       { name: "Hive Cafe", ...mediaFromSections(hiveCafeSections) },
       { name: "Home Bakers", ...mediaFromSections(homeBakersSections) },
       { name: "Love & Flour", images: previews(19) },
-      { name: "Maison Faux", images: previews(22) },
+      {
+        name: "Maison Faux",
+        ...mediaFromSections(maisonFauxSections),
+        // Reels only, no stills - so the cards and the /work preview (which
+        // shows stills) use a frame from each reel instead.
+        images: mediaFromSections(maisonFauxSections).videos.map(
+          (src) => `${src.split("?")[0]}/ik-thumbnail.jpg`
+        ),
+      },
     ],
   },
   {
