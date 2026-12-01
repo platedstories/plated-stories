@@ -1,272 +1,128 @@
 "use client";
 import "./contact.css";
-import { optimizeImageUrl } from "@/lib/media-delivery";
-import { useEffect, useRef } from "react";
-import Button from "@/components/Button/Button";
+import { useRef } from "react";
+import gsap from "gsap";
+import { useGSAP } from "@gsap/react";
 import Copy from "@/components/Copy/Copy";
+import OptimizedVideo from "@/components/OptimizedVideo/OptimizedVideo";
+import { maisonFauxSections } from "@/lib/maison-faux-media";
+import ContactForm from "./ContactForm";
+
+gsap.registerPlugin(useGSAP);
+
+const EMAIL = "hi@platedstories.com";
+
+const LEAD = `Tell us about your brand and what you want people to feel when they see it. We'll come back with a couple of questions and a time for a short call.`;
+
+// The studio's details, ruled off under the intro - the same label-over-value
+// pairing the case-study pages use for Client / Category / Services.
+const DETAILS = [
+  { label: "Services", value: "Content Curation, Creative Direction, Shooting & Editing" },
+  { label: "Base", value: "Mumbai, India" },
+  { label: "Email", value: EMAIL, href: `mailto:${EMAIL}` },
+  { label: "Instagram", value: "@platedstories", href: "https://www.instagram.com/platedstories" },
+];
+
+// A reel from the work beside the form - the page shows the craft rather
+// than describing it.
+const REEL = maisonFauxSections[0].media[0];
 
 const Page = () => {
-  const screensaverRef = useRef(null);
-  const animationIdRef = useRef(null);
-  const containerRef = useRef(null);
+  const pageRef = useRef(null);
 
-  useEffect(() => {
-    const container = containerRef.current;
-    if (!container) return;
-
-    const existingScreensavers = container.querySelectorAll(".screensaver");
-    existingScreensavers.forEach((el) => {
-      if (el && el.parentNode) {
-        el.parentNode.removeChild(el);
-      }
-    });
-
-    const config = {
-      speed: 3,
-      imageCount: 10,
-      size: 300,
-      changeDirectionDelay: 20,
-      edgeOffset: -40,
-    };
-
-    let isDesktop = window.innerWidth >= 1000;
-    let screensaverElement = null;
-
-    const preloadedImages = [];
-    const preloadImages = () => {
-      return new Promise((resolve) => {
-        let loadedCount = 0;
-
-        for (let i = 1; i <= config.imageCount; i++) {
-          const img = new Image();
-          img.onload = () => {
-            loadedCount++;
-            if (loadedCount === config.imageCount) {
-              resolve();
-            }
-          };
-          img.src = optimizeImageUrl(`/objects/obj-${i}.png`, 384);
-          preloadedImages.push(img);
-        }
+  useGSAP(
+    () => {
+      gsap.from(".contact-card, .contact-reel", {
+        y: 60,
+        opacity: 0,
+        duration: 1.1,
+        stagger: 0.12,
+        delay: 0.6,
+        ease: "power3.out",
       });
-    };
-
-    const stopAnimation = () => {
-      if (animationIdRef.current) {
-        cancelAnimationFrame(animationIdRef.current);
-        animationIdRef.current = null;
-      }
-
-      if (screensaverElement && screensaverElement.parentNode) {
-        screensaverElement.parentNode.removeChild(screensaverElement);
-        screensaverElement = null;
-      }
-
-      if (screensaverRef.current && screensaverRef.current.parentNode) {
-        screensaverRef.current.parentNode.removeChild(screensaverRef.current);
-        screensaverRef.current = null;
-      }
-
-      const leftoverScreensavers =
-        container?.querySelectorAll(".screensaver") || [];
-      leftoverScreensavers.forEach((el) => {
-        if (el && el.parentNode) {
-          el.parentNode.removeChild(el);
-        }
-      });
-    };
-
-    const startAnimation = async () => {
-      if (!isDesktop) return;
-
-      stopAnimation();
-
-      await preloadImages();
-
-      stopAnimation();
-
-      screensaverElement = document.createElement("div");
-      screensaverElement.classList.add("screensaver");
-      screensaverElement.setAttribute("data-timestamp", Date.now().toString());
-      container.appendChild(screensaverElement);
-      screensaverRef.current = screensaverElement;
-
-      const containerRect = container.getBoundingClientRect();
-      let posX = containerRect.width / 2 - config.size / 2;
-      let posY = containerRect.height / 2 - config.size / 2;
-
-      let velX = (Math.random() > 0.5 ? 1 : -1) * config.speed;
-      let velY = (Math.random() > 0.5 ? 1 : -1) * config.speed;
-
-      let currentImageIndex = 1;
-
-      screensaverElement.style.width = `${config.size}px`;
-      screensaverElement.style.height = `${config.size}px`;
-      screensaverElement.style.backgroundImage = `url(${optimizeImageUrl(`/objects/obj-${currentImageIndex}.png`, 384)})`;
-      screensaverElement.style.left = `${posX}px`;
-      screensaverElement.style.top = `${posY}px`;
-
-      const changeImage = () => {
-        currentImageIndex = (currentImageIndex % config.imageCount) + 1;
-        screensaverElement.style.backgroundImage = `url(${optimizeImageUrl(`/objects/obj-${currentImageIndex}.png`, 384)})`;
-      };
-
-      let canChangeDirection = true;
-
-      const animate = () => {
-        if (
-          !screensaverElement ||
-          !screensaverElement.parentNode ||
-          !isDesktop ||
-          (container &&
-            container.getElementsByClassName("screensaver").length > 1)
-        ) {
-          stopAnimation();
-          return;
-        }
-
-        const containerRect = container.getBoundingClientRect();
-
-        posX += velX;
-        posY += velY;
-
-        const leftEdge = config.edgeOffset;
-        const rightEdge =
-          containerRect.width - config.size + Math.abs(config.edgeOffset);
-        const topEdge = config.edgeOffset;
-        const bottomEdge =
-          containerRect.height - config.size + Math.abs(config.edgeOffset);
-
-        if (posX <= leftEdge || posX >= rightEdge) {
-          if (canChangeDirection) {
-            velX = -velX;
-            changeImage();
-            posX = posX <= leftEdge ? leftEdge : rightEdge;
-
-            canChangeDirection = false;
-            setTimeout(() => {
-              canChangeDirection = true;
-            }, config.changeDirectionDelay);
-          }
-        }
-
-        if (posY <= topEdge || posY >= bottomEdge) {
-          if (canChangeDirection) {
-            velY = -velY;
-            changeImage();
-            posY = posY <= topEdge ? topEdge : bottomEdge;
-
-            canChangeDirection = false;
-            setTimeout(() => {
-              canChangeDirection = true;
-            }, config.changeDirectionDelay);
-          }
-        }
-
-        screensaverElement.style.left = `${posX}px`;
-        screensaverElement.style.top = `${posY}px`;
-
-        animationIdRef.current = requestAnimationFrame(animate);
-      };
-
-      animationIdRef.current = requestAnimationFrame(animate);
-    };
-
-    const handleResize = () => {
-      const wasDesktop = isDesktop;
-      isDesktop = window.innerWidth >= 1000;
-
-      if (isDesktop && !wasDesktop) {
-        startAnimation();
-      } else if (!isDesktop && wasDesktop) {
-        stopAnimation();
-      }
-    };
-
-    window.addEventListener("resize", handleResize);
-
-    if (isDesktop) {
-      startAnimation();
-    }
-
-    return () => {
-      stopAnimation();
-      window.removeEventListener("resize", handleResize);
-    };
-  }, []);
+    },
+    { scope: pageRef }
+  );
 
   return (
-    <section className="contact screensaver-container" ref={containerRef}>
-      <div className="contact-copy">
-        <div className="contact-col">
-          <Copy delay={0.8}>
-            <h2>Let&rsquo;s craft a story people can taste</h2>
+    <section className="contact" ref={pageRef}>
+      <div className="container contact-inner">
+        {/* ------------------------------------------------------ intro */}
+        <div className="contact-intro">
+          <Copy delay={0.5}>
+            <p className="sm contact-eyebrow">Contact</p>
           </Copy>
+
+          <Copy delay={0.6}>
+            <h1 className="contact-title">
+              {"Let's craft a story people can "}
+              <span className="contact-accent">taste</span>
+            </h1>
+          </Copy>
+
+          <Copy delay={0.75}>
+            <p className="contact-lead">{LEAD}</p>
+          </Copy>
+
+          <div className="contact-details">
+            {DETAILS.map((item) => (
+              <div className="contact-detail" key={item.label}>
+                <p className="sm">{item.label}</p>
+                {item.href ? (
+                  <a
+                    className="contact-detail-value"
+                    href={item.href}
+                    {...(item.href.startsWith("http")
+                      ? { target: "_blank", rel: "noopener noreferrer" }
+                      : {})}
+                  >
+                    {item.value}
+                  </a>
+                ) : (
+                  <p className="contact-detail-value">{item.value}</p>
+                )}
+              </div>
+            ))}
+          </div>
+
+          <div className="contact-reel" aria-hidden="true">
+            <OptimizedVideo
+              src={REEL}
+              width={960}
+              autoPlay
+              muted
+              loop
+              playsInline
+            />
+          </div>
         </div>
 
-        <div className="contact-col">
-          <div className="contact-group">
-            <Copy delay={0.8}>
-              <p className="sm">Services</p>
-              <p>Content Curation</p>
-              <p>Creative Direction</p>
-              <p>Shooting &amp; Editing</p>
-            </Copy>
-          </div>
-
-          <div className="contact-group">
-            <Copy delay={1.2}>
-              <p className="sm">Base</p>
-              <p>Mumbai, India</p>
-            </Copy>
-          </div>
-
-          <div className="contact-mail">
-            <Button delay={1.3} href="/">
-              hi@platedstories.com
-            </Button>
-          </div>
-
-          <div className="contact-group">
-            <Copy delay={1.4}>
-              <p className="sm">Credits</p>
-              <p>Created by Blue Moon Creatives</p>
-              <p>Edition 2026</p>
-            </Copy>
-          </div>
+        {/* ------------------------------------------------------- form */}
+        <div className="contact-card">
+          <ContactForm />
         </div>
       </div>
 
+      {/* ----------------------------------------------------- footer */}
       <div className="contact-footer">
         <div className="container">
-          <Copy delay={1.6} animateOnScroll={false}>
-            <p className="sm">Crafted with Care</p>
-          </Copy>
+          <p className="sm">Crafted with Care</p>
 
           <div className="contact-socials">
-            <Copy delay={1.7} animateOnScroll={false}>
-              <a
-                className="sm"
-                href="https://www.instagram.com/platedstories"
-                target="_blank"
-              >
-                Instagram
-              </a>
-            </Copy>
-
-            <Copy delay={1.8} animateOnScroll={false}>
-              <a
-                className="sm"
-                href="mailto:hi@platedstories.com"
-                target="_blank"
-              >
-                Email
-              </a>
-            </Copy>
+            <a
+              className="sm"
+              href="https://www.instagram.com/platedstories"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Instagram
+            </a>
+            <a className="sm" href={`mailto:${EMAIL}`}>
+              Email
+            </a>
           </div>
-          <Copy delay={2} animateOnScroll={false}>
-            <p className="sm">&copy; Plated Stories</p>
-          </Copy>
+
+          <p className="sm">&copy; Plated Stories</p>
         </div>
       </div>
     </section>

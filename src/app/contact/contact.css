@@ -1,56 +1,331 @@
+/* Contact - the intro and the studio's details on the left, the form on the
+   right. Built from the site's own vocabulary rather than a generic form
+   kit: hairline rules, mono uppercase labels, the display face for titles,
+   ink on paper with the orange accent for what is selected or active. */
+
 .contact {
   position: relative;
   width: 100%;
-  height: 100svh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background-color: var(--base-100);
-  color: var(--base-400);
-  overflow: hidden;
-}
-
-.contact .screensaver {
-  position: absolute;
-  background-size: cover;
-  background-position: center;
-  pointer-events: none;
-  z-index: 0;
-}
-
-.contact .contact-copy {
-  width: 75%;
-  max-width: 2000px;
-  display: flex;
-  padding: 0 2rem;
-  gap: 2rem;
-}
-
-.contact .contact-copy .contact-col:nth-child(1) {
-  flex: 3;
-}
-
-.contact .contact-copy .contact-col:nth-child(2) {
-  flex: 2;
+  min-height: 100svh;
   display: flex;
   flex-direction: column;
-  gap: 2rem;
+  background-color: var(--base-100);
+  color: var(--base-400);
 }
 
-.contact .contact-copy .contact-col h2 {
-  width: 65%;
+.contact .contact-inner {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 36rem);
+  gap: clamp(2.5rem, 6vw, 7rem);
+  align-items: start;
+  /* Clears the fixed header. */
+  padding-top: clamp(7rem, 14vh, 10rem);
+  padding-bottom: clamp(3rem, 8vh, 6rem);
 }
 
-.contact .contact-copy p.sm {
-  margin-bottom: 0.6rem;
+.contact .contact-accent {
+  color: var(--base-500);
 }
 
-.contact .contact-footer {
-  position: absolute;
-  bottom: 0;
-  left: 0;
+/* ----------------------------------------------------------------- intro */
+
+.contact .contact-intro {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.contact .contact-title {
+  font-size: clamp(3rem, 7vw, 8rem);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.contact .contact-lead {
+  max-width: 34rem;
+  font-size: clamp(1.05rem, 1.35vw, 1.35rem);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.contact .contact-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.75rem 2rem;
+  margin-top: 1rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--base-400);
+  max-width: 40rem;
+}
+
+.contact .contact-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.contact .contact-detail-value {
+  font-family: var(--font-primary);
+  font-size: 1.05rem;
+  line-height: 1.35;
+  color: var(--base-400);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.contact a.contact-detail-value {
+  background-image: linear-gradient(var(--base-500), var(--base-500));
+  background-size: 0 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 300ms ease, color 300ms ease;
+}
+
+.contact a.contact-detail-value:hover {
+  color: var(--base-500);
+  background-size: 100% 1px;
+}
+
+/* The reel leans like the tiles in the case-study heroes. */
+.contact .contact-reel {
+  width: min(100%, 22rem);
+  aspect-ratio: 4 / 5;
+  margin-top: 1.5rem;
+  border: 1px solid var(--base-400);
+  border-radius: 0.35rem;
+  overflow: hidden;
+  background-color: var(--base-400);
+  transform: rotate(-1.6deg);
+}
+
+.contact .contact-reel video {
+  display: block;
   width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
+
+/* ------------------------------------------------------------------ form */
+
+/* The card stays in view while the intro scrolls past it. */
+.contact .contact-card {
+  position: sticky;
+  top: 6.5rem;
+  background-color: var(--base-100);
+  border: 1px solid var(--base-400);
+  border-radius: 0.5rem;
+  padding: clamp(1.5rem, 2.5vw, 2.5rem);
+}
+
+.contact .contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.contact .contact-form-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--base-400);
+}
+
+.contact .contact-form-title {
+  font-size: clamp(2rem, 3.2vw, 3.25rem);
+  letter-spacing: -0.02em;
+}
+
+.contact .contact-form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.75rem 1.5rem;
+}
+
+.contact .contact-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+  border: none;
+}
+
+/* Labels and legends are spans, which globals.css does not give the mono
+   `.sm` treatment - spell it out. */
+.contact .contact-label {
+  font-family: var(--font-primary);
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: 0.1rem;
+  color: var(--base-400);
+  padding: 0;
+}
+
+.contact fieldset.contact-field .contact-label {
+  margin-bottom: 0.75rem;
+}
+
+/* Ruled fields: a single hairline that turns orange on focus - no boxes. */
+.contact .contact-field input,
+.contact .contact-field textarea {
+  width: 100%;
+  padding: 0.6rem 0;
+  font-family: var(--font-primary);
+  font-size: 1.1rem;
+  color: var(--base-400);
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--base-400);
+  border-radius: 0;
+  outline: none;
+  transition: border-color 250ms ease;
+}
+
+.contact .contact-field textarea {
+  resize: vertical;
+  min-height: 6.5rem;
+  line-height: 1.45;
+}
+
+.contact .contact-field input::placeholder,
+.contact .contact-field textarea::placeholder {
+  color: var(--base-400);
+  opacity: 0.4;
+}
+
+.contact .contact-field input:focus,
+.contact .contact-field textarea:focus {
+  border-bottom-color: var(--base-500);
+  box-shadow: 0 1px 0 0 var(--base-500);
+}
+
+/* Choice pills: the niches and services as toggles rather than a dropdown. */
+.contact .contact-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.contact .contact-pill {
+  position: relative;
+  cursor: pointer;
+}
+
+.contact .contact-pill input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.contact .contact-pill span {
+  display: inline-block;
+  padding: 0.55rem 0.95rem;
+  border: 1px solid var(--base-400);
+  border-radius: 2rem;
+  font-family: var(--font-primary);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.06rem;
+  text-transform: uppercase;
+  line-height: 1;
+  color: var(--base-400);
+  transition: background-color 200ms ease, color 200ms ease,
+    border-color 200ms ease;
+}
+
+.contact .contact-pill:hover span {
+  border-color: var(--base-500);
+  color: var(--base-500);
+}
+
+.contact .contact-pill.is-on span {
+  background-color: var(--base-400);
+  border-color: var(--base-400);
+  color: var(--base-100);
+}
+
+.contact .contact-pill input:focus-visible + span {
+  outline: 2px solid var(--base-500);
+  outline-offset: 2px;
+}
+
+.contact .contact-form-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--base-400);
+}
+
+.contact .contact-form-note {
+  font-size: 0.95rem;
+  line-height: 1.45;
+  max-width: 22rem;
+}
+
+/* The submit is the site's own text-and-bolt button, as a real <button>. */
+.contact .contact-submit {
+  flex-shrink: 0;
+  padding: 0.5rem 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.contact .contact-submit .button-label {
+  font-size: 1.1rem;
+}
+
+.contact .contact-submit:disabled {
+  opacity: 0.5;
+  cursor: progress;
+}
+
+/* Spam trap - off-screen rather than display:none, which some bots skip. */
+.contact .contact-honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.contact .contact-error {
+  font-size: 0.95rem;
+  color: var(--base-500);
+}
+
+/* Sent state. */
+.contact .contact-form--sent {
+  min-height: 24rem;
+  justify-content: center;
+}
+
+.contact .contact-form-reset {
+  align-self: flex-start;
+  padding: 0;
+  background: none;
+  border: none;
+  border-bottom: 1px solid var(--base-400);
+  font-family: var(--font-primary);
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.1rem;
+  color: var(--base-400);
+  cursor: pointer;
+}
+
+.contact .contact-form-reset:hover {
+  color: var(--base-500);
+  border-color: var(--base-500);
+}
+
+/* ---------------------------------------------------------------- footer */
 
 .contact .contact-footer .container {
   display: flex;
@@ -64,39 +339,56 @@
   gap: 2rem;
 }
 
+/* ------------------------------------------------------------ responsive */
+
 @media (max-width: 1000px) {
-  .contact {
-    height: 100%;
-    min-height: 150svh;
-    padding: 8rem 0;
+  .contact .contact-inner {
+    grid-template-columns: 1fr;
+    padding-top: 7rem;
   }
 
-  .contact .contact-copy {
-    flex-direction: column;
-    width: 100%;
-    gap: 4rem;
-    padding: 1.25rem;
-  }
-
-  .contact .contact-copy .contact-col h2 {
-    width: 90%;
+  .contact .contact-title {
     font-size: 3rem;
+    letter-spacing: 0 !important;
   }
 
-  .contact .contact-footer {
-    padding-bottom: 4rem;
+  /* On a phone the reel would push the form a screen further down. */
+  .contact .contact-reel {
+    display: none;
+  }
+
+  .contact .contact-card {
+    position: static;
   }
 
   .contact .contact-footer .container {
     flex-direction: column;
-    justify-content: flex-start;
     align-items: flex-start;
     gap: 0.5rem;
     padding: 1.25rem;
+    padding-bottom: 3rem;
   }
 
   .contact .contact-footer .contact-socials {
     flex-direction: column;
     gap: 0.5rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .contact .contact-form-row,
+  .contact .contact-details {
+    grid-template-columns: 1fr;
+  }
+
+  .contact .contact-form-foot {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact .contact-reel {
+    transform: none;
   }
 }
