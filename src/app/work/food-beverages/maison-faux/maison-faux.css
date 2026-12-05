@@ -42,11 +42,11 @@
   font-size: clamp(3rem, 11vw, 12rem);
 }
 
-/* All six reels in a row - the same tile the chapters below are built
+/* All five reels in a row - the same tile the chapters below are built
    from, so the hero opens in the page's own vocabulary. */
 .mf-case .mf-hero-strip {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: clamp(0.6rem, 1vw, 1rem);
   pointer-events: none;
 }
@@ -190,14 +190,13 @@
 /* ------------------------------------------------------------ responsive */
 
 @media (max-width: 1000px) {
-  /* Six tiles are postage stamps on a phone - show three. */
+  /* Five tiles are postage stamps on a phone - show three. */
   .mf-case .mf-hero-strip {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .mf-case .mf-hero-tile--4,
-  .mf-case .mf-hero-tile--5,
-  .mf-case .mf-hero-tile--6 {
+  .mf-case .mf-hero-tile--5 {
     display: none;
   }
 

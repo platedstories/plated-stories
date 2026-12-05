@@ -48,7 +48,7 @@ const SECTIONS = maisonFauxSections;
 const HERO_FRAMES = [
   ...SECTIONS.flatMap((item) => item.media.slice(0, 1)),
   ...SECTIONS.flatMap((item) => item.media.slice(1)),
-].slice(0, 6);
+].slice(0, 5);
 
 const MaisonFaux = ({ name, next }) => {
   const pageRef = useRef(null);
