@@ -89,10 +89,23 @@
 .client-reviews-header-container
   .client-reviews-header-content
   .client-reviews-header-copy {
-  width: 50%;
+  width: min(100%, 45rem);
 }
 
 @media (max-width: 1000px) {
+  .featured-work {
+    padding: 4rem 0 2.5rem;
+  }
+
+  .featured-work .featured-work-header-content,
+  .client-reviews-header-container .client-reviews-header-content {
+    gap: 2.5rem;
+  }
+
+  .client-reviews-header-container {
+    padding: 2rem 0 1.5rem;
+  }
+
   .featured-work .featured-work-header,
   .featured-work .featured-work-header-content,
   .featured-work .featured-work-header-content .featured-work-header-copy,
@@ -102,9 +115,5 @@
     .client-reviews-header-content
     .client-reviews-header-copy {
     width: 100%;
-  }
-
-  .featured-work-list .row {
-    flex-direction: column;
   }
 }

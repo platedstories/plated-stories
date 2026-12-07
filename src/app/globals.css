@@ -156,6 +156,10 @@ p.cap {
     letter-spacing: 0 !important;
   }
 
+  p {
+    font-size: 1.05rem;
+  }
+
   p.lg {
     font-size: 1.125rem;
   }

@@ -75,12 +75,13 @@
 
 @media (max-width: 1000px) {
   .spotlight .marquees {
-    height: 100svh;
+    height: auto;
+    padding: 3.5rem 0;
   }
 
   .spotlight .marquee-container {
-    width: 250%;
-    height: 150px;
+    width: 240%;
+    height: clamp(130px, 22vw, 190px);
   }
 
   .spotlight #marquee-2 .marquee,
@@ -88,7 +89,13 @@
     transform: translate3d(-35%, -50%, 0);
   }
 
+  .spotlight .marquee-img-item.marquee-text-item {
+    flex: 0 0 auto;
+    padding: 0 0.75rem;
+  }
+
   .spotlight .marquee-img-item h1 {
-    font-size: 2.5rem;
+    font-size: clamp(1.75rem, 6.5vw, 3.25rem);
+    letter-spacing: -0.02em !important;
   }
 }

@@ -584,4 +584,15 @@
   .case-study .cs-gallery {
     column-count: 1;
   }
+
+  .case-study .cs-contents-list a,
+  .case-study .cs-contents-list li > span {
+    grid-template-columns: 2rem minmax(0, 1fr) auto;
+    gap: 0.5rem;
+  }
+
+  .cs-lightbox-bar {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
 }

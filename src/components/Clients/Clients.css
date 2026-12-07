@@ -263,6 +263,11 @@
 }
 
 @media (max-width: 600px) {
+  .home-clients {
+    --hc-pad: 1.25rem;
+    --hc-head: 5.5rem;
+  }
+
   .home-clients-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

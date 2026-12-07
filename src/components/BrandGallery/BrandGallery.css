@@ -54,6 +54,9 @@
 
 .brand-gallery-item-label p.sm {
   white-space: nowrap;
+  font-size: clamp(0.68rem, 0.78vw, 0.85rem);
+  letter-spacing: clamp(0.03rem, 0.08vw, 0.1rem);
+  overflow-wrap: break-word;
 }
 
 /* --- Placement: matches the reference composition ---------------------- */
@@ -116,12 +119,12 @@
   }
 
   .brand-gallery-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     grid-template-rows: none;
     grid-auto-rows: auto;
     aspect-ratio: auto;
     max-height: none;
-    gap: 1rem;
+    gap: 1.25rem 1rem;
   }
 
   .brand-gallery-item {
@@ -134,19 +137,33 @@
     aspect-ratio: 3 / 4;
   }
 
+  .brand-gallery-item-label p.sm {
+    font-size: 0.78rem;
+    letter-spacing: 0.05rem;
+    white-space: normal;
+  }
+
   .brand-gallery-note {
     grid-column: 1 / -1;
     grid-row: auto;
-    padding: 0;
+    padding: 0 0 0.5rem;
   }
 
   /* Full-width column: let the copy wrap naturally. */
   .brand-gallery-note p.lg {
     font-size: 1.125rem;
     white-space: normal;
+    max-width: 40rem;
   }
 
   .brand-gallery-note p.lg br {
     display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .brand-gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
   }
 }

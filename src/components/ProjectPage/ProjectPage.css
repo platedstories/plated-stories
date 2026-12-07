@@ -74,6 +74,14 @@
   transform: scale(0.94);
 }
 
+@media (hover: none) {
+  .sample-project-page .project-video-controls {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+}
+
 @media (max-width: 1000px) {
   .sample-project-page .project-video-controls {
     bottom: 1.25rem;
@@ -177,37 +185,52 @@
 
 @media (max-width: 1000px) {
   .sample-project-page .project-header {
-    padding: 1.25em 1.25em 3em 1.25em;
+    height: auto;
+    min-height: 36svh;
+    padding: 7rem 1.25rem 2.5rem;
+  }
+
+  .sample-project-page .project-banner-img {
+    height: 65svh;
   }
 
   .sample-project-page .project-details {
-    width: 100%;
-    padding: 6em 1.25em;
-    gap: 3em;
+    width: min(100%, 44rem);
+    padding: 4rem 1.25rem 2rem;
+    gap: 2.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .sample-project-page .details {
+    margin-bottom: 2rem;
   }
 
   .sample-project-page h3 {
-    font-size: 2rem;
+    font-size: clamp(1.35rem, 4.5vw, 2rem);
+    line-height: 1.05;
   }
 
   .sample-project-page .project-images {
-    padding: 4em 1.25em;
+    padding: 2.5rem 1.25rem;
   }
 
   .sample-project-page .project-images-container {
     width: 100%;
-    gap: 1.25em;
+    gap: 1.25rem;
   }
 
   .sample-project-page .next-project {
-    padding: 1.25em;
+    height: auto;
+    min-height: 70svh;
+    padding: 3.5rem 1.25rem;
   }
 
   .sample-project-page .next-project-img {
-    width: 75%;
+    width: min(100%, 26rem);
+    height: 320px;
   }
 
   .sample-project-page .project-img {
-    height: 65svh;
+    height: 58svh;
   }
 }

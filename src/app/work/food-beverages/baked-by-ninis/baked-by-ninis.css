@@ -211,14 +211,23 @@
 
 /* ------------------------------------------------------------ responsive */
 
+@media (hover: none) {
+  .bbn-case .bbn-reel-controls {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+}
+
 @media (max-width: 1000px) {
   .bbn-case .bbn-hero {
-    min-height: 88svh;
+    min-height: auto;
+    padding-top: 7.5rem;
     padding-bottom: 2.5rem;
   }
 
   .bbn-case .bbn-hero-meta {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1.5rem;
     padding-top: 2rem;
   }
@@ -238,5 +247,11 @@
   .bbn-case .bbn-chapter-title,
   .bbn-case .bbn-closing-title {
     letter-spacing: -0.02em !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .bbn-case .bbn-hero-meta {
+    grid-template-columns: 1fr;
   }
 }

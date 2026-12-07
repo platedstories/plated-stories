@@ -10,7 +10,7 @@
 }
 
 .cta .cta-copy {
-  width: 70%;
+  width: min(85%, 74rem);
   margin: 0 auto;
   display: flex;
   gap: 2rem;
@@ -29,7 +29,7 @@
 
 .cta .cta-card {
   margin: 0 auto;
-  width: 70%;
+  width: min(85%, 74rem);
   background-color: var(--base-400);
   color: var(--base-100);
   padding: 2rem;
@@ -52,27 +52,48 @@
 }
 
 .cta .cta-card .cta-card-copy .cta-card-col:nth-child(2) p {
-  margin-bottom: 2rem;
+  margin-bottom: 1.5rem;
 }
-.cta .cta-card .cta-card-copy .cta-card-col:nth-child(2) p:nth-child(2) {
-  margin-bottom: 4rem;
+.cta .cta-card .cta-card-copy .cta-card-col:nth-child(2) p:last-child {
+  margin-bottom: 0;
 }
 
 @media (max-width: 1000px) {
+  .cta .container {
+    gap: 2rem;
+    padding-bottom: 4.5rem;
+  }
+
   .cta .cta-copy {
     width: 100%;
     flex-direction: column;
+    padding: 2.5rem 0 1.5rem;
+    gap: 1.25rem;
   }
 
   .cta .cta-card {
     width: 100%;
+    padding: 1.5rem;
   }
 
   .cta .cta-card .cta-card-copy {
     flex-direction: column;
+    gap: 1.5rem;
+  }
+}
+
+@media (min-width: 720px) and (max-width: 1000px) {
+  .cta .cta-copy {
+    flex-direction: row;
+    gap: 2rem;
   }
 
-  .cta .container {
+  .cta .cta-card {
+    padding: 2rem;
+  }
+
+  .cta .cta-card .cta-card-copy {
+    flex-direction: row;
     gap: 2rem;
   }
 }

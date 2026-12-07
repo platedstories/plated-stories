@@ -136,6 +136,27 @@
 /* ------------------------------------------------------------ responsive */
 
 @media (max-width: 1000px) {
+  .hb-case .hb-hero {
+    min-height: auto;
+    padding-top: 7.5rem;
+    padding-bottom: 2.5rem;
+  }
+
+  .hb-case .hb-hero-strip {
+    padding-bottom: 1rem;
+  }
+
+  .hb-case .hb-hero-tile--2,
+  .hb-case .hb-hero-tile--4 {
+    transform: translateY(0.75rem) rotate(1.6deg);
+  }
+
+  .hb-case .hb-brief-inner {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
   /* Five tiles are postage stamps on a phone - show three. */
   .hb-case .hb-hero-strip {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -149,10 +170,6 @@
   .hb-case .hb-hero-meta {
     grid-template-columns: 1fr;
     gap: 1.25rem;
-  }
-
-  .hb-case .hb-brief-inner {
-    grid-template-columns: 1fr;
   }
 }
 

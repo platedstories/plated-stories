@@ -190,20 +190,20 @@
 /* ------------------------------------------------------------ responsive */
 
 @media (max-width: 1000px) {
-  /* Six tiles are postage stamps on a phone - show three. */
+  .mf-case .mf-hero {
+    min-height: auto;
+    padding-top: 7.5rem;
+    padding-bottom: 2.5rem;
+  }
+
   .mf-case .mf-hero-strip {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding-bottom: 1rem;
   }
 
+  .mf-case .mf-hero-tile--2,
   .mf-case .mf-hero-tile--4,
-  .mf-case .mf-hero-tile--5,
   .mf-case .mf-hero-tile--6 {
-    display: none;
-  }
-
-  .mf-case .mf-hero-meta {
-    grid-template-columns: 1fr;
-    gap: 1.25rem;
+    transform: translateY(0.75rem) rotate(1.6deg);
   }
 
   .mf-case .mf-brief-inner {
@@ -234,6 +234,24 @@
   }
 }
 
+@media (max-width: 640px) {
+  /* Six tiles are postage stamps on a phone - show three. */
+  .mf-case .mf-hero-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .mf-case .mf-hero-tile--4,
+  .mf-case .mf-hero-tile--5,
+  .mf-case .mf-hero-tile--6 {
+    display: none;
+  }
+
+  .mf-case .mf-hero-meta {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+}
+
 @media (max-width: 600px) {
   .mf-case .mf-facts {
     grid-template-columns: 1fr;
@@ -244,6 +262,12 @@
      9:16 reel each would run past the screen. */
   .mf-case .mf-split--pair .cs-gallery {
     column-count: 2;
+  }
+}
+
+@media (max-width: 400px) {
+  .mf-case .mf-split--pair .cs-gallery {
+    column-count: 1;
   }
 }
 

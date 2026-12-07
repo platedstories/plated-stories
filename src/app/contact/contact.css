@@ -16,8 +16,8 @@
 .contact .contact-inner {
   flex: 1;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 36rem);
-  gap: clamp(2.5rem, 6vw, 7rem);
+  grid-template-columns: minmax(0, 1fr) minmax(0, min(36rem, 52%));
+  gap: clamp(2rem, 5vw, 7rem);
   align-items: start;
   /* Clears the fixed header. */
   padding-top: clamp(7rem, 14vh, 10rem);
@@ -222,7 +222,8 @@
 
 .contact .contact-pill span {
   display: inline-block;
-  padding: 0.55rem 0.95rem;
+  max-width: 100%;
+  padding: 0.65rem 0.95rem;
   border: 1px solid var(--base-400);
   border-radius: 2rem;
   font-family: var(--font-primary);
@@ -230,7 +231,7 @@
   font-weight: 500;
   letter-spacing: 0.06rem;
   text-transform: uppercase;
-  line-height: 1;
+  line-height: 1.2;
   color: var(--base-400);
   transition: background-color 200ms ease, color 200ms ease,
     border-color 200ms ease;
@@ -348,7 +349,7 @@
   }
 
   .contact .contact-title {
-    font-size: 3rem;
+    font-size: clamp(2.5rem, 9vw, 3.75rem);
     letter-spacing: 0 !important;
   }
 
@@ -366,7 +367,7 @@
     align-items: flex-start;
     gap: 0.5rem;
     padding: 1.25rem;
-    padding-bottom: 3rem;
+    padding-bottom: 5rem;
   }
 
   .contact .contact-footer .contact-socials {

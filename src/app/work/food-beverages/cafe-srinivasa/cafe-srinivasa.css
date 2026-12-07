@@ -66,7 +66,9 @@
   .cs-case .cs-brief-lead .cs-copy {
     max-width: none;
   }
+}
 
+@media (max-width: 640px) {
   .cs-case .cs-meta {
     grid-template-columns: 1fr;
     gap: 1.25rem;

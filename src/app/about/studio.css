@@ -32,7 +32,7 @@
 }
 
 .studio-page .studio-header .container .studio-header-row h1 {
-  font-size: 8vw;
+  font-size: clamp(2.5rem, 8vw, 10rem);
 }
 
 .studio-page .studio-header .studio-brand-text {
@@ -68,9 +68,46 @@
 }
 
 @media (max-width: 1000px) {
-  .studio-page .studio-copy .studio-copy-img,
+  .studio-page .studio-header {
+    height: auto;
+    min-height: 55svh;
+    padding-top: 7.5rem;
+    padding-bottom: 3rem;
+  }
+
+  .studio-page .studio-copy .container {
+    gap: 2.5rem;
+    padding-bottom: 5rem;
+  }
+
+  .studio-page .studio-copy .studio-copy-img {
+    width: min(100%, 32rem);
+    margin-bottom: 1.5rem;
+  }
+
   .studio-page .studio-copy p {
-    width: 100%;
+    width: min(100%, 42rem);
+    margin-bottom: 2rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .studio-page .studio-header {
+    min-height: 46svh;
+    padding-top: 7rem;
+    padding-bottom: 2rem;
+  }
+
+  .studio-page .studio-header .container {
+    gap: 0.75rem;
+  }
+
+  .studio-page .studio-header .container .studio-header-row:nth-child(1) {
+    justify-content: flex-start;
+  }
+
+  .studio-page .studio-header .container .studio-header-row h1 {
+    font-size: clamp(2.35rem, 11vw, 3.25rem);
   }
 }
 

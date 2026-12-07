@@ -584,31 +584,33 @@
 
 .wi-stage-caption {
   position: absolute;
-  left: clamp(1.25rem, 2.2vw, 2.25rem);
-  right: clamp(1.25rem, 2.2vw, 2.25rem);
-  bottom: clamp(1.25rem, 2.2vw, 2.25rem);
+  left: clamp(1rem, 2.2vw, 2.25rem);
+  right: clamp(1rem, 2.2vw, 2.25rem);
+  bottom: clamp(1rem, 2.2vw, 2.25rem);
   z-index: 6;
+  max-width: 100%;
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 1.5rem;
+  gap: 1rem;
 }
 
 .wi-stage-title {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 0.55rem;
   min-width: 0;
+  flex: 1 1 auto;
 }
 
 .work-index .wi-stage-kicker {
   display: flex;
   align-items: center;
-  gap: 0.5em;
+  flex-wrap: wrap;
+  gap: 0.35em 0.5em;
   font-size: 0.75rem;
   opacity: 0.85;
-  white-space: nowrap;
-  overflow: hidden;
+  max-width: 100%;
 }
 
 .wi-stage-dot {
@@ -695,11 +697,18 @@
   }
 }
 
+@media (hover: none) {
+  .wi-stage-cta {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 /* Below 1000px the two columns stack: deck first, then the stage. The deck
    still turns, with its buttons or the arrow keys. */
 @media (max-width: 1000px) {
   .work-index {
-    padding: 6.5rem 1.25rem 1.25rem;
+    padding: 6.5rem 1.25rem 5rem;
   }
 
   .wi-layout,
@@ -713,11 +722,11 @@
   }
 
   .wi-row-name {
-    font-size: 1.2rem;
+    font-size: clamp(1rem, 3.5vw, 1.25rem);
   }
 
   .work-index h2.wi-card-title {
-    font-size: 3rem;
+    font-size: clamp(2.25rem, 8vw, 3.25rem);
   }
 
   .wi-stage {
@@ -725,7 +734,8 @@
   }
 
   .wi-stage-name {
-    font-size: clamp(1.75rem, 8vw, 3rem);
+    font-size: clamp(1.5rem, 6.5vw, 3rem);
+    white-space: normal;
   }
 
   /* No pointer to follow. */
@@ -735,12 +745,23 @@
 }
 
 @media (max-width: 480px) {
+  .work-index {
+    --wi-pad: 1rem;
+  }
+
   .work-index .wi-row-tag {
     display: none;
   }
 
   .wi-row {
-    grid-template-columns: 2.25rem minmax(0, 1fr) auto auto;
+    grid-template-columns: 2.15rem minmax(0, 1fr) auto;
+    gap: 0.5rem;
+  }
+
+  .wi-stage-cta {
+    top: 1.75rem;
+    right: 1rem;
+    padding: 0.5rem 0.8rem;
   }
 }
 

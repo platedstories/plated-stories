@@ -443,13 +443,109 @@
   .about-intro {
     --ai-pad: 1.65rem;
     --ai-gap: 1rem;
-    padding-bottom: 6rem;
+    padding-bottom: 4.5rem;
   }
 
   .about-meta-item {
     font-size: 1rem;
   }
 
+  .about-meta-item:first-child {
+    grid-column: 1 / span 4;
+  }
+
+  .about-meta-item--mid {
+    grid-column: 5 / span 4;
+    text-align: center;
+  }
+
+  .about-meta-item--end {
+    grid-column: 9 / span 4;
+  }
+
+  .about-statement {
+    margin-top: 3.5rem;
+    max-width: none;
+    text-indent: 18%;
+    font-size: clamp(2rem, 7.6vw, 3.5rem);
+    /* globals.css zeroes heading tracking on small screens with !important. */
+    letter-spacing: -0.035em !important;
+  }
+
+  .about-body {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 1.75rem;
+    align-items: stretch;
+    margin-top: 3.5rem;
+  }
+
+  .about-media {
+    grid-column: 1;
+  }
+
+  .about-media-frame {
+    flex: 1;
+    min-height: 0;
+    aspect-ratio: 4 / 5;
+  }
+
+  .about-content {
+    grid-column: 2;
+    gap: 2rem;
+  }
+
+  .about-lede {
+    font-size: clamp(1.15rem, 2.2vw, 1.4rem);
+  }
+
+  /* On a phone the lede runs 5-6 lines; a square that tall would crush it,
+     so it keeps a fixed size at the lede's bottom-right instead. */
+  .about-lede-block {
+    gap: 1.25rem;
+  }
+
+  .about-lede-cta {
+    align-self: flex-end;
+    width: 3.5rem;
+    border-radius: 0.75rem;
+  }
+
+  .about-card--figure {
+    min-height: 6.5rem;
+    padding: 1.25rem 1.5rem;
+  }
+
+  .about-card-index {
+    top: 1rem;
+    right: 1.25rem;
+  }
+
+  .about-card--detail {
+    min-height: 15rem;
+    padding: 1.5rem;
+    gap: 1.75rem;
+  }
+
+  .about-card-label {
+    font-size: 1.05rem;
+  }
+
+  .about-card-copy {
+    font-size: 0.95rem;
+  }
+
+  .about-card-logos {
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .about-card-logo {
+    height: 1.4rem;
+  }
+}
+
+@media (max-width: 720px) {
   .about-meta-item:first-child {
     grid-column: 1 / span 6;
   }
@@ -462,84 +558,38 @@
     grid-column: 7 / span 6;
   }
 
-  .about-statement {
-    margin-top: 4rem;
-    max-width: none;
-    text-indent: 18%;
-    font-size: clamp(2rem, 8.4vw, 3.25rem);
-    /* globals.css zeroes heading tracking on small screens with !important. */
-    letter-spacing: -0.035em !important;
-  }
-
   .about-body {
     display: flex;
     flex-direction: column;
-    gap: 4rem;
-    margin-top: 4rem;
+    gap: 3rem;
   }
 
   .about-media-frame {
     flex: none;
-    min-height: 0;
     aspect-ratio: 4 / 5;
   }
+}
 
-  .about-content {
-    gap: 2.5rem;
-  }
-
-  .about-lede {
-    font-size: 1.35rem;
-  }
-
-  /* On a phone the lede runs 5-6 lines; a square that tall would crush it,
-     so it keeps a fixed size at the lede's bottom-right instead. */
-  .about-lede-block {
-    gap: 1.25rem;
-  }
-
-  .about-lede-cta {
-    align-self: flex-end;
-    width: 3.75rem;
-    border-radius: 0.75rem;
-  }
-
-  .about-card--figure {
-    min-height: 7rem;
-    padding: 1.5rem;
-  }
-
-  .about-card-index {
-    top: 1rem;
-    right: 1.25rem;
+@media (max-width: 540px) {
+  .about-intro {
+    --ai-pad: 1.25rem;
   }
 
   .about-card--detail {
-    min-height: 17rem;
-    padding: 1.5rem;
-    gap: 2rem;
-  }
-
-  .about-card-label {
-    font-size: 1.05rem;
-  }
-
-  .about-card-copy {
-    font-size: 0.95rem;
+    grid-column: 1 / -1;
+    min-height: auto;
+    gap: 1.5rem;
   }
 
   .about-card-logos {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 1rem;
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 1.25rem;
   }
 
   .about-card-logos > span {
+    flex: 0 1 auto;
     justify-content: flex-start;
-  }
-
-  .about-card-logo {
-    height: 1.4rem;
   }
 }
 
@@ -593,9 +643,9 @@
   .about-lede {
     max-width: calc(640 * var(--u));
     text-indent: calc(113 * var(--u));
-    font-size: calc(28 * var(--u));
+    font-size: max(1.125rem, calc(28 * var(--u)));
     font-weight: 400;
-    line-height: calc(33 * var(--u));
+    line-height: max(1.35rem, calc(33 * var(--u)));
     letter-spacing: -0.015em;
   }
 
@@ -612,7 +662,7 @@
   }
 
   .about-cards {
-    grid-template-rows: calc(143 * var(--u)) calc(427 * var(--u));
+    grid-template-rows: minmax(calc(143 * var(--u)), auto) minmax(calc(427 * var(--u)), auto);
     gap: calc(6 * var(--u));
   }
 
@@ -628,31 +678,31 @@
   .about-card-index {
     top: calc(40 * var(--u));
     right: calc(36 * var(--u));
-    font-size: max(10px, calc(11 * var(--u)));
+    font-size: max(11px, calc(11 * var(--u)));
   }
 
   .about-card-value {
-    font-size: calc(56 * var(--u));
+    font-size: max(2.25rem, calc(56 * var(--u)));
     letter-spacing: -0.035em;
   }
 
   .about-card--detail {
     min-height: 0;
-    gap: 0;
+    gap: 1.5rem;
     padding: calc(38 * var(--u)) calc(36 * var(--u)) calc(38 * var(--u)) calc(38 * var(--u));
   }
 
   .about-card-label {
     max-width: calc(230 * var(--u));
-    font-size: calc(22 * var(--u));
+    font-size: max(1rem, calc(22 * var(--u)));
     font-weight: 400;
-    line-height: calc(29 * var(--u));
+    line-height: max(1.3rem, calc(29 * var(--u)));
   }
 
   .about-card-copy {
     max-width: calc(340 * var(--u));
-    font-size: calc(19 * var(--u));
-    line-height: calc(28 * var(--u));
+    font-size: max(0.9rem, calc(19 * var(--u)));
+    line-height: max(1.25rem, calc(28 * var(--u)));
   }
 
   .about-card-logos {
@@ -660,7 +710,39 @@
   }
 
   .about-card-logo {
-    height: calc(26 * var(--u));
+    height: max(1.25rem, calc(26 * var(--u)));
+  }
+}
+
+/* Tablet landscape / small laptop: keep the detail cards roomy and readable. */
+@media (min-width: 1001px) and (max-width: 1360px) {
+  .about-intro {
+    --ai-pad: 2rem;
+  }
+
+  .about-body {
+    grid-template-columns: 449fr 140fr 960fr;
+  }
+
+  .about-content {
+    gap: 3rem;
+  }
+
+  .about-cards {
+    grid-template-rows: minmax(7.5rem, auto) minmax(18rem, auto);
+  }
+
+  .about-card--figure {
+    padding: 1.25rem 1.75rem;
+  }
+
+  .about-card--detail {
+    padding: 1.75rem;
+  }
+
+  .about-card-index {
+    top: 1.25rem;
+    right: 1.5rem;
   }
 }
 
