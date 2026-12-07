@@ -54,8 +54,8 @@
 
 .brand-gallery-item-label p.sm {
   white-space: nowrap;
-  font-size: clamp(0.68rem, 0.78vw, 0.85rem);
-  letter-spacing: clamp(0.03rem, 0.08vw, 0.1rem);
+  font-size: clamp(0.75rem, 0.78vw, 0.85rem);
+  letter-spacing: clamp(0.02rem, 0.08vw, 0.1rem);
   overflow-wrap: break-word;
 }
 
