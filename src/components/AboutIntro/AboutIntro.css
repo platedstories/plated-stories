@@ -1,5 +1,5 @@
 /* ==========================================================================
-   About intro - statement, parallax still, and the Pre / Post / Results run.
+   About intro - parallax still, and the Pre / Post / Results run.
    Shares the Clients strip's side padding and 12-column rhythm.
    ========================================================================== */
 
@@ -14,43 +14,10 @@
 
   position: relative;
   z-index: 1;
-  padding: 2rem var(--ai-pad) 6rem;
+  padding: 2rem var(--ai-pad);
   background-color: var(--base-100);
   color: var(--base-400);
 }
-
-/* --- Statement ------------------------------------------------------------- */
-
-.about-statement {
-  margin-top: 6rem;
-  max-width: 92%;
-  /* The first line starts on column 5. */
-  text-indent: calc((100% / 0.92 + var(--ai-gap)) / 3);
-  text-transform: none;
-  font-family: var(--font-primary);
-  font-weight: 500;
-  font-size: var(--fs-4xl);
-  line-height: 0.98;
-  letter-spacing: -0.045em;
-  color: var(--base-400);
-}
-
-.about-statement em {
-  font-style: normal;
-  color: var(--base-500);
-}
-
-.about-statement .about-statement-line {
-  /* Room for descenders inside each line mask. */
-  padding-bottom: 0.08em;
-  margin-bottom: -0.08em;
-  will-change: transform;
-}
-
-.about-statement .about-statement-word {
-  will-change: opacity;
-}
-
 
 /* --- Body: tall still on the left, lede + figure cards on the right ------- */
 
@@ -60,7 +27,6 @@
   column-gap: var(--ai-gap);
   /* The still runs the full height of the right-hand column. */
   align-items: stretch;
-  margin-top: 6rem;
 }
 
 .about-media {
@@ -364,21 +330,11 @@
     padding-bottom: 4.5rem;
   }
 
-  .about-statement {
-    margin-top: 3.5rem;
-    max-width: none;
-    text-indent: 18%;
-    font-size: var(--fs-3xl);
-    /* globals.css zeroes heading tracking on small screens with !important. */
-    letter-spacing: -0.035em !important;
-  }
-
   .about-body {
     display: grid;
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
     gap: 1.75rem;
     align-items: stretch;
-    margin-top: 3.5rem;
   }
 
   .about-media {
