@@ -146,7 +146,21 @@
   grid-template-columns: minmax(0, 800fr) minmax(0, 501fr) var(--sv-toggle);
   align-items: start;
   padding: 1.6rem 0;
-  border-bottom: 1px solid var(--sv-line);
+}
+
+/* The row rule, drawn as a pseudo element so the entrance can sweep it in
+   from the left (--sv-draw 0 -> 1). */
+.services-row::before {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 1px;
+  background-color: var(--sv-line);
+  transform: scaleX(var(--sv-draw, 1));
+  transform-origin: left center;
+  pointer-events: none;
 }
 
 .services-main {

@@ -34,30 +34,31 @@ function CopyInner({ children, animateOnScroll = true, delay = 0 }) {
   const splitRefs = useRef([]);
   const lines = useRef([]);
 
-  const waitForFonts = async () => {
-    try {
-      await document.fonts.ready;
+  // Load the exact faces (family + weight + style) the copy is set in, then
+  // wait until the FontFaceSet is idle. Loading only `16px "<family>"`
+  // fetched the 400 normal face, so the weights the copy actually uses were
+  // still loading when SplitText measured the lines - which is what
+  // SplitText's "called before fonts loaded" warning flags.
+  const waitForFonts = async (elements) => {
+    const fonts = document.fonts;
+    if (!fonts) return;
 
-      const customFonts = [
-        "PP Neue Montreal",
-        "Ariane Coachella",
-      ];
-      // `document.fonts.check()` returns a plain boolean, not a promise -
-      // wrapping it in Promise.all didn't actually wait for anything, so
-      // SplitText could still run against fallback-font metrics.
-      // `document.fonts.load()` triggers the load (if needed) and returns a
-      // promise that resolves once that family is actually available.
-      const fontLoadPromises = customFonts.map((fontFamily) =>
-        document.fonts.load(`16px "${fontFamily}"`).catch(() => {})
-      );
+    const faces = new Set();
+    elements.forEach((element) => {
+      [element, ...element.querySelectorAll("*")].forEach((node) => {
+        const s = window.getComputedStyle(node);
+        faces.add(`${s.fontStyle} ${s.fontWeight} 16px ${s.fontFamily}`);
+      });
+    });
 
-      await Promise.all(fontLoadPromises);
-      await new Promise((resolve) => setTimeout(resolve, 100));
+    await Promise.all(
+      [...faces].map((face) => fonts.load(face).catch(() => {}))
+    );
 
-      return true;
-    } catch (error) {
-      await new Promise((resolve) => setTimeout(resolve, 200));
-      return true;
+    // Another component (or another Copy) can start a font load while we
+    // wait; only split once nothing is loading.
+    while (fonts.status === "loading") {
+      await fonts.ready;
     }
   };
 
@@ -65,19 +66,25 @@ function CopyInner({ children, animateOnScroll = true, delay = 0 }) {
     () => {
       if (!containerRef.current) return;
 
+      let cancelled = false;
+
       const initializeSplitText = async () => {
-        await waitForFonts();
-
-        splitRefs.current = [];
-        lines.current = [];
-        elementRefs.current = [];
-
         let elements = [];
         if (containerRef.current.hasAttribute("data-copy-wrapper")) {
           elements = Array.from(containerRef.current.children);
         } else {
           elements = [containerRef.current];
         }
+
+        await waitForFonts(elements);
+
+        // Unmounted (or re-run) while fonts loaded: the cleanup below has
+        // already run, so a split made now would never be reverted.
+        if (cancelled || !containerRef.current) return;
+
+        splitRefs.current = [];
+        lines.current = [];
+        elementRefs.current = [];
 
         elements.forEach((element) => {
           elementRefs.current.push(element);
@@ -139,6 +146,7 @@ function CopyInner({ children, animateOnScroll = true, delay = 0 }) {
       initializeSplitText();
 
       return () => {
+        cancelled = true;
         splitRefs.current.forEach((split) => {
           if (split) {
             split.revert();

@@ -60,35 +60,127 @@ export default function Services() {
       const mm = gsap.matchMedia();
 
       mm.add("(prefers-reduced-motion: no-preference)", () => {
+        const card = q(".services-card")[0];
         const head = q(".services-head")[0];
+        const countEl = q(".services-count")[0];
 
-        // Each letter rises out of its mask, a beat apart.
+        // 1. The card opens out of a narrower, rounder window as it scrolls
+        //    in, tied to the scrollbar so it eases open under the visitor.
+        gsap.fromTo(
+          card,
+          { clipPath: "inset(7% 5% 0% 5% round 3rem)" },
+          {
+            clipPath: "inset(0% 0% 0% 0% round 0rem)",
+            ease: "none",
+            scrollTrigger: { trigger: card, start: "top bottom", end: "top 35%", scrub: 0.6 },
+          }
+        );
+
+        // 2. Letters tip up out of their masks, blurred and leaning, and
+        //    settle upright; the count ticks 0 -> 3 alongside.
+        const counter = { v: 0 };
+        countEl.textContent = "(0)";
+
         gsap
           .timeline({ scrollTrigger: { trigger: head, start: "top 80%", once: true } })
           .fromTo(
             q(".services-char"),
-            { yPercent: 110 },
-            { yPercent: 0, duration: 1.2, stagger: 0.045, ease: "expo.out" }
+            { yPercent: 120, rotate: 12, filter: "blur(10px)" },
+            {
+              yPercent: 0,
+              rotate: 0,
+              filter: "blur(0px)",
+              duration: 1.3,
+              stagger: 0.05,
+              ease: "expo.out",
+              transformOrigin: "0% 100%",
+            }
           )
           .fromTo(
-            q(".services-count"),
-            { y: 16, autoAlpha: 0 },
-            { y: 0, autoAlpha: 1, duration: 0.9, ease: "power3.out" },
-            0.25
+            countEl,
+            { y: 20, autoAlpha: 0, filter: "blur(6px)" },
+            { y: 0, autoAlpha: 1, filter: "blur(0px)", duration: 0.9, ease: "power3.out" },
+            0.35
+          )
+          .to(
+            counter,
+            {
+              v: SERVICES.length,
+              duration: 0.9,
+              ease: "power2.out",
+              onUpdate: () => {
+                countEl.textContent = `(${Math.round(counter.v)})`;
+              },
+            },
+            0.45
           );
 
-        gsap.fromTo(
-          q(".services-item, .services-cta"),
-          { y: 40, autoAlpha: 0 },
+        // 3. Each row's rule draws in from the left, then its contents
+        //    follow: index, title block, categories, and the toggle spins in.
+        const rows = q(".services-item");
+        const list = gsap.timeline({
+          scrollTrigger: { trigger: q(".services-list")[0], start: "top 85%", once: true },
+        });
+
+        rows.forEach((item, i) => {
+          const at = i * 0.14;
+          const row = item.querySelector(".services-row");
+          const content = item.querySelectorAll(".services-index, .services-main, .services-cats");
+
+          list
+            .fromTo(
+              row,
+              { "--sv-draw": 0 },
+              { "--sv-draw": 1, duration: 1.2, ease: "expo.inOut" },
+              at
+            )
+            .fromTo(
+              content,
+              { y: 28, autoAlpha: 0 },
+              {
+                y: 0,
+                autoAlpha: 1,
+                duration: 0.9,
+                stagger: 0.06,
+                ease: "power3.out",
+                clearProps: "transform,opacity,visibility",
+              },
+              at + 0.25
+            )
+            .fromTo(
+              item.querySelector(".services-toggle"),
+              // Its hover transition on transform would drag the tween.
+              { scale: 0, rotate: -180, transition: "none" },
+              {
+                scale: 1,
+                rotate: 0,
+                transition: "none",
+                duration: 1,
+                ease: "back.out(1.6)",
+                clearProps: "transform,transition",
+              },
+              at + 0.35
+            );
+        });
+
+        list.fromTo(
+          q(".services-cta"),
+          { y: 30, autoAlpha: 0, scale: 0.9, transition: "none" },
           {
             y: 0,
             autoAlpha: 1,
+            scale: 1,
+            transition: "none",
             duration: 1,
-            stagger: 0.09,
             ease: "power3.out",
-            scrollTrigger: { trigger: q(".services-list")[0], start: "top 85%", once: true },
-          }
+            clearProps: "transform,opacity,visibility,transition",
+          },
+          rows.length * 0.14 + 0.4
         );
+
+        return () => {
+          countEl.textContent = `(${SERVICES.length})`;
+        };
       });
 
       return () => mm.revert();
