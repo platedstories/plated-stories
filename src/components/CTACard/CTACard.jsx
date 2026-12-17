@@ -26,14 +26,14 @@ const CTACard = () => {
                 </p>
 
                 <p>
-                  We don&rsquo;t create content for the sake of posting. We focus
+                  We don't create content for the sake of posting. We focus
                   on crafting stories that build communities, strengthen brand
                   identity and drive meaningful engagement.
                 </p>
 
                 <p>
                   Every project starts with a custom content deck, and finished
-                  content is delivered within 5&ndash;7 business days.
+                  content is delivered within 5-7 business days.
                 </p>
               </Copy>
 
