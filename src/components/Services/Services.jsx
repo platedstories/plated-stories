@@ -17,9 +17,9 @@ const SERVICES = [
     copy: "Monthly and project-based content plans built around your menu, your moments and what your audience actually stops to watch.",
     tags: ["Content strategy", "Monthly calendars", "Trend-adapted reels", "Carousel concepts"],
     images: [
-      "https://ik.imagekit.io/platedstories/pair.jpeg",
-      "https://ik.imagekit.io/platedstories/pair3.jpeg",
-      "https://ik.imagekit.io/platedstories/pair5.jpeg",
+      "https://ik.imagekit.io/platedstories/vfwd.jpeg",
+      "https://ik.imagekit.io/platedstories/poklu.jpeg",
+      "https://ik.imagekit.io/platedstories/afds.jpeg",
     ],
   },
   {
@@ -27,9 +27,9 @@ const SERVICES = [
     copy: "One clear visual voice for the brand, from the first idea and script to how every frame is lit, styled and plated.",
     tags: ["Ideation", "Scripting", "Food styling", "Brand messaging"],
     images: [
-      "https://ik.imagekit.io/platedstories/ice.jpeg",
-      "https://ik.imagekit.io/platedstories/ice2.jpeg",
-      "https://ik.imagekit.io/platedstories/ice4.jpeg",
+      "https://ik.imagekit.io/platedstories/xgfcv.jpeg",
+      "https://ik.imagekit.io/platedstories/dcbhj.jpeg",
+      "https://ik.imagekit.io/platedstories/fdxgcvg.jpeg",
     ],
   },
   {
@@ -37,9 +37,9 @@ const SERVICES = [
     copy: "Food and lifestyle stills and reels, shot on location and cut for the feed, delivered ready to post.",
     tags: ["Food photography", "Reels", "Founder-led stories", "Editing"],
     images: [
-      "https://ik.imagekit.io/platedstories/garlicdosa.jpeg",
-      "https://ik.imagekit.io/platedstories/masaladosa.jpeg",
-      "https://ik.imagekit.io/platedstories/muldosa.jpeg",
+      "https://ik.imagekit.io/platedstories/svdhbj.jpeg",
+      "https://ik.imagekit.io/platedstories/hbjfsd.jpeg",
+      "https://ik.imagekit.io/platedstories/onidosa.jpeg",
     ],
   },
 ];
@@ -76,43 +76,58 @@ export default function Services() {
           }
         );
 
-        // 2. Letters tip up out of their masks, blurred and leaning, and
-        //    settle upright; the count ticks 0 -> 3 alongside.
+        // 2. The title slides in from the side, tied to the scrollbar. Each
+        //    letter starts off the card's right edge, further out the later
+        //    it comes, leaning forward; as you scroll they race in, the S
+        //    first, and straighten as they land, so the word closes up like
+        //    a concertina. Scroll back and it pulls apart again. The count
+        //    ticks 0 -> 3 as the full stop lands.
         const counter = { v: 0 };
         countEl.textContent = "(0)";
 
         gsap
-          .timeline({ scrollTrigger: { trigger: head, start: "top 80%", once: true } })
+          .timeline({
+            scrollTrigger: {
+              trigger: head,
+              start: "top 95%",
+              end: "top 35%",
+              scrub: 0.9,
+              invalidateOnRefresh: true,
+            },
+          })
           .fromTo(
-            q(".services-char"),
-            { yPercent: 120, rotate: 12, filter: "blur(10px)" },
+            q(".services-char-mask"),
             {
-              yPercent: 0,
-              rotate: 0,
-              filter: "blur(0px)",
-              duration: 1.3,
-              stagger: 0.05,
-              ease: "expo.out",
-              transformOrigin: "0% 100%",
+              x: (i) => window.innerWidth * (0.55 + i * 0.06),
+              skewX: -28,
+              autoAlpha: 0,
+            },
+            {
+              x: 0,
+              skewX: 0,
+              autoAlpha: 1,
+              duration: 1,
+              stagger: 0.07,
+              ease: "power4.out",
             }
           )
           .fromTo(
             countEl,
-            { y: 20, autoAlpha: 0, filter: "blur(6px)" },
-            { y: 0, autoAlpha: 1, filter: "blur(0px)", duration: 0.9, ease: "power3.out" },
-            0.35
+            { x: 40, autoAlpha: 0 },
+            { x: 0, autoAlpha: 1, duration: 0.5, ease: "power3.out" },
+            0.9
           )
           .to(
             counter,
             {
               v: SERVICES.length,
-              duration: 0.9,
-              ease: "power2.out",
+              duration: 0.5,
+              ease: "none",
               onUpdate: () => {
                 countEl.textContent = `(${Math.round(counter.v)})`;
               },
             },
-            0.45
+            0.9
           );
 
         // 3. Each row's rule draws in from the left, then its contents
