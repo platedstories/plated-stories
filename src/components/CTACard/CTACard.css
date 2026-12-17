@@ -9,24 +9,6 @@
   padding-bottom: 10rem;
 }
 
-.cta .cta-copy {
-  width: min(85%, 74rem);
-  margin: 0 auto;
-  display: flex;
-  gap: 2rem;
-  padding: 4rem 0;
-}
-
-.cta .cta-copy .cta-col {
-  flex: 1;
-}
-
-.cta .cta-copy .cta-col:nth-child(2) {
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
-}
-
 .cta .cta-card {
   margin: 0 auto;
   width: min(85%, 74rem);
@@ -64,13 +46,6 @@
     padding-bottom: 4.5rem;
   }
 
-  .cta .cta-copy {
-    width: 100%;
-    flex-direction: column;
-    padding: 2.5rem 0 1.5rem;
-    gap: 1.25rem;
-  }
-
   .cta .cta-card {
     width: 100%;
     padding: 1.5rem;
@@ -83,11 +58,6 @@
 }
 
 @media (min-width: 720px) and (max-width: 1000px) {
-  .cta .cta-copy {
-    flex-direction: row;
-    gap: 2rem;
-  }
-
   .cta .cta-card {
     padding: 2rem;
   }

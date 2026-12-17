@@ -628,9 +628,10 @@
   font-size: min(var(--fs-4xl), 11cqh);
   line-height: 0.85;
   letter-spacing: -0.04em;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  /* The size is capped by the stage's height only, so a long name ("My Watch
+     Merchant") outgrows the stage's width on every laptop. It breaks onto a
+     balanced second line rather than being cut off with an ellipsis. */
+  text-wrap: balance;
   animation: wi-name-in 700ms var(--wi-ease-out) both;
 }
 
@@ -732,7 +733,6 @@
 
   .wi-stage-name {
     font-size: min(var(--fs-2xl), 11cqh);
-    white-space: normal;
   }
 
   /* No pointer to follow. */
