@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { LuVolumeX, LuVolume, LuPlay, LuPause } from "react-icons/lu";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { SCRUB } from "@/lib/scroll";
 import { useGSAP } from "@gsap/react";
 import Footer from "@/components/Footer/Footer";
 import Copy from "@/components/Copy/Copy";
@@ -174,7 +175,7 @@ const BakedByNinis = ({ name, heroVideo, next }) => {
             trigger: reelRef.current,
             start: "top bottom",
             end: "bottom top",
-            scrub: true,
+            scrub: SCRUB,
           },
         }
       );

@@ -4,6 +4,7 @@ import React, { useRef } from "react";
 import gsap from "gsap";
 import { SplitText } from "gsap/SplitText";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { SCRUB } from "@/lib/scroll";
 import { useGSAP } from "@gsap/react";
 import { optimizeImageUrl } from "@/lib/media-delivery";
 import { waitForFonts } from "@/lib/fonts";
@@ -72,7 +73,7 @@ export default function StudioStatement() {
                 trigger: textRef.current,
                 start: "top 80%",
                 end: "bottom 55%",
-                scrub: 0.6,
+                scrub: SCRUB,
               },
             }
           );

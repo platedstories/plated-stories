@@ -3,6 +3,7 @@ import "./Services.css";
 import { useId, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { SCRUB } from "@/lib/scroll";
 import { useGSAP } from "@gsap/react";
 import { optimizeImageUrl } from "@/lib/media-delivery";
 import { useViewTransition } from "@/hooks/useViewTransition";
@@ -72,7 +73,7 @@ export default function Services() {
           {
             clipPath: "inset(0% 0% 0% 0% round 0rem)",
             ease: "none",
-            scrollTrigger: { trigger: card, start: "top bottom", end: "top 35%", scrub: 0.6 },
+            scrollTrigger: { trigger: card, start: "top bottom", end: "top 35%", scrub: SCRUB },
           }
         );
 

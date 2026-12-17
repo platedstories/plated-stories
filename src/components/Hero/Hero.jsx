@@ -4,6 +4,7 @@ import React, { useEffect, useRef } from "react";
 import gsap from "gsap";
 import CustomEase from "gsap/CustomEase";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { SCRUB } from "@/lib/scroll";
 import { SplitText } from "gsap/SplitText";
 import { useGSAP } from "@gsap/react";
 import {
@@ -457,7 +458,7 @@ export default function Hero() {
           trigger: hero,
           start: "top top",
           end: "bottom top",
-          scrub: true,
+          scrub: SCRUB,
         },
       });
 
@@ -472,7 +473,7 @@ export default function Hero() {
             trigger: hero,
             start: "top top",
             end: "bottom top",
-            scrub: 0.4,
+            scrub: SCRUB,
             invalidateOnRefresh: true,
           },
         });

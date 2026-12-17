@@ -7,6 +7,7 @@ import { useGSAP } from "@gsap/react";
 // resolves to the UMD build, which is a second, separate ScrollTrigger with
 // its own trigger registry and its own idea of the scroll position.
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { SCRUB } from "@/lib/scroll";
 import SplitType from "split-type";
 import { isVideo } from "@/components/CaseStudy/media";
 import OptimizedVideo from "@/components/OptimizedVideo/OptimizedVideo";
@@ -73,7 +74,7 @@ const Spotlight = () => {
                 trigger: container,
                 start: "top bottom",
                 end: "150% top",
-                scrub: true,
+                scrub: SCRUB,
               },
               force3D: true,
             });
@@ -94,7 +95,7 @@ const Spotlight = () => {
                   trigger: container,
                   start: "50% bottom",
                   end: "top top",
-                  scrub: true,
+                  scrub: SCRUB,
                 },
               }
             );

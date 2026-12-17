@@ -5,6 +5,7 @@ import { brandGalleryItems } from "./galleryItems.js";
 import Copy from "@/components/Copy/Copy";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { SCRUB } from "@/lib/scroll";
 import CustomEase from "gsap/CustomEase";
 import { useGSAP } from "@gsap/react";
 import OptimizedVideo from "@/components/OptimizedVideo/OptimizedVideo";
@@ -105,7 +106,7 @@ export default function BrandGallery() {
               trigger: item,
               start: "top bottom",
               end: "bottom top",
-              scrub: true,
+              scrub: SCRUB,
             },
           }
         );

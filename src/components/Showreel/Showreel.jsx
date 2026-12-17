@@ -3,6 +3,7 @@ import "./Showreel.css";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { pinEnd } from "@/lib/scroll";
 import { useGSAP } from "@gsap/react";
 import { LuVolumeX, LuVolume } from "react-icons/lu";
 import { isVideo } from "@/components/CaseStudy/media";
@@ -218,7 +219,8 @@ const Showreel = ({ media = PROJECT_SHOWREEL_MEDIA, label = "Project showreel" }
         const scrollTrigger = ScrollTrigger.create({
           trigger: section,
           start: "top top",
-          end: () => `+=${window.innerHeight * 2}px`,
+          // Two shared pin steps: the reel grows, then the words close up.
+          end: pinEnd(2),
           pin: true,
           pinSpacing: true,
           // Pins refresh in document order - a pin above this one changes

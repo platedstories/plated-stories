@@ -3,6 +3,7 @@ import "./AboutIntro.css";
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { SCRUB } from "@/lib/scroll";
 import { useGSAP } from "@gsap/react";
 import { workCategories } from "@/app/work/workCategories.js";
 import { clientBranding } from "@/components/Clients/clientBranding.js";
@@ -160,7 +161,7 @@ export default function AboutIntro() {
                 trigger: frame,
                 start: "top bottom",
                 end: "bottom top",
-                scrub: true,
+                scrub: SCRUB,
               },
             }
           );

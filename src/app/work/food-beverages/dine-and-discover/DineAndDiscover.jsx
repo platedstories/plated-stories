@@ -4,6 +4,7 @@ import "./dine-and-discover.css";
 import { useCallback, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { SCRUB } from "@/lib/scroll";
 import { useGSAP } from "@gsap/react";
 import Footer from "@/components/Footer/Footer";
 import Copy from "@/components/Copy/Copy";
@@ -92,7 +93,7 @@ const DineAndDiscover = ({ name, next }) => {
           trigger: hero,
           start: "top top",
           end: "bottom top",
-          scrub: true,
+          scrub: SCRUB,
         },
       });
 

@@ -1,10 +1,11 @@
 "use client";
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { ReactLenis } from "lenis/react";
 import Menu from "@/components/Menu/Menu";
 import ScrollSync from "@/components/ScrollSync/ScrollSync";
 import BottomBlur from "@/components/BottomBlur/BottomBlur";
+import { LENIS_OPTIONS } from "@/lib/scroll";
 import {
   READY_EVENT,
   PROGRESS_EVENT,
@@ -24,20 +25,6 @@ const VIEWPORT_MARGIN = 0.25;
 export default function ClientLayout({ children }) {
   const pageRef = useRef();
   const pathname = usePathname();
-
-  const [isMobile, setIsMobile] = useState(false);
-
-  useEffect(() => {
-    const checkMobile = () => {
-      setIsMobile(window.innerWidth <= 1000);
-    };
-
-    checkMobile();
-
-    window.addEventListener("resize", checkMobile);
-
-    return () => window.removeEventListener("resize", checkMobile);
-  }, []);
 
   // Lets the page-transition overlay (useViewTransition) know when the route
   // we just navigated to is genuinely presentable: mounted, fonts resolved,
@@ -219,46 +206,8 @@ export default function ClientLayout({ children }) {
     };
   }, [pathname]);
 
-  const scrollSettings = isMobile
-    ? {
-        duration: 0.8,
-        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-        direction: "vertical",
-        gestureDirection: "vertical",
-        smooth: true,
-        smoothTouch: true,
-        touchMultiplier: 1.5,
-        infinite: false,
-        lerp: 0.09,
-        wheelMultiplier: 1,
-        orientation: "vertical",
-        smoothWheel: true,
-        syncTouch: true,
-        // ScrollSync drives lenis.raf from the GSAP ticker instead, so the two
-        // never advance on separate frames.
-        autoRaf: false,
-      }
-    : {
-        duration: 1.2,
-        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-        direction: "vertical",
-        gestureDirection: "vertical",
-        smooth: true,
-        smoothTouch: false,
-        touchMultiplier: 2,
-        infinite: false,
-        lerp: 0.1,
-        wheelMultiplier: 1,
-        orientation: "vertical",
-        smoothWheel: true,
-        syncTouch: true,
-        // ScrollSync drives lenis.raf from the GSAP ticker instead, so the two
-        // never advance on separate frames.
-        autoRaf: false,
-      };
-
   return (
-    <ReactLenis root options={scrollSettings}>
+    <ReactLenis root options={LENIS_OPTIONS}>
       <ScrollSync />
 
       <Menu />
