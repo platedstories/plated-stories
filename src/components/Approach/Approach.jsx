@@ -129,9 +129,8 @@ const Approach = () => {
                 />
               </span>
               <p className="approach-text">
-                {point.lines[0]}
-                <br />
-                {point.lines[1]}
+                <span className="approach-line">{point.lines[0]}</span>{" "}
+                <span className="approach-line">{point.lines[1]}</span>
               </p>
             </div>
           </li>

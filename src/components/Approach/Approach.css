@@ -168,11 +168,26 @@
   transform: scale(1.12);
 }
 
+/* The copy is written as two set lines. Where the card is too narrow for the
+   longer half (~9.3em: "The team that talks"), a hard break would wrap that
+   half again and strand a word on its own line, so the sentence flows as one
+   balanced paragraph instead. The text box is its own size container, so the
+   test below is in its own ems and follows the type scale. */
 .approach-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  container: approach-text / inline-size;
   font-size: var(--fs-md);
   font-weight: 400;
   line-height: 1.25;
   letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+@container approach-text (min-width: 9.4em) {
+  .approach-line {
+    display: block;
+  }
 }
 
 /* --- Desktop: artboard geometry ------------------------------------------- */

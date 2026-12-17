@@ -76,58 +76,59 @@ export default function Services() {
           }
         );
 
-        // 2. The title slides in from the side, tied to the scrollbar. Each
-        //    letter starts off the card's right edge, further out the later
-        //    it comes, leaning forward; as you scroll they race in, the S
-        //    first, and straighten as they land, so the word closes up like
-        //    a concertina. Scroll back and it pulls apart again. The count
-        //    ticks 0 -> 3 as the full stop lands.
+        // 2. The title surfaces out of a soft focus, once, as it comes into
+        //    view. Each letter starts transparent, blurred and a touch low,
+        //    then sharpens and settles in place, left to right, on a long
+        //    expo ease so the word develops like a print rather than moves.
+        //    The count fades in and ticks 0 -> 3 as the last letters land.
         const counter = { v: 0 };
         countEl.textContent = "(0)";
 
         gsap
           .timeline({
-            scrollTrigger: {
-              trigger: head,
-              start: "top 95%",
-              end: "top 35%",
-              scrub: 0.9,
-              invalidateOnRefresh: true,
-            },
+            scrollTrigger: { trigger: head, start: "top 80%", once: true },
           })
           .fromTo(
             q(".services-char-mask"),
             {
-              x: (i) => window.innerWidth * (0.55 + i * 0.06),
-              skewX: -28,
               autoAlpha: 0,
+              yPercent: 18,
+              filter: "blur(18px)",
+              willChange: "transform, opacity, filter",
             },
             {
-              x: 0,
-              skewX: 0,
               autoAlpha: 1,
-              duration: 1,
-              stagger: 0.07,
-              ease: "power4.out",
+              yPercent: 0,
+              filter: "blur(0px)",
+              duration: 1.8,
+              stagger: { each: 0.07, ease: "power1.in" },
+              ease: "expo.out",
+              clearProps: "transform,filter,willChange",
             }
           )
           .fromTo(
             countEl,
-            { x: 40, autoAlpha: 0 },
-            { x: 0, autoAlpha: 1, duration: 0.5, ease: "power3.out" },
-            0.9
+            { autoAlpha: 0, filter: "blur(8px)" },
+            {
+              autoAlpha: 1,
+              filter: "blur(0px)",
+              duration: 1.2,
+              ease: "power2.out",
+              clearProps: "filter",
+            },
+            0.6
           )
           .to(
             counter,
             {
               v: SERVICES.length,
-              duration: 0.5,
-              ease: "none",
+              duration: 0.9,
+              ease: "power2.out",
               onUpdate: () => {
                 countEl.textContent = `(${Math.round(counter.v)})`;
               },
             },
-            0.9
+            0.6
           );
 
         // 3. Each row's rule draws in from the left, then its contents

@@ -101,6 +101,9 @@
 }
 
 .home-clients-tile a {
+  /* A size container, so the text wordmarks below can be capped to the tile
+     they sit in (a sixth of the row on desktop, a half on phones). */
+  container: hc-tile / inline-size;
   position: relative;
   display: grid;
   place-items: center;
@@ -186,8 +189,13 @@
   font-family: var(--font-primary);
   font-style: italic;
   font-weight: 400;
-  font-size: calc(var(--fs-lg) * 1.15);
+  /* Capped so the name ("Home Bakers", ~5.6em) fits the tile; it ellipsised
+     on 320px phones and 1001-1100px desktops. */
+  font-size: min(calc(var(--fs-lg) * 1.15), 13.5cqi);
   letter-spacing: -0.02em;
+  /* Italic glyphs lean past their advance width; without room at the end the
+     logo's overflow clip shaves the last letter. */
+  padding-inline-end: 0.12em;
 }
 
 .home-clients-logo--rounded {
@@ -202,7 +210,17 @@
   font-weight: 400;
   text-transform: uppercase;
   letter-spacing: 0.28em;
-  font-size: calc(var(--fs-lg) * 0.66);
+  /* Capped so "Dine & Discover" (~9.9em at the tight tracking) fits the
+     tile; it was ellipsised on every desktop up to ~1500px and on 320px. */
+  font-size: min(calc(var(--fs-lg) * 0.66), 7.8cqi);
+}
+
+/* A narrow tile takes the phone tracking: at 0.28em the name is ~12.4em long
+   and would have to shrink well below a readable size to fit. */
+@container hc-tile (max-width: 16rem) {
+  .home-clients-logo--wide {
+    letter-spacing: 0.12em;
+  }
 }
 
 .home-clients-logo--mono {
