@@ -3,7 +3,7 @@
 }
 
 .sample-project-page h3 {
-  font-size: 4rem;
+  font-size: var(--fs-2xl);
 }
 
 .sample-project-page .project-header {
@@ -145,7 +145,6 @@
   }
 
   .sample-project-page h3 {
-    font-size: clamp(1.35rem, 4.5vw, 2rem);
     line-height: 1.05;
   }
 

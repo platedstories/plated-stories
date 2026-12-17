@@ -7,6 +7,29 @@
 
   --font-primary: "PP Neue Montreal", sans-serif;
   --font-secondary: "Ariane Coachella", "PP Neue Montreal", sans-serif;
+
+  /* --- Type scale -------------------------------------------------------
+     One fluid scale for the whole site. Every size grows linearly from a
+     375px phone to a 1600px desktop, then holds. Desktop sizes are clean
+     multiples of the 18px regular size, so headings read as deliberate
+     steps (2x, 3x, 4x...) rather than one-off values. Use these tokens
+     instead of literal font sizes. Generated - keep the formula intact:
+     clamp(min, min - slope * 23.4375rem + slope * 100vw, max).
+
+     Text tier                       mobile -> desktop */
+  --fs-2xs: clamp(0.625rem, 0.6059rem + 0.0816vw, 0.6875rem); /* 10 -> 11px  micro labels, legal */
+  --fs-xs: clamp(0.6875rem, 0.6492rem + 0.1633vw, 0.8125rem); /* 11 -> 13px  eyebrows, captions */
+  --fs-sm: clamp(0.8125rem, 0.7742rem + 0.1633vw, 0.9375rem); /* 13 -> 15px  small UI text, nav */
+  --fs-base: clamp(1rem, 0.9617rem + 0.1633vw, 1.125rem); /* 16 -> 18px  regular body (1x) */
+  --fs-md: clamp(1.0625rem, 0.986rem + 0.3265vw, 1.3125rem); /* 17 -> 21px  emphasised body */
+  --fs-lg: clamp(1.125rem, 1.0102rem + 0.4898vw, 1.5rem); /* 18 -> 24px  lead paragraphs */
+  /* Display tier - multiples of the 18px regular size on desktop */
+  --fs-xl: clamp(1.25rem, 0.9439rem + 1.3061vw, 2.25rem); /* 20 -> 36px  2x  small headings */
+  --fs-2xl: clamp(1.5rem, 0.926rem + 2.449vw, 3.375rem); /* 24 -> 54px  3x  h4 */
+  --fs-3xl: clamp(1.75rem, 0.9082rem + 3.5918vw, 4.5rem); /* 28 -> 72px  4x  h3 */
+  --fs-4xl: clamp(2.125rem, 1.0536rem + 4.5714vw, 5.625rem); /* 34 -> 90px  5x  h2 */
+  --fs-5xl: clamp(2.5rem, 1.199rem + 5.551vw, 6.75rem); /* 40 -> 108px 6x  h1, section titles */
+  --fs-6xl: clamp(3rem, 1.1633rem + 7.8367vw, 9rem); /* 48 -> 144px 8x  oversized display */
 }
 
 * {
@@ -48,33 +71,33 @@ h4 {
 }
 
 h1 {
-  font-size: 8rem;
+  font-size: var(--fs-5xl);
 }
 
 h2 {
-  font-size: 6rem;
+  font-size: var(--fs-4xl);
   letter-spacing: -0.2rem;
 }
 
 h3 {
-  font-size: 5rem;
+  font-size: var(--fs-3xl);
   letter-spacing: -0.15rem;
 }
 
 h4 {
-  font-size: 4rem;
+  font-size: var(--fs-2xl);
   letter-spacing: -0.1rem;
 }
 
 p {
   font-family: var(--font-primary);
-  font-size: 1.25rem;
+  font-size: var(--fs-base);
   font-weight: 400;
   line-height: 1.2;
 }
 
 p.lg {
-  font-size: 1.75rem;
+  font-size: var(--fs-lg);
   font-weight: 400;
   line-height: 1.15;
 }
@@ -84,7 +107,7 @@ a.sm {
   text-decoration: none;
   text-transform: uppercase;
   font-family: var(--font-primary);
-  font-size: 0.85rem;
+  font-size: var(--fs-xs);
   font-weight: 500;
   line-height: 1.15;
   color: var(--base-400);
@@ -94,7 +117,7 @@ a.sm {
 p.cap {
   text-transform: uppercase;
   font-family: var(--font-primary);
-  font-size: 0.9rem;
+  font-size: var(--fs-xs);
   font-weight: 900;
   -webkit-font-smoothing: antialiased;
 }
@@ -133,22 +156,8 @@ p.cap {
 }
 
 @media (max-width: 1000px) {
-  h1 {
-    font-size: 3rem;
-  }
-
-  h2 {
-    font-size: 2rem;
-  }
-
-  h3 {
-    font-size: 1.5rem;
-  }
-
-  h4 {
-    font-size: 1rem;
-  }
-
+  /* Sizes come from the fluid scale; only the tracking loosens here, since
+     the desktop negative letter-spacing crowds glyphs at small sizes. */
   h1,
   h2,
   h3,
@@ -156,26 +165,11 @@ p.cap {
     letter-spacing: 0 !important;
   }
 
-  p {
-    font-size: 1.05rem;
-  }
-
-  p.lg {
-    font-size: 1.125rem;
-  }
-
   p.sm {
-    font-size: 0.8rem;
     letter-spacing: 0.05rem;
   }
 
   .container {
     padding: 1.25rem;
-  }
-}
-
-@media (min-width: 2400px) {
-  h1 {
-    font-size: 10rem;
   }
 }

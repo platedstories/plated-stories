@@ -45,7 +45,7 @@
 .home-clients-title,
 .home-clients-years {
   font-family: var(--font-primary);
-  font-size: 1.15rem;
+  font-size: var(--fs-base);
   font-weight: 500;
   line-height: 1;
   color: var(--base-400);
@@ -127,7 +127,7 @@
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  font-size: clamp(1rem, 1.35vw, 1.75rem);
+  font-size: var(--fs-lg);
   line-height: 1.1;
   will-change: transform, filter, opacity;
 }
@@ -186,7 +186,7 @@
   font-family: var(--font-primary);
   font-style: italic;
   font-weight: 400;
-  font-size: clamp(1.15rem, 1.6vw, 2rem);
+  font-size: calc(var(--fs-lg) * 1.15);
   letter-spacing: -0.02em;
 }
 
@@ -202,7 +202,7 @@
   font-weight: 400;
   text-transform: uppercase;
   letter-spacing: 0.28em;
-  font-size: clamp(0.8rem, 0.95vw, 1.15rem);
+  font-size: calc(var(--fs-lg) * 0.66);
 }
 
 .home-clients-logo--mono {
@@ -210,7 +210,7 @@
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  font-size: clamp(0.85rem, 1.05vw, 1.3rem);
+  font-size: calc(var(--fs-lg) * 0.75);
 }
 
 /* --- Tablet & phone -------------------------------------------------------- */
@@ -227,30 +227,18 @@
   }
 
   .home-clients-title,
-  .home-clients-years {
-    font-size: 1rem;
-  }
 
   .home-clients-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  .home-clients-logo {
-    font-size: 0.95rem;
-  }
 
   .home-clients-logo--image {
     --logo-h: 4rem;
   }
 
-  .home-clients-logo--serif {
-    font-size: 1.05rem;
-  }
 
   .home-clients-logo--wide,
-  .home-clients-logo--mono {
-    font-size: 0.72rem;
-  }
 
   /* The desktop tracking would truncate the longer names in a phone tile. */
   .home-clients-logo--wide {

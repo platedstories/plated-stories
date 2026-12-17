@@ -39,7 +39,7 @@
 }
 
 .mf-case .mf-hero-title {
-  font-size: clamp(3rem, 11vw, 12rem);
+  font-size: var(--fs-6xl);
 }
 
 /* All six reels in a row - the same tile the chapters below are built
@@ -95,7 +95,7 @@
 }
 
 .mf-case .mf-meta-value {
-  font-size: 1.05rem;
+  font-size: var(--fs-base);
   line-height: 1.35;
 }
 
@@ -121,7 +121,7 @@
 }
 
 .mf-case .mf-brief-title {
-  font-size: clamp(2.5rem, 5.5vw, 5.5rem);
+  font-size: var(--fs-3xl);
 }
 
 .mf-case .mf-brief-lead .cs-copy {
@@ -147,7 +147,7 @@
 }
 
 .mf-case .mf-fact-value {
-  font-size: 1.05rem;
+  font-size: var(--fs-base);
   line-height: 1.35;
   text-wrap: pretty;
 }

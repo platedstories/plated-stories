@@ -184,7 +184,7 @@
   display: block;
   overflow: hidden;
   margin-top: calc(var(--hh-wordmark) * -0.02);
-  font-size: calc(var(--hh-wordmark) * 0.27);
+  font-size: calc(var(--hh-wordmark) / 3);
   font-weight: 600;
   line-height: 1;
   letter-spacing: -0.04em;
@@ -222,7 +222,7 @@
   display: block;
   margin-bottom: 1rem;
   font-family: var(--font-primary);
-  font-size: 0.75rem;
+  font-size: var(--fs-xs);
   font-weight: 500;
   letter-spacing: 0.1rem;
   text-transform: uppercase;
@@ -242,7 +242,10 @@
   text-decoration: none;
   color: var(--hh-ink);
   font-family: var(--font-primary);
-  font-size: clamp(1.05rem, 1.2vw, 1.6rem);
+  /* Each link is a one-line reveal mask, so a wrapped line would be hidden:
+     at base size the longest ("Real Estate & Architecture") fits the
+     quarter-width column down to the 1001px desktop floor. */
+  font-size: var(--fs-base);
   font-weight: 500;
   line-height: 1.25;
   letter-spacing: -0.01em;
@@ -308,7 +311,7 @@
      (in em, so they keep their proportion to the type). Never below 1rem. */
   max-width: 26.3em;
   font-family: var(--font-primary);
-  font-size: max(1rem, calc(23 * 100vw / 1900));
+  font-size: var(--fs-md);
   font-weight: 500;
   line-height: 1.17;
   letter-spacing: -0.015em;
@@ -341,7 +344,7 @@
   align-self: end;
   justify-self: end;
   font-family: var(--font-primary);
-  font-size: 1rem;
+  font-size: var(--fs-sm);
   font-weight: 500;
   color: var(--hh-ink);
   white-space: nowrap;
@@ -392,19 +395,19 @@
 }
 
 .home-hero-card-role {
-  font-size: 1rem;
+  font-size: var(--fs-sm);
   font-weight: 500;
   line-height: 1.1;
 }
 
 .home-hero-card-org {
-  font-size: 0.85rem;
+  font-size: var(--fs-xs);
   line-height: 1.2;
   color: rgba(26, 22, 20, 0.55);
 }
 
 .home-hero-card-name {
-  font-size: clamp(1.25rem, 1.55vw, 2rem);
+  font-size: var(--fs-lg);
   font-weight: 500;
   line-height: 1;
   letter-spacing: -0.02em;
@@ -421,7 +424,7 @@
   color: var(--base-100);
   text-decoration: none;
   font-family: var(--font-primary);
-  font-size: 0.9rem;
+  font-size: var(--fs-sm);
   font-weight: 500;
   transition: background-color 0.3s ease;
 }
@@ -434,7 +437,7 @@
   border-radius: 50%;
   background-color: var(--base-100);
   color: var(--base-400);
-  font-size: 0.8rem;
+  font-size: var(--fs-xs);
   line-height: 1;
   transition: transform 0.45s cubic-bezier(0.76, 0, 0.24, 1);
 }
@@ -511,7 +514,7 @@
   }
 
   .home-hero-service {
-    font-size: 1rem;
+    font-size: var(--fs-base);
   }
 
   .home-hero-services-label {
@@ -523,7 +526,7 @@
   }
 
   .home-hero-statement p {
-    font-size: clamp(1rem, 2.8vw, 1.15rem);
+    font-size: var(--fs-base);
   }
 
   .home-hero-indent {
@@ -544,9 +547,6 @@
     gap: 0.5rem;
   }
 
-  .home-hero-card-name {
-    font-size: 1.15rem;
-  }
 
   .home-hero-card-cta {
     min-height: 2.5rem;

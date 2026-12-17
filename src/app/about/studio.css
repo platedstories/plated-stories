@@ -32,7 +32,7 @@
 }
 
 .studio-page .studio-header .container .studio-header-row h1 {
-  font-size: clamp(2.5rem, 8vw, 10rem);
+  font-size: var(--fs-6xl);
 }
 
 .studio-page .studio-header .studio-brand-text {
@@ -107,12 +107,7 @@
   }
 
   .studio-page .studio-header .container .studio-header-row h1 {
-    font-size: clamp(2.35rem, 11vw, 3.25rem);
+    font-size: var(--fs-5xl);
   }
 }
 
-@media (min-width: 2400px) {
-  .studio-page .studio-header .container .studio-header-row h1  {
-    font-size: 20rem;
-  }
-}

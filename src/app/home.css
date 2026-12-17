@@ -35,7 +35,7 @@
 }
 
 .featured-work .featured-work-header h1 {
-  font-size: clamp(3.5rem, 8vw, 8rem);
+  font-size: var(--fs-5xl);
 }
 
 .featured-work .featured-work-header-content .arrow {
@@ -79,7 +79,7 @@
 }
 
 .client-reviews-header-container .client-reviews-header h1 {
-  font-size: clamp(3.5rem, 8vw, 8rem);
+  font-size: var(--fs-5xl);
 }
 
 .client-reviews-header-container .client-reviews-header-content .arrow {

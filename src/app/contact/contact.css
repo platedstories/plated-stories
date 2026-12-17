@@ -37,14 +37,14 @@
 }
 
 .contact .contact-title {
-  font-size: clamp(3rem, 7vw, 8rem);
+  font-size: var(--fs-5xl);
   letter-spacing: -0.02em;
   text-wrap: balance;
 }
 
 .contact .contact-lead {
   max-width: 34rem;
-  font-size: clamp(1.05rem, 1.35vw, 1.35rem);
+  font-size: var(--fs-md);
   line-height: 1.5;
   text-wrap: pretty;
 }
@@ -67,7 +67,7 @@
 
 .contact .contact-detail-value {
   font-family: var(--font-primary);
-  font-size: 1.05rem;
+  font-size: var(--fs-base);
   line-height: 1.35;
   color: var(--base-400);
   text-decoration: none;
@@ -133,7 +133,7 @@
 }
 
 .contact .contact-form-title {
-  font-size: clamp(2rem, 3.2vw, 3.25rem);
+  font-size: var(--fs-2xl);
   letter-spacing: -0.02em;
 }
 
@@ -156,7 +156,7 @@
 .contact .contact-label {
   font-family: var(--font-primary);
   text-transform: uppercase;
-  font-size: 0.8rem;
+  font-size: var(--fs-xs);
   font-weight: 500;
   line-height: 1.15;
   letter-spacing: 0.1rem;
@@ -174,7 +174,7 @@
   width: 100%;
   padding: 0.6rem 0;
   font-family: var(--font-primary);
-  font-size: 1.1rem;
+  font-size: var(--fs-base);
   color: var(--base-400);
   background: transparent;
   border: none;
@@ -227,7 +227,7 @@
   border: 1px solid var(--base-400);
   border-radius: 2rem;
   font-family: var(--font-primary);
-  font-size: 0.8rem;
+  font-size: var(--fs-xs);
   font-weight: 500;
   letter-spacing: 0.06rem;
   text-transform: uppercase;
@@ -263,7 +263,7 @@
 }
 
 .contact .contact-form-note {
-  font-size: 0.95rem;
+  font-size: var(--fs-sm);
   line-height: 1.45;
   max-width: 22rem;
 }
@@ -278,7 +278,7 @@
 }
 
 .contact .contact-submit .button-label {
-  font-size: 1.1rem;
+  font-size: var(--fs-base);
 }
 
 .contact .contact-submit:disabled {
@@ -296,7 +296,7 @@
 }
 
 .contact .contact-error {
-  font-size: 0.95rem;
+  font-size: var(--fs-sm);
   color: var(--base-500);
 }
 
@@ -314,7 +314,7 @@
   border-bottom: 1px solid var(--base-400);
   font-family: var(--font-primary);
   text-transform: uppercase;
-  font-size: 0.85rem;
+  font-size: var(--fs-xs);
   font-weight: 500;
   letter-spacing: 0.1rem;
   color: var(--base-400);
@@ -349,7 +349,6 @@
   }
 
   .contact .contact-title {
-    font-size: clamp(2.5rem, 9vw, 3.75rem);
     letter-spacing: 0 !important;
   }
 

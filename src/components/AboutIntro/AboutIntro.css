@@ -43,7 +43,7 @@
 .about-meta-item {
   overflow: hidden;
   font-family: var(--font-primary);
-  font-size: 1.15rem;
+  font-size: var(--fs-base);
   font-weight: 500;
   line-height: 1.1;
 }
@@ -111,7 +111,7 @@
   text-transform: none;
   font-family: var(--font-primary);
   font-weight: 500;
-  font-size: clamp(2.5rem, 5.6vw, 7rem);
+  font-size: var(--fs-4xl);
   line-height: 0.98;
   letter-spacing: -0.045em;
   color: var(--base-400);
@@ -269,7 +269,7 @@
   max-width: 40rem;
   text-indent: 18%;
   font-family: var(--font-primary);
-  font-size: 1.75rem;
+  font-size: var(--fs-lg);
   font-weight: 500;
   line-height: 1.2;
   letter-spacing: -0.02em;
@@ -355,14 +355,14 @@
   top: 1.5rem;
   right: 2.25rem;
   font-family: var(--font-primary);
-  font-size: 0.75rem;
+  font-size: var(--fs-2xs);
   font-weight: 500;
   color: var(--ai-muted);
 }
 
 .about-card-value {
   font-family: var(--font-primary);
-  font-size: clamp(2.75rem, 3.6vw, 4rem);
+  font-size: var(--fs-2xl);
   font-weight: 500;
   line-height: 1;
   letter-spacing: -0.04em;
@@ -383,7 +383,7 @@
   max-width: 13rem;
   text-align: right;
   font-family: var(--font-primary);
-  font-size: 1.3rem;
+  font-size: var(--fs-md);
   font-weight: 500;
   line-height: 1.2;
   color: var(--base-400);
@@ -392,7 +392,7 @@
 .about-card-copy {
   max-width: 22rem;
   font-family: var(--font-secondary);
-  font-size: 1.1rem;
+  font-size: var(--fs-base);
   line-height: 1.35;
   color: var(--ai-muted);
 }
@@ -446,9 +446,6 @@
     padding-bottom: 4.5rem;
   }
 
-  .about-meta-item {
-    font-size: 1rem;
-  }
 
   .about-meta-item:first-child {
     grid-column: 1 / span 4;
@@ -467,7 +464,7 @@
     margin-top: 3.5rem;
     max-width: none;
     text-indent: 18%;
-    font-size: clamp(2rem, 7.6vw, 3.5rem);
+    font-size: var(--fs-3xl);
     /* globals.css zeroes heading tracking on small screens with !important. */
     letter-spacing: -0.035em !important;
   }
@@ -495,9 +492,6 @@
     gap: 2rem;
   }
 
-  .about-lede {
-    font-size: clamp(1.15rem, 2.2vw, 1.4rem);
-  }
 
   /* On a phone the lede runs 5-6 lines; a square that tall would crush it,
      so it keeps a fixed size at the lede's bottom-right instead. */
@@ -527,13 +521,7 @@
     gap: 1.75rem;
   }
 
-  .about-card-label {
-    font-size: 1.05rem;
-  }
 
-  .about-card-copy {
-    font-size: 0.95rem;
-  }
 
   .about-card-logos {
     flex-wrap: wrap;
@@ -643,9 +631,8 @@
   .about-lede {
     max-width: calc(640 * var(--u));
     text-indent: calc(113 * var(--u));
-    font-size: max(1.125rem, calc(28 * var(--u)));
     font-weight: 400;
-    line-height: max(1.35rem, calc(33 * var(--u)));
+    line-height: 1.18;
     letter-spacing: -0.015em;
   }
 
@@ -678,11 +665,9 @@
   .about-card-index {
     top: calc(40 * var(--u));
     right: calc(36 * var(--u));
-    font-size: max(11px, calc(11 * var(--u)));
   }
 
   .about-card-value {
-    font-size: max(2.25rem, calc(56 * var(--u)));
     letter-spacing: -0.035em;
   }
 
@@ -694,15 +679,13 @@
 
   .about-card-label {
     max-width: calc(230 * var(--u));
-    font-size: max(1rem, calc(22 * var(--u)));
     font-weight: 400;
-    line-height: max(1.3rem, calc(29 * var(--u)));
+    line-height: 1.32;
   }
 
   .about-card-copy {
     max-width: calc(340 * var(--u));
-    font-size: max(0.9rem, calc(19 * var(--u)));
-    line-height: max(1.25rem, calc(28 * var(--u)));
+    line-height: 1.47;
   }
 
   .about-card-logos {

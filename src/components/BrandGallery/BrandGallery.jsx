@@ -120,13 +120,15 @@ export default function BrandGallery() {
         <div className="brand-gallery-note">
           <Copy animateOnScroll={true}>
             <p className="lg">
-              We are a creative content agency specializing
+              {/* The {" "} before each <br /> keeps a word gap once a
+                  breakpoint hides the break and the copy reflows. */}
+              We are a creative content agency specializing{" "}
               <br />
-              in visual storytelling for F&amp;B and lifestyle brands.
+              in visual storytelling for F&amp;B and lifestyle brands.{" "}
               <br />
-              From concept development and shoot planning to
+              From concept development and shoot planning to{" "}
               <br />
-              production, editing and content delivery, we manage the
+              production, editing and content delivery, we manage the{" "}
               <br />
               entire creative process end-to-end.
             </p>

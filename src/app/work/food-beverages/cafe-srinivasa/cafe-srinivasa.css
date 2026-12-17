@@ -28,7 +28,7 @@
 }
 
 .cs-case .cs-brief-title {
-  font-size: clamp(2.5rem, 5.5vw, 5.5rem);
+  font-size: var(--fs-3xl);
 }
 
 .cs-case .cs-brief-lead .cs-copy {
@@ -52,7 +52,7 @@
 }
 
 .cs-case .cs-meta-value {
-  font-size: 1.05rem;
+  font-size: var(--fs-base);
   line-height: 1.35;
 }
 

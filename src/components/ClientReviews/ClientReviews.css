@@ -13,7 +13,7 @@
      gap between the two credit lines - is a multiple of the quote's own type
      size, so the card's proportions hold at any viewport instead of the type
      scaling while fixed rem gaps stay put. */
-  --quote-size: clamp(1.1rem, 2.4vw, 2.5rem);
+  --quote-size: var(--fs-lg);
 }
 
 .client-reviews .review-card {
@@ -110,6 +110,11 @@
 }
 
 @media (min-width: 1000px) {
+  /* The stacked cards are a showcase: the quote steps up to the 2x size. */
+  .client-reviews {
+    --quote-size: var(--fs-xl);
+  }
+
   /* One viewport-tall stage. The cards are stacked on top of each other
      inside it and the pinned timeline slides each one up over the last, so
      the section owns exactly one screen of layout no matter how many

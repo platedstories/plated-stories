@@ -15,7 +15,7 @@
   transform: translateY(0.1rem);
   color: var(--base-400);
   font-family: var(--font-primary);
-  font-size: 1rem;
+  font-size: var(--fs-sm);
   font-weight: 900;
   -webkit-font-smoothing: antialiased;
   letter-spacing: -0.025rem;

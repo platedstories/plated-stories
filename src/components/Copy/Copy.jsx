@@ -82,6 +82,14 @@ function CopyInner({ children, animateOnScroll = true, delay = 0 }) {
         elements.forEach((element) => {
           elementRefs.current.push(element);
 
+          // SplitText turns every <br> into a forced line break, even one a
+          // breakpoint hides with `display: none` - so desktop-only breaks
+          // stranded single words on their own lines on narrow screens. Drop
+          // the hidden ones before splitting; the copy then wraps naturally.
+          element.querySelectorAll("br").forEach((br) => {
+            if (window.getComputedStyle(br).display === "none") br.remove();
+          });
+
           const split = SplitText.create(element, {
             type: "lines",
             mask: "lines",

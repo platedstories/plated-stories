@@ -41,7 +41,7 @@
 }
 
 .dd-case .dd-hero-title {
-  font-size: clamp(3rem, 11vw, 12rem);
+  font-size: var(--fs-6xl);
 }
 
 /* One tile per part, in a row: the same object the chapters below are built
@@ -97,7 +97,7 @@
 }
 
 .dd-case .dd-meta-value {
-  font-size: 1.05rem;
+  font-size: var(--fs-base);
   line-height: 1.35;
 }
 
@@ -123,7 +123,7 @@
 }
 
 .dd-case .dd-brief-title {
-  font-size: clamp(2.5rem, 5.5vw, 5.5rem);
+  font-size: var(--fs-3xl);
 }
 
 .dd-case .dd-brief-lead .cs-copy {
