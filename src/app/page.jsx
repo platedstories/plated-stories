@@ -12,6 +12,7 @@ import Copy from "@/components/Copy/Copy";
 import Hero from "@/components/Hero/Hero";
 import Clients from "@/components/Clients/Clients";
 import AboutIntro from "@/components/AboutIntro/AboutIntro";
+import Services from "@/components/Services/Services";
 import Preloader from "@/components/Preloader/Preloader";
 import React from "react";
 
@@ -24,6 +25,8 @@ const Page = () => {
       <Clients />
 
       <AboutIntro />
+
+      <Services />
 
       <Showreel />
 

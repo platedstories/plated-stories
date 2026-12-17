@@ -1,0 +1,585 @@
+/* ==========================================================================
+   Services - a dark, grain-shot card in the hero's inset frame: an oversized
+   "Services." title, then one accordion row per service. Desktop geometry is
+   measured on the same 1900px artboard as the About intro (--u), so the
+   index column lines up with its still and the content with its edge.
+   ========================================================================== */
+
+.services {
+  --sv-ink: #0f0d0c;
+  --sv-text: #ffffff;
+  --sv-muted: rgba(255, 255, 255, 0.55);
+  --sv-line: rgba(255, 255, 255, 0.12);
+  --sv-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --sv-dur: 0.75s;
+  --u: calc(100vw / 1900);
+
+  position: relative;
+  z-index: 1;
+  /* The hero's 0.5rem frame inset, so both dark cards share an edge. */
+  padding: 4rem 0.5rem 0;
+  background-color: var(--base-100);
+}
+
+.services-card {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 1.5rem;
+  padding: 10rem 2.5rem 9rem;
+  color: var(--sv-text);
+  background-color: var(--sv-ink);
+  /* A soft lift at the top centre, as if lit from above, and a warm bloom
+     of the brand orange rising from the bottom. */
+  background-image: radial-gradient(
+      ellipse 70% 55% at 50% 0%,
+      rgba(255, 255, 255, 0.075),
+      transparent 70%
+    ),
+    radial-gradient(ellipse 65% 45% at 50% 100%, rgba(232, 78, 56, 0.16), transparent 72%);
+}
+
+/* --- Grain: the jitter ------------------------------------------------------
+   The About still's film grain, white on the dark ground and stepped so it
+   shimmers rather than slides. */
+.services-grain {
+  position: absolute;
+  inset: -50%;
+  z-index: -1;
+  opacity: 0.11;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.4 -0.2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation: services-grain 0.9s steps(6) infinite;
+}
+
+@keyframes services-grain {
+  0% { transform: translate(0, 0); }
+  17% { transform: translate(-4%, 3%); }
+  33% { transform: translate(3%, -5%); }
+  50% { transform: translate(-2%, 6%); }
+  67% { transform: translate(5%, -2%); }
+  83% { transform: translate(-5%, -4%); }
+  100% { transform: translate(0, 0); }
+}
+
+/* --- Head: "Services." from the left edge -------------------------------- */
+
+.services-head,
+.services-item {
+  display: grid;
+  grid-template-columns: minmax(0, 453fr) minmax(0, 1357fr);
+}
+
+/* Runs from the card's left edge, over the index column. */
+.services-title {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: flex-start;
+  text-transform: none;
+  font-family: var(--font-primary);
+  font-size: var(--fs-6xl);
+  font-weight: 500;
+  line-height: 0.9;
+  letter-spacing: -0.055em;
+}
+
+.services-title-word {
+  display: inline-flex;
+}
+
+/* A clip per letter, deep enough for the full glyph. The tight tracking
+   makes each glyph wider than its advance, so the clip also reaches past
+   both sides (padding), and the equal negative margin keeps the spacing. */
+.services-char-mask {
+  display: inline-block;
+  overflow: hidden;
+  padding: 0.04em 0.12em 0.08em;
+  margin: -0.04em -0.12em -0.08em;
+}
+
+.services-char {
+  display: inline-block;
+  will-change: transform;
+}
+
+.services-count {
+  margin-left: 0.35em;
+  padding-top: 0.08em;
+  font-size: 0.28em;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--sv-muted);
+}
+
+/* --- Rows ------------------------------------------------------------------- */
+
+.services-list {
+  list-style: none;
+  margin-top: 6rem;
+}
+
+.services-item {
+  --sv-toggle: 3.5rem;
+}
+
+.services-index {
+  display: flex;
+  align-items: center;
+  height: var(--sv-toggle);
+  margin-top: 1.6rem;
+  font-family: var(--font-primary);
+  font-size: var(--fs-base);
+  font-weight: 500;
+  color: var(--sv-muted);
+  transition: color 0.4s ease;
+}
+
+.services-item.is-open .services-index {
+  color: var(--sv-text);
+}
+
+/* Title block, categories, toggle. Stretched trigger covers all of it. */
+.services-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 800fr) minmax(0, 501fr) var(--sv-toggle);
+  align-items: start;
+  padding: 1.6rem 0;
+  border-bottom: 1px solid var(--sv-line);
+}
+
+.services-main {
+  display: flex;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+/* Three stills fanned left-to-right; width opens with the row. */
+.services-thumb {
+  --sv-thumb-w: 12.2rem;
+  --sv-thumb-h: 6.25rem;
+
+  position: relative;
+  flex: none;
+  width: 0;
+  /* Closed rows take no height from it either. */
+  height: 0;
+  margin-right: 0;
+  opacity: 0;
+  transition: width var(--sv-dur) var(--sv-ease), height var(--sv-dur) var(--sv-ease),
+    margin var(--sv-dur) var(--sv-ease), opacity 0.45s ease;
+}
+
+.services-item.is-open .services-thumb {
+  width: var(--sv-thumb-w);
+  height: var(--sv-thumb-h);
+  margin-right: 3.4rem;
+  opacity: 1;
+}
+
+.services-thumb-tile {
+  position: absolute;
+  top: 0;
+  width: var(--sv-thumb-h);
+  height: var(--sv-thumb-h);
+  overflow: hidden;
+  border-radius: 0.9rem;
+  background-color: #2a2522;
+  box-shadow: 0 0.6rem 1.4rem rgba(0, 0, 0, 0.45);
+  transform: translateX(-40%) scale(0.85);
+  transition: transform 0.9s var(--sv-ease), left 0.9s var(--sv-ease);
+}
+
+.services-thumb-tile img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.services-thumb-tile:nth-child(1) { left: 0; z-index: 1; }
+.services-thumb-tile:nth-child(2) { left: 23%; z-index: 2; transition-delay: 0.05s; }
+.services-thumb-tile:nth-child(3) { left: 48.7%; z-index: 3; transition-delay: 0.1s; }
+
+.services-item.is-open .services-thumb-tile:nth-child(1) { transform: rotate(-4deg) scale(0.9); }
+.services-item.is-open .services-thumb-tile:nth-child(2) { transform: rotate(-1deg) scale(0.95); }
+.services-item.is-open .services-thumb-tile:nth-child(3) { transform: rotate(0deg) scale(1); }
+
+/* The jitter on hover: the stack shuffles a few degrees and back. */
+.services-item.is-open .services-row:hover .services-thumb-tile {
+  animation: services-jitter 0.5s steps(3) 2;
+}
+
+.services-item.is-open .services-row:hover .services-thumb-tile:nth-child(2) { animation-delay: 0.06s; }
+.services-item.is-open .services-row:hover .services-thumb-tile:nth-child(3) { animation-delay: 0.12s; }
+
+@keyframes services-jitter {
+  0% { translate: 0 0; rotate: 0deg; }
+  33% { translate: -2px 1px; rotate: -1.5deg; }
+  66% { translate: 2px -1px; rotate: 1.5deg; }
+  100% { translate: 0 0; rotate: 0deg; }
+}
+
+.services-text {
+  min-width: 0;
+  max-width: 28rem;
+}
+
+.services-name {
+  text-transform: none;
+  font-family: var(--font-primary);
+  font-size: var(--fs-lg);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.services-trigger {
+  display: flex;
+  align-items: center;
+  min-height: var(--sv-toggle);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--sv-text);
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: transform var(--sv-dur) var(--sv-ease);
+}
+
+.services-trigger::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.services-trigger:focus-visible {
+  outline: none;
+}
+
+.services-trigger:focus-visible::after {
+  outline: 2px solid var(--sv-text);
+  outline-offset: 4px;
+  border-radius: 0.75rem;
+}
+
+.services-item:not(.is-open) .services-row:hover .services-trigger {
+  transform: translateX(0.6rem);
+}
+
+/* Height 0 -> auto via grid rows. */
+.services-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows var(--sv-dur) var(--sv-ease), opacity 0.4s ease;
+}
+
+.services-item.is-open .services-collapse {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transition: grid-template-rows var(--sv-dur) var(--sv-ease), opacity 0.6s ease 0.15s;
+}
+
+.services-collapse-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.services-desc {
+  padding-top: 0.75rem;
+  font-family: var(--font-primary);
+  font-size: var(--fs-base);
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--sv-muted);
+}
+
+.services-cats {
+  padding-top: 0.6rem;
+}
+
+.services-cats-label {
+  margin-bottom: 1rem;
+  font-family: var(--font-primary);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--sv-muted);
+}
+
+.services-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  list-style: none;
+}
+
+.services-tag {
+  padding: 0.55rem 1rem;
+  border-radius: 10rem;
+  background-color: var(--sv-text);
+  color: var(--sv-ink);
+  font-family: var(--font-primary);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+/* Circle with a plus; the upright bar folds away into a minus when open. */
+.services-toggle {
+  position: relative;
+  width: var(--sv-toggle);
+  height: var(--sv-toggle);
+  border: 1px solid var(--sv-line);
+  border-radius: 50%;
+  color: var(--sv-text);
+  transition: background-color 0.4s ease, border-color 0.4s ease, color 0.4s ease,
+    transform var(--sv-dur) var(--sv-ease);
+}
+
+.services-toggle::before,
+.services-toggle::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 36%;
+  height: 2px;
+  margin: -1px 0 0 -18%;
+  border-radius: 1px;
+  background-color: currentColor;
+  transition: transform var(--sv-dur) var(--sv-ease);
+}
+
+.services-toggle::after {
+  transform: rotate(90deg);
+}
+
+.services-item.is-open .services-toggle::after {
+  transform: rotate(180deg) scaleX(0);
+}
+
+.services-row:hover .services-toggle {
+  background-color: var(--sv-text);
+  border-color: var(--sv-text);
+  color: var(--sv-ink);
+}
+
+/* --- Get started ------------------------------------------------------------
+   White pill; on hover the label rolls up and an identical one rolls in. */
+.services-cta {
+  display: inline-flex;
+  align-items: center;
+  margin: 6rem 0 0 calc(453 / 1810 * 100%);
+  padding: 1.35rem 2.3rem;
+  overflow: hidden;
+  border-radius: 10rem;
+  background-color: var(--sv-text);
+  color: var(--sv-ink);
+  text-decoration: none;
+  transition: transform 0.5s var(--sv-ease);
+}
+
+/* The window the label rolls through. */
+.services-cta-label {
+  display: block;
+  overflow: hidden;
+  font-family: var(--font-primary);
+  font-size: var(--fs-md);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.services-cta-text {
+  position: relative;
+  display: block;
+  transition: transform 0.6s var(--sv-ease);
+}
+
+.services-cta-text::after {
+  content: attr(data-label);
+  position: absolute;
+  top: 100%;
+  left: 0;
+}
+
+.services-cta:hover {
+  transform: scale(1.03);
+}
+
+.services-cta:hover .services-cta-text {
+  transform: translateY(-100%);
+}
+
+.services-cta:focus-visible {
+  outline: 2px solid var(--sv-text);
+  outline-offset: 4px;
+}
+
+/* Screen-reader-only text. */
+.services-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* --- Desktop: artboard geometry ---------------------------------------------
+   On the 1900 artboard: an 8px frame, 37px inner padding (content lands on
+   the About intro's 45px edge), 108px rows, a 56px toggle, a 195x100 stack
+   of stills and the categories starting 800px into the content column. */
+@media (min-width: 1001px) {
+  .services {
+    padding-top: calc(150 * var(--u));
+  }
+
+  .services-card {
+    border-radius: calc(32 * var(--u));
+    padding: calc(140 * var(--u)) calc(37 * var(--u)) calc(130 * var(--u));
+  }
+
+  .services-list {
+    margin-top: calc(110 * var(--u));
+  }
+
+  .services-item {
+    --sv-toggle: max(40px, calc(56 * var(--u)));
+  }
+
+  .services-index {
+    margin-top: calc(26 * var(--u));
+  }
+
+  .services-row {
+    padding: calc(26 * var(--u)) 0;
+  }
+
+  .services-thumb {
+    --sv-thumb-w: calc(195 * var(--u));
+    --sv-thumb-h: calc(100 * var(--u));
+  }
+
+  .services-item.is-open .services-thumb {
+    margin-right: calc(55 * var(--u));
+  }
+
+  .services-thumb-tile {
+    border-radius: calc(14 * var(--u));
+  }
+
+  .services-text {
+    max-width: calc(460 * var(--u));
+  }
+
+  .services-cta {
+    margin-top: calc(100 * var(--u));
+    padding: calc(22 * var(--u)) calc(38 * var(--u));
+  }
+}
+
+/* --- Tablet & phone ----------------------------------------------------------
+   One column: the index over each row, the categories
+   under the copy. */
+@media (max-width: 1000px) {
+  .services {
+    padding-top: 3rem;
+  }
+
+  .services-card {
+    padding: 3.5rem 1.25rem 3.5rem;
+  }
+
+  .services-head,
+  .services-item {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .services-title {
+    letter-spacing: -0.04em;
+  }
+
+  .services-list {
+    margin-top: 3.5rem;
+  }
+
+  .services-item {
+    --sv-toggle: 2.75rem;
+  }
+
+  .services-index {
+    height: auto;
+    margin-top: 1.5rem;
+    font-size: var(--fs-sm);
+  }
+
+  .services-row {
+    grid-template-columns: minmax(0, 1fr) var(--sv-toggle);
+    column-gap: 1rem;
+    padding: 0.5rem 0 1.25rem;
+  }
+
+  .services-main {
+    grid-column: 1;
+    flex-direction: column;
+  }
+
+  .services-thumb {
+    --sv-thumb-w: 9.75rem;
+    --sv-thumb-h: 5rem;
+
+    width: var(--sv-thumb-w);
+  }
+
+  .services-item.is-open .services-thumb {
+    height: var(--sv-thumb-h);
+    margin: 0.5rem 0 0.75rem;
+  }
+
+  .services-cats-wrap {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .services-toggle {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .services-cats {
+    padding-top: 1.25rem;
+  }
+
+  .services-cats-label {
+    margin-bottom: 0.75rem;
+  }
+
+  .services-tag {
+    padding: 0.45rem 0.85rem;
+  }
+
+  .services-cta {
+    margin: 3rem 0 0;
+    padding: 1rem 1.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .services-grain,
+  .services-item.is-open .services-row:hover .services-thumb-tile {
+    animation: none;
+  }
+
+  .services *,
+  .services *::before,
+  .services *::after {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+}
