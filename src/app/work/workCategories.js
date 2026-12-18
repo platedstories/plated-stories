@@ -9,6 +9,7 @@ import { maisonFauxSections } from "@/lib/maison-faux-media";
 import { midashSeries } from "@/lib/midash-media";
 import { myWatchMerchantSeries } from "@/lib/my-watch-merchant-media";
 import { ukiyoInteriorsSeries } from "@/lib/ukiyo-interiors-media";
+import { voraSections } from "@/lib/vora-media";
 import { mediaFromSections } from "@/components/CaseStudy/media";
 
 // The three niches we shoot for, and the client projects under each.
@@ -111,7 +112,14 @@ const categoriesData = [
     title: "Real Estate & Architecture",
     projects: [
       { name: "Ukiyo Interiors", ...mediaFromSections(ukiyoInteriorsSeries) },
-      { name: "Vora", images: previews(40) },
+      {
+        name: "Vora",
+        ...mediaFromSections(voraSections),
+        // One film, no stills - the cards use a frame from it.
+        images: mediaFromSections(voraSections).videos.map(
+          (src) => `${src.split("?")[0]}/ik-thumbnail.jpg`
+        ),
+      },
     ],
   },
 ];
