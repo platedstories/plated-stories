@@ -99,12 +99,22 @@ const planChapters = (series) => {
 
 const CHAPTERS = planChapters(SERIES);
 
-// The hero strip, as Dine & Discover lays it out: one tile per collection,
-// its first still where it has one (a reel otherwise), so the opening row
-// previews five different sets rather than one.
-const HERO_FRAMES = CHAPTERS.map(
-  (chapter) => chapter.media.find((src) => !isVideo(src)) ?? chapter.media[0]
-).slice(0, 5);
+// The hero strip, as Dine & Discover lays it out: five tiles dealt in turn
+// from each chapter's stills (reels if it has none), so the row fills all
+// five slots even with only four chapters.
+const HERO_FRAMES = (() => {
+  const pools = CHAPTERS.map((chapter) => {
+    const stills = chapter.media.filter((src) => !isVideo(src));
+    return stills.length ? stills : chapter.media;
+  });
+  const frames = [];
+  for (let i = 0; frames.length < 5 && pools.some((pool) => i < pool.length); i++) {
+    pools.forEach((pool) => {
+      if (pool[i] && frames.length < 5) frames.push(pool[i]);
+    });
+  }
+  return frames;
+})();
 
 const chapterClass = (chapter) =>
   [

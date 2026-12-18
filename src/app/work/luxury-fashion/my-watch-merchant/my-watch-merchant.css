@@ -37,8 +37,11 @@
   gap: 1.25rem;
 }
 
+/* The name runs long, so it stays on one line and scales with the screen
+   rather than wrapping - capped at the display size the other studies use. */
 .mw-case .mw-hero-title {
-  font-size: var(--fs-6xl);
+  font-size: min(var(--fs-6xl), 7vw);
+  white-space: nowrap;
 }
 
 .mw-case .mw-hero-strip {

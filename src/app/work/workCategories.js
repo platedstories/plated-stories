@@ -8,6 +8,7 @@ import { homeBakersSections } from "@/lib/home-bakers-media";
 import { maisonFauxSections } from "@/lib/maison-faux-media";
 import { midashSeries } from "@/lib/midash-media";
 import { myWatchMerchantSeries } from "@/lib/my-watch-merchant-media";
+import { ukiyoInteriorsSeries } from "@/lib/ukiyo-interiors-media";
 import { mediaFromSections } from "@/components/CaseStudy/media";
 
 // The three niches we shoot for, and the client projects under each.
@@ -109,7 +110,7 @@ const categoriesData = [
     key: "real-estate-architecture",
     title: "Real Estate & Architecture",
     projects: [
-      { name: "Ukiyo Interiors", images: previews(37) },
+      { name: "Ukiyo Interiors", ...mediaFromSections(ukiyoInteriorsSeries) },
       { name: "Vora", images: previews(40) },
     ],
   },
