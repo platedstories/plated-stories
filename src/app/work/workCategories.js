@@ -1,3 +1,4 @@
+import { bafticSeries } from "@/lib/baftic-media";
 import { cafeSrinivasaSeries } from "@/lib/cafe-srinivasa-media";
 import { cafeTohSections } from "@/lib/cafe-toh-media";
 import { dineAndDiscoverSections } from "@/lib/dine-and-discover-media";
@@ -74,7 +75,14 @@ const categoriesData = [
     key: "luxury-fashion",
     title: "Luxury & Fashion",
     projects: [
-      { name: "Baftic", images: previews(25) },
+      {
+        name: "Baftic",
+        ...mediaFromSections(bafticSeries),
+        // Reels only, like Maison Faux - the cards use a frame from each.
+        images: mediaFromSections(bafticSeries).videos.map(
+          (src) => `${src.split("?")[0]}/ik-thumbnail.jpg`
+        ),
+      },
       { name: "Kyomi", images: previews(28) },
       { name: "Midash", images: previews(31) },
       { name: "My Watch Merchant", images: previews(34) },
