@@ -1,0 +1,340 @@
+/* My Watch Merchant - laid out like Kyomi (kyomi.css), re-scoped from
+   .ky-case to .mw-case so the two pages can change independently.
+
+   The contents card, the chapter flow, the frames, the marquee, the viewer
+   and the closing all come from @/components/CaseStudy/CaseStudy.css. This
+   file carries the hero (as Dine & Discover lays it out), the brief (as
+   Cafe Srinivasa lays it out) and one block per chapter layout - MyWatchMerchant.jsx
+   picks the layout from each collection's media and tags the chapter
+   .mw-<layout>. Scoped under .mw-case, which sits alongside .case-study on
+   the page root. */
+
+/* ----------------------------------------------------------------- hero */
+
+/* Dine & Discover's hero, re-scoped: the label and title, then one tile per
+   collection in a hand-laid row. */
+.mw-case .mw-hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: flex-end;
+  /* Clears the fixed header. */
+  padding-top: clamp(7rem, 14vh, 11rem);
+  padding-bottom: clamp(2.5rem, 6vh, 5rem);
+  overflow: hidden;
+}
+
+.mw-case .mw-hero-inner {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.75rem, 4vh, 3rem);
+}
+
+.mw-case .mw-hero-lead {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.mw-case .mw-hero-title {
+  font-size: var(--fs-6xl);
+}
+
+.mw-case .mw-hero-strip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(0.6rem, 1vw, 1rem);
+  pointer-events: none;
+}
+
+.mw-case .mw-tile {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border: 1px solid var(--cs-line);
+  border-radius: 0.35rem;
+  overflow: hidden;
+  background-color: var(--cs-panel);
+  transform: rotate(-1.4deg);
+  will-change: transform;
+}
+
+/* Every other tile leans the other way and sits a little lower, so the row
+   reads as a hand-laid set rather than a filmstrip. */
+.mw-case .mw-hero-tile--2,
+.mw-case .mw-hero-tile--4 {
+  transform: translateY(1.5rem) rotate(1.6deg);
+}
+
+.mw-case .mw-tile img,
+.mw-case .mw-tile video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+/* ---------------------------------------------------------------- brief */
+
+.mw-case .mw-brief {
+  padding: clamp(5rem, 11vh, 9rem) 0 clamp(3rem, 7vh, 6rem);
+}
+
+.mw-case .mw-brief-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: start;
+}
+
+.mw-case .mw-brief-lead {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.mw-case .mw-brief-title {
+  font-size: var(--fs-3xl);
+}
+
+.mw-case .mw-brief-lead .cs-copy {
+  margin-top: 1rem;
+  max-width: 44rem;
+}
+
+.mw-case .mw-meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: clamp(1.5rem, 3vh, 2.5rem);
+  padding-top: 2rem;
+  border-top: 1px solid var(--cs-line);
+}
+
+.mw-case .mw-meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.mw-case .mw-meta-value {
+  font-size: var(--fs-base);
+  line-height: 1.35;
+}
+
+/* -------------------------------------------------------- every chapter */
+
+/* Every non-marquee chapter lays its frames out as a grid rather than the
+   shared CSS-columns masonry: the sets here are small and same-shaped, and
+   a grid keeps them on one row instead of balancing them into columns. */
+.mw-case .mw-chapter .cs-gallery {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr));
+  gap: var(--cs-gap);
+  align-items: start;
+  column-count: auto;
+}
+
+.mw-case .mw-chapter .cs-gallery > .cs-frame {
+  margin-bottom: 0;
+}
+
+/* A set made only of reels keeps the full vertical frame - their titles
+   sit in the top third, which the 4:5 tile would crop off. */
+.mw-case .mw-chapter--tall .cs-frame img,
+.mw-case .mw-chapter--tall .cs-frame video,
+.mw-case .mw-chapter--tall .cs-frame--video {
+  aspect-ratio: 9 / 16;
+}
+
+/* ------------------------------------------------------ split chapters */
+
+/* feature, trio, pair and solo sit the copy beside the media. The media
+   column's width is set per layout (--media-col) so each set lands at a
+   size that fits a laptop screen; the copy takes what is left. */
+.mw-case :is(.mw-feature, .mw-trio, .mw-pair, .mw-solo) .cs-series-inner {
+  display: grid;
+  grid-template-columns: minmax(16rem, 1fr) minmax(0, var(--media-col));
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+}
+
+.mw-case .mw-chapter--reverse .cs-series-inner {
+  grid-template-columns: minmax(0, var(--media-col)) minmax(16rem, 1fr);
+}
+
+.mw-case .mw-chapter--reverse .cs-series-head {
+  order: 2;
+}
+
+.mw-case .mw-feature {
+  --media-col: 40rem;
+}
+
+.mw-case .mw-trio {
+  --media-col: 2.4fr;
+}
+
+.mw-case .mw-pair {
+  --media-col: 46rem;
+}
+
+.mw-case .mw-solo {
+  --media-col: 24rem;
+}
+
+/* The middle frame of a trio, and the second of a pair, sits lower than
+   its neighbours, so the set reads as laid by hand rather than as a grid.
+   A margin rather than a transform: the rise-in animation owns the frames'
+   transform. */
+.mw-case :is(.mw-trio, .mw-pair) .cs-gallery > .cs-frame:nth-child(2) {
+  margin-top: clamp(1.5rem, 4vw, 3rem);
+}
+
+/* A pair of vertical reels holds a narrower column than a pair of 4:5
+   stills, so each reel stays within a laptop screen's height. */
+.mw-case .mw-pair.mw-chapter--tall {
+  --media-col: 36rem;
+}
+
+/* ----------------------------------------------------------------- wide */
+
+/* One landscape reel: copy above, the frame at its full 16:9 underneath,
+   held short of the full width so it reads as a screen, not a banner. */
+.mw-case .mw-wide .cs-gallery {
+  max-width: 64rem;
+}
+
+.mw-case .mw-wide .cs-frame img,
+.mw-case .mw-wide .cs-frame video,
+.mw-case .mw-wide .cs-frame--video {
+  aspect-ratio: 16 / 9;
+}
+
+/* -------------------------------------------------------------- feature */
+
+/* A reel among stills: the reel leads, tall in the first column, and the
+   stills stack in the second. At 1.4 : 1 the stacked 4:5 tiles make the
+   reel's slot about 9:16, so it shows near-whole. */
+.mw-case .mw-feature .cs-gallery {
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  align-items: stretch;
+}
+
+.mw-case .mw-feature .cs-gallery > .cs-frame:first-child {
+  grid-row: span 2;
+  aspect-ratio: auto;
+}
+
+.mw-case .mw-feature .cs-gallery > .cs-frame:first-child img,
+.mw-case .mw-feature .cs-gallery > .cs-frame:first-child video {
+  aspect-ratio: auto;
+  height: 100%;
+}
+
+/* The lead sits on the far side from the copy, so the stills meet it. */
+.mw-case .mw-feature.mw-chapter--reverse .cs-gallery {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+}
+
+.mw-case .mw-feature.mw-chapter--reverse .cs-gallery > .cs-frame:first-child {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+
+/* ----------------------------------------------------------- responsive */
+
+@media (max-width: 1000px) {
+  .mw-case .mw-hero {
+    min-height: auto;
+    padding-top: 7.5rem;
+    padding-bottom: 2.5rem;
+  }
+
+  .mw-case .mw-hero-strip {
+    padding-bottom: 1rem;
+  }
+
+  .mw-case .mw-hero-tile--2,
+  .mw-case .mw-hero-tile--4 {
+    transform: translateY(0.75rem) rotate(1.6deg);
+  }
+
+  .mw-case .mw-brief-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .mw-case .mw-brief-lead .cs-copy {
+    max-width: none;
+  }
+
+  /* Every chapter stacks: copy, then media. */
+  .mw-case :is(.mw-feature, .mw-trio, .mw-pair, .mw-solo) .cs-series-inner,
+  .mw-case .mw-chapter--reverse .cs-series-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .mw-case .mw-chapter--reverse .cs-series-head {
+    order: 0;
+  }
+
+  .mw-case :is(.mw-feature, .mw-pair) .cs-gallery {
+    max-width: 40rem;
+  }
+
+  .mw-case .mw-solo .cs-gallery {
+    max-width: 24rem;
+  }
+}
+
+@media (max-width: 640px) {
+  /* Five tiles are postage stamps on a phone - show three. */
+  .mw-case .mw-hero-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .mw-case .mw-hero-tile--4,
+  .mw-case .mw-hero-tile--5 {
+    display: none;
+  }
+
+  .mw-case .mw-meta {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  /* A row of three is postage stamps on a phone - run it as a swipeable
+     strip instead, each frame wide enough to read, the next peeking in. */
+  .mw-case :is(.mw-trio, .mw-grid) .cs-gallery {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    margin-right: -1.25rem;
+    padding-right: 1.25rem;
+  }
+
+  .mw-case :is(.mw-trio, .mw-grid) .cs-gallery::-webkit-scrollbar {
+    display: none;
+  }
+
+  .mw-case :is(.mw-trio, .mw-grid) .cs-gallery > .cs-frame {
+    flex: 0 0 72%;
+    scroll-snap-align: start;
+  }
+
+  .mw-case .mw-chapter--tall:is(.mw-trio, .mw-grid) .cs-gallery > .cs-frame {
+    flex-basis: 62%;
+  }
+
+  .mw-case :is(.mw-trio, .mw-pair) .cs-gallery > .cs-frame:nth-child(2) {
+    margin-top: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mw-case .mw-tile {
+    transform: none;
+  }
+}

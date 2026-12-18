@@ -7,6 +7,7 @@ import { kyomiSeries } from "@/lib/kyomi-media";
 import { homeBakersSections } from "@/lib/home-bakers-media";
 import { maisonFauxSections } from "@/lib/maison-faux-media";
 import { midashSeries } from "@/lib/midash-media";
+import { myWatchMerchantSeries } from "@/lib/my-watch-merchant-media";
 import { mediaFromSections } from "@/components/CaseStudy/media";
 
 // The three niches we shoot for, and the client projects under each.
@@ -94,7 +95,14 @@ const categoriesData = [
           (src) => `${src.split("?")[0]}/ik-thumbnail.jpg`
         ),
       },
-      { name: "My Watch Merchant", images: previews(34) },
+      {
+        name: "My Watch Merchant",
+        ...mediaFromSections(myWatchMerchantSeries),
+        // Reels only, like Baftic - the cards use a frame from each.
+        images: mediaFromSections(myWatchMerchantSeries).videos.map(
+          (src) => `${src.split("?")[0]}/ik-thumbnail.jpg`
+        ),
+      },
     ],
   },
   {
