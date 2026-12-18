@@ -1,0 +1,186 @@
+/* Midash - laid out like Baftic (baftic.css), re-scoped from .bf-case to
+   .md-case so the two pages can change independently.
+
+   The contents card, the chapter flow, the frames, the viewer and the
+   closing all come from @/components/CaseStudy/CaseStudy.css. The header
+   and showcase use ProjectPage.css / Showreel.css. This file carries the
+   brief (as Cafe Srinivasa lays it out) and the split chapter: copy beside
+   full-height reels, three or a pair. Scoped under .md-case, which sits
+   alongside .case-study on the page root. */
+
+/* ---------------------------------------------------------------- brief */
+
+.md-case .md-brief {
+  padding: clamp(5rem, 11vh, 9rem) 0 clamp(3rem, 7vh, 6rem);
+}
+
+.md-case .md-brief-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: start;
+}
+
+.md-case .md-brief-lead {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.md-case .md-brief-title {
+  font-size: var(--fs-3xl);
+}
+
+.md-case .md-brief-lead .cs-copy {
+  margin-top: 1rem;
+  max-width: 44rem;
+}
+
+.md-case .md-meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: clamp(1.5rem, 3vh, 2.5rem);
+  padding-top: 2rem;
+  border-top: 1px solid var(--cs-line);
+}
+
+.md-case .md-meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.md-case .md-meta-value {
+  font-size: var(--fs-base);
+  line-height: 1.35;
+}
+
+/* --------------------------------------------------------------- split */
+
+/* The copy on one side, the three reels on the other. Fractions rather than
+   a fixed width so the reels keep a third of the row each and the copy never
+   gets squeezed below a readable measure. */
+.md-case .md-split .cs-series-inner {
+  display: grid;
+  grid-template-columns: minmax(16rem, 1fr) minmax(0, 2fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+}
+
+.md-case .md-split--reverse .cs-series-inner {
+  grid-template-columns: minmax(0, 2fr) minmax(16rem, 1fr);
+}
+
+.md-case .md-split--reverse .cs-series-head {
+  order: 2;
+}
+
+.md-case .md-split .cs-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--cs-gap);
+  align-items: start;
+}
+
+.md-case .md-split .cs-gallery .cs-frame {
+  margin-bottom: 0;
+}
+
+/* Full vertical frame: the reels' on-screen titles sit in the top third,
+   which the shared 4:5 tile would crop off. */
+.md-case .md-split .cs-frame img,
+.md-case .md-split .cs-frame video,
+.md-case .md-split .cs-frame--video {
+  aspect-ratio: 9 / 16;
+}
+
+/* A pair: two columns, and a narrower media column so each reel lands at
+   about the size of one in a trio rather than stretching to fill it. */
+.md-case .md-split--pair .cs-series-inner {
+  grid-template-columns: minmax(16rem, 1fr) minmax(0, 1fr);
+}
+
+.md-case .md-split--pair.md-split--reverse .cs-series-inner {
+  grid-template-columns: minmax(0, 1fr) minmax(16rem, 1fr);
+}
+
+.md-case .md-split--pair .cs-gallery {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* The middle reel sits lower than its neighbours, so the set reads as laid
+   by hand rather than as a grid. A margin rather than a transform: the
+   rise-in animation owns the frames' transform. */
+.md-case .md-split .cs-gallery .cs-frame:nth-child(2) {
+  margin-top: clamp(1.5rem, 4vw, 3rem);
+}
+
+/* ----------------------------------------------------------- responsive */
+
+@media (max-width: 1000px) {
+  .md-case .md-brief-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .md-case .md-brief-lead .cs-copy {
+    max-width: none;
+  }
+
+  /* Chapters stack like every other study: copy, then media. */
+  .md-case .md-split .cs-series-inner,
+  .md-case .md-split--reverse .cs-series-inner,
+  .md-case .md-split--pair.md-split--reverse .cs-series-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .md-case .md-split--reverse .cs-series-head {
+    order: 0;
+  }
+
+  /* Stacked, a pair would stretch to the full width and run past the
+     screen - hold it to the size of two reels in a trio. */
+  .md-case .md-split--pair .cs-gallery {
+    max-width: 36rem;
+  }
+
+}
+
+@media (max-width: 640px) {
+  .md-case .md-meta {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  /* Three reels across a phone are postage stamps - run them as a swipeable
+     strip instead, each wide enough to read, the next one peeking in. */
+  .md-case .md-split .cs-gallery {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    margin-right: -1.25rem;
+    padding-right: 1.25rem;
+  }
+
+  .md-case .md-split .cs-gallery::-webkit-scrollbar {
+    display: none;
+  }
+
+  .md-case .md-split .cs-gallery .cs-frame {
+    flex: 0 0 62%;
+    scroll-snap-align: start;
+  }
+
+  .md-case .md-split .cs-gallery .cs-frame:nth-child(2) {
+    margin-top: 0;
+  }
+
+  /* Two reels still fit side by side on a phone - no need to swipe. */
+  .md-case .md-split--pair .cs-gallery {
+    display: grid;
+    overflow: visible;
+    margin-right: 0;
+    padding-right: 0;
+  }
+}

@@ -6,6 +6,7 @@ import { hiveCafeSections } from "@/lib/hive-cafe-media";
 import { kyomiSeries } from "@/lib/kyomi-media";
 import { homeBakersSections } from "@/lib/home-bakers-media";
 import { maisonFauxSections } from "@/lib/maison-faux-media";
+import { midashSeries } from "@/lib/midash-media";
 import { mediaFromSections } from "@/components/CaseStudy/media";
 
 // The three niches we shoot for, and the client projects under each.
@@ -85,7 +86,14 @@ const categoriesData = [
         ),
       },
       { name: "Kyomi", ...mediaFromSections(kyomiSeries) },
-      { name: "Midash", images: previews(31) },
+      {
+        name: "Midash",
+        ...mediaFromSections(midashSeries),
+        // Reels only, like Baftic - the cards use a frame from each.
+        images: mediaFromSections(midashSeries).videos.map(
+          (src) => `${src.split("?")[0]}/ik-thumbnail.jpg`
+        ),
+      },
       { name: "My Watch Merchant", images: previews(34) },
     ],
   },
