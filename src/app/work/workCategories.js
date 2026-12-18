@@ -3,6 +3,7 @@ import { cafeSrinivasaSeries } from "@/lib/cafe-srinivasa-media";
 import { cafeTohSections } from "@/lib/cafe-toh-media";
 import { dineAndDiscoverSections } from "@/lib/dine-and-discover-media";
 import { hiveCafeSections } from "@/lib/hive-cafe-media";
+import { kyomiSeries } from "@/lib/kyomi-media";
 import { homeBakersSections } from "@/lib/home-bakers-media";
 import { maisonFauxSections } from "@/lib/maison-faux-media";
 import { mediaFromSections } from "@/components/CaseStudy/media";
@@ -83,7 +84,7 @@ const categoriesData = [
           (src) => `${src.split("?")[0]}/ik-thumbnail.jpg`
         ),
       },
-      { name: "Kyomi", images: previews(28) },
+      { name: "Kyomi", ...mediaFromSections(kyomiSeries) },
       { name: "Midash", images: previews(31) },
       { name: "My Watch Merchant", images: previews(34) },
     ],

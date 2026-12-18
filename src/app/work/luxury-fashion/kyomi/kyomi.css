@@ -1,0 +1,319 @@
+/* Kyomi - what is genuinely this project's own.
+
+   The contents card, the chapter flow, the frames, the marquee, the viewer
+   and the closing all come from @/components/CaseStudy/CaseStudy.css. This
+   file carries the hero (as Dine & Discover lays it out), the brief (as
+   Cafe Srinivasa lays it out) and one block per chapter layout - Kyomi.jsx
+   picks the layout from each collection's media and tags the chapter
+   .ky-<layout>. Scoped under .ky-case, which sits alongside .case-study on
+   the page root. */
+
+/* ----------------------------------------------------------------- hero */
+
+/* Dine & Discover's hero, re-scoped: the label and title, then one tile per
+   collection in a hand-laid row. */
+.ky-case .ky-hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: flex-end;
+  /* Clears the fixed header. */
+  padding-top: clamp(7rem, 14vh, 11rem);
+  padding-bottom: clamp(2.5rem, 6vh, 5rem);
+  overflow: hidden;
+}
+
+.ky-case .ky-hero-inner {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.75rem, 4vh, 3rem);
+}
+
+.ky-case .ky-hero-lead {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.ky-case .ky-hero-title {
+  font-size: var(--fs-6xl);
+}
+
+.ky-case .ky-hero-strip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(0.6rem, 1vw, 1rem);
+  pointer-events: none;
+}
+
+.ky-case .ky-tile {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border: 1px solid var(--cs-line);
+  border-radius: 0.35rem;
+  overflow: hidden;
+  background-color: var(--cs-panel);
+  transform: rotate(-1.4deg);
+  will-change: transform;
+}
+
+/* Every other tile leans the other way and sits a little lower, so the row
+   reads as a hand-laid set rather than a filmstrip. */
+.ky-case .ky-hero-tile--2,
+.ky-case .ky-hero-tile--4 {
+  transform: translateY(1.5rem) rotate(1.6deg);
+}
+
+.ky-case .ky-tile img,
+.ky-case .ky-tile video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+/* ---------------------------------------------------------------- brief */
+
+.ky-case .ky-brief {
+  padding: clamp(5rem, 11vh, 9rem) 0 clamp(3rem, 7vh, 6rem);
+}
+
+.ky-case .ky-brief-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: start;
+}
+
+.ky-case .ky-brief-lead {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.ky-case .ky-brief-title {
+  font-size: var(--fs-3xl);
+}
+
+.ky-case .ky-brief-lead .cs-copy {
+  margin-top: 1rem;
+  max-width: 44rem;
+}
+
+.ky-case .ky-meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: clamp(1.5rem, 3vh, 2.5rem);
+  padding-top: 2rem;
+  border-top: 1px solid var(--cs-line);
+}
+
+.ky-case .ky-meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.ky-case .ky-meta-value {
+  font-size: var(--fs-base);
+  line-height: 1.35;
+}
+
+/* -------------------------------------------------------- every chapter */
+
+/* Every non-marquee chapter lays its frames out as a grid rather than the
+   shared CSS-columns masonry: the sets here are small and same-shaped, and
+   a grid keeps them on one row instead of balancing them into columns. */
+.ky-case .ky-chapter .cs-gallery {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr));
+  gap: var(--cs-gap);
+  align-items: start;
+  column-count: auto;
+}
+
+.ky-case .ky-chapter .cs-gallery > .cs-frame {
+  margin-bottom: 0;
+}
+
+/* A set made only of reels keeps the full vertical frame - their titles
+   sit in the top third, which the 4:5 tile would crop off. */
+.ky-case .ky-chapter--tall .cs-frame img,
+.ky-case .ky-chapter--tall .cs-frame video,
+.ky-case .ky-chapter--tall .cs-frame--video {
+  aspect-ratio: 9 / 16;
+}
+
+/* ------------------------------------------------------ split chapters */
+
+/* feature, trio, pair and solo sit the copy beside the media. The media
+   column's width is set per layout (--media-col) so each set lands at a
+   size that fits a laptop screen; the copy takes what is left. */
+.ky-case :is(.ky-feature, .ky-trio, .ky-pair, .ky-solo) .cs-series-inner {
+  display: grid;
+  grid-template-columns: minmax(16rem, 1fr) minmax(0, var(--media-col));
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+}
+
+.ky-case .ky-chapter--reverse .cs-series-inner {
+  grid-template-columns: minmax(0, var(--media-col)) minmax(16rem, 1fr);
+}
+
+.ky-case .ky-chapter--reverse .cs-series-head {
+  order: 2;
+}
+
+.ky-case .ky-feature {
+  --media-col: 40rem;
+}
+
+.ky-case .ky-trio {
+  --media-col: 2.4fr;
+}
+
+.ky-case .ky-pair {
+  --media-col: 46rem;
+}
+
+.ky-case .ky-solo {
+  --media-col: 24rem;
+}
+
+/* The middle frame of a trio, and the second of a pair, sits lower than
+   its neighbours, so the set reads as laid by hand rather than as a grid.
+   A margin rather than a transform: the rise-in animation owns the frames'
+   transform. */
+.ky-case :is(.ky-trio, .ky-pair) .cs-gallery > .cs-frame:nth-child(2) {
+  margin-top: clamp(1.5rem, 4vw, 3rem);
+}
+
+/* -------------------------------------------------------------- feature */
+
+/* A reel among stills: the reel leads, tall in the first column, and the
+   stills stack in the second. At 1.4 : 1 the stacked 4:5 tiles make the
+   reel's slot about 9:16, so it shows near-whole. */
+.ky-case .ky-feature .cs-gallery {
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  align-items: stretch;
+}
+
+.ky-case .ky-feature .cs-gallery > .cs-frame:first-child {
+  grid-row: span 2;
+  aspect-ratio: auto;
+}
+
+.ky-case .ky-feature .cs-gallery > .cs-frame:first-child img,
+.ky-case .ky-feature .cs-gallery > .cs-frame:first-child video {
+  aspect-ratio: auto;
+  height: 100%;
+}
+
+/* The lead sits on the far side from the copy, so the stills meet it. */
+.ky-case .ky-feature.ky-chapter--reverse .cs-gallery {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+}
+
+.ky-case .ky-feature.ky-chapter--reverse .cs-gallery > .cs-frame:first-child {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+
+/* ----------------------------------------------------------- responsive */
+
+@media (max-width: 1000px) {
+  .ky-case .ky-hero {
+    min-height: auto;
+    padding-top: 7.5rem;
+    padding-bottom: 2.5rem;
+  }
+
+  .ky-case .ky-hero-strip {
+    padding-bottom: 1rem;
+  }
+
+  .ky-case .ky-hero-tile--2,
+  .ky-case .ky-hero-tile--4 {
+    transform: translateY(0.75rem) rotate(1.6deg);
+  }
+
+  .ky-case .ky-brief-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .ky-case .ky-brief-lead .cs-copy {
+    max-width: none;
+  }
+
+  /* Every chapter stacks: copy, then media. */
+  .ky-case :is(.ky-feature, .ky-trio, .ky-pair, .ky-solo) .cs-series-inner,
+  .ky-case .ky-chapter--reverse .cs-series-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .ky-case .ky-chapter--reverse .cs-series-head {
+    order: 0;
+  }
+
+  .ky-case :is(.ky-feature, .ky-pair) .cs-gallery {
+    max-width: 40rem;
+  }
+
+  .ky-case .ky-solo .cs-gallery {
+    max-width: 24rem;
+  }
+}
+
+@media (max-width: 640px) {
+  /* Five tiles are postage stamps on a phone - show three. */
+  .ky-case .ky-hero-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .ky-case .ky-hero-tile--4,
+  .ky-case .ky-hero-tile--5 {
+    display: none;
+  }
+
+  .ky-case .ky-meta {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  /* A row of three is postage stamps on a phone - run it as a swipeable
+     strip instead, each frame wide enough to read, the next peeking in. */
+  .ky-case :is(.ky-trio, .ky-grid) .cs-gallery {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    margin-right: -1.25rem;
+    padding-right: 1.25rem;
+  }
+
+  .ky-case :is(.ky-trio, .ky-grid) .cs-gallery::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ky-case :is(.ky-trio, .ky-grid) .cs-gallery > .cs-frame {
+    flex: 0 0 72%;
+    scroll-snap-align: start;
+  }
+
+  .ky-case .ky-chapter--tall:is(.ky-trio, .ky-grid) .cs-gallery > .cs-frame {
+    flex-basis: 62%;
+  }
+
+  .ky-case :is(.ky-trio, .ky-pair) .cs-gallery > .cs-frame:nth-child(2) {
+    margin-top: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ky-case .ky-tile {
+    transform: none;
+  }
+}
