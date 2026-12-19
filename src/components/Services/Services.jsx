@@ -15,8 +15,8 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
 const SERVICES = [
   {
     title: "Content Curation",
-    copy: "Monthly and project-based content plans built around your menu, your moments and what your audience actually stops to watch.",
-    tags: ["Content strategy", "Monthly calendars", "Trend-adapted reels", "Carousel concepts"],
+    copy: "Monthly and project-based content plans built around your brand identity, aesthetics and goals—with optional scheduling and social media management.",
+    tags: ["Content strategy", "Monthly calendars", "Scheduling & SMM", "Carousel concepts"],
     images: [
       "https://ik.imagekit.io/platedstories/vfwd.jpeg",
       "https://ik.imagekit.io/platedstories/poklu.jpeg",
@@ -25,8 +25,8 @@ const SERVICES = [
   },
   {
     title: "Creative Direction",
-    copy: "One clear visual voice for the brand, from the first idea and script to how every frame is lit, styled and plated.",
-    tags: ["Ideation", "Scripting", "Food styling", "Brand messaging"],
+    copy: "A customized content deck with concepts, references and planned deliverables—uniting aesthetics, storytelling and strategy before shoot day.",
+    tags: ["Content decks", "Ideation & scripting", "Food & brand styling", "Visual identity"],
     images: [
       "https://ik.imagekit.io/platedstories/xgfcv.jpeg",
       "https://ik.imagekit.io/platedstories/dcbhj.jpeg",
@@ -35,8 +35,8 @@ const SERVICES = [
   },
   {
     title: "Shooting & Editing",
-    copy: "Food and lifestyle stills and reels, shot on location and cut for the feed, delivered ready to post.",
-    tags: ["Food photography", "Reels", "Founder-led stories", "Editing"],
+    copy: "Dedicated shoot days and complete post-production for F&B and lifestyle brands, delivering finalized content within 5–7 business days.",
+    tags: ["Food & lifestyle", "Trend-adapted reels", "Founder-led stories", "Editing & delivery"],
     images: [
       "https://ik.imagekit.io/platedstories/svdhbj.jpeg",
       "https://ik.imagekit.io/platedstories/hbjfsd.jpeg",

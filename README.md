@@ -1,8 +1,8 @@
 # Plated Stories
 
-Plated Stories is a content creation studio dedicated to the Food & Beverage industry. From cafes and cloud kitchens to packaged goods, we craft high-quality, visually rich content that tells each brand's story in the most appetizing way.
+Plated Stories is a creative content agency for F&B and lifestyle brands with emphasis on high-quality, visually rich content.
 
-Because great taste deserves great visuals.
+We craft stories that people can taste.
 
 ## Company
 
@@ -10,9 +10,7 @@ Because great taste deserves great visuals.
 
 ## About
 
-Welcome to Plated Stories.
-
-We create high-quality food content for cafes, restaurants, cloud kitchens, packaged goods, and F&B brands that want their visuals to feel as considered as their flavors. Our work brings together styling, videography, photography, brand storytelling, and content strategy to help food brands stand out with clarity and appetite.
+Plated Stories is a creative content agency specializing in visual storytelling for F&B and lifestyle brands. From concept development and shoot planning to production, editing and content delivery, we manage the entire creative process end-to-end. Our work combines strategy, creativity and high-quality execution to create content that not only looks beautiful but also communicates a brand’s identity, engages its audience and supports business growth. Whether it’s a cafe, restaurant, home baker, jewellery brand or interior design studio, we help brands tell stories that people remember.
 
 ## Team
 

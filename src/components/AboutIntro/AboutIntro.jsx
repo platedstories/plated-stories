@@ -31,12 +31,12 @@ const STATS = [
 
 // Lede beside the still: a short lead in full ink, the rest muted.
 const LEDE = {
-  lead: "Story first, start to finish.",
-  rest: "We start with the brand - its identity, its audience, its goals - and build every frame around a story worth telling.",
+  lead: "Stories that people remember.",
+  rest: "From concept development and shoot planning to production, editing and delivery, we manage the entire creative process end-to-end.",
 };
 
 const DELIVERY_COPY =
-  "Production, editing and delivery, handled end to end for every brand.";
+  "Finalized content delivered within 5–7 business days after shoot day.";
 
 // A few of the brands behind the numbers, from the clients' own logo files.
 const LOGO_CLIENTS = ["midash", "my-watch-merchant", "cafe-toh"];

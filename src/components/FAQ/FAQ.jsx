@@ -15,19 +15,19 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
 const FAQS = [
   {
     q: "What services do you offer?",
-    a: "Three: Content Curation, Creative Direction, and Shooting & Editing. That covers the content plan and calendar, the idea, script and food styling, and the stills and reels themselves, delivered ready to post.",
+    a: "Monthly and project-based Content Curation, Creative Direction, and Shooting & Editing. For brands looking for end-to-end support, we also assist with content planning, scheduling and social media management.",
   },
   {
     q: "Who do you work with?",
-    a: "Mostly food and beverage brands: cafés, restaurants, bakeries and home bakers. We also shoot for luxury fashion and real estate & architecture brands that want the same care in how they look.",
+    a: "Anyone wanting to enhance their presence on Instagram through content. Our experience spans food & beverage, restaurants & hospitality, home bakers, fashion, jewellery, watches & accessories, interior design, lifestyle and consumer brands.",
   },
   {
     q: "What's your typical timeline?",
-    a: "It depends on the scope. A single shoot moves faster than a monthly content plan. After our first call we share a clear schedule with the proposal, so you know when everything lands before we start.",
+    a: "After shoot day, our team handles the complete editing and post-production process and delivers finalized content within 5–7 business days.",
   },
   {
     q: "What's your process like?",
-    a: "We start with your menu, your brand and what your audience stops to watch. From there we plan, script and style each shoot, shoot on location, then edit and deliver. Our team talks you through every step.",
+    a: "We begin by understanding your brand’s identity, aesthetics, goals and requirements, then create a customized content deck with concepts, references and planned deliverables. Once approved, we schedule a dedicated shoot day to capture the month’s content, followed by editing and delivery within 5–7 business days.",
   },
   {
     q: "Where are you based?",
@@ -35,7 +35,7 @@ const FAQS = [
   },
   {
     q: "What's your pricing structure?",
-    a: "We work on monthly content plans or on a per-project basis. Pricing is transparent, with no hidden fees: you get a clear quote for the scope we agree on.",
+    a: "We work on monthly retainers or on a project basis, tailored to your brand’s goals and planned deliverables.",
   },
   {
     q: "How do we get started?",

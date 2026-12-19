@@ -1,7 +1,7 @@
 {
   "name": "plated-stories",
   "version": "0.1.0",
-  "description": "Plated Stories is a content creation studio dedicated to visually rich Food & Beverage storytelling.",
+  "description": "Plated Stories is a creative content agency for F&B and lifestyle brands with emphasis on high-quality, visually rich content.",
   "private": true,
   "scripts": {
     "dev": "next dev",

@@ -20,20 +20,21 @@ const CTACard = () => {
               <Copy animateOnScroll={true}>
                 <p>
                   In a world overflowing with content, numbers alone aren&rsquo;t
-                  enough. We combine premium production with strategic
-                  storytelling to create content that resonates with audiences
-                  and aligns with business goals.
+                  enough. At Plated Stories, we combine premium production with
+                  strategic storytelling to create content that resonates with
+                  audiences and aligns with business goals.
                 </p>
 
                 <p>
-                  We don't create content for the sake of posting. We focus
-                  on crafting stories that build communities, strengthen brand
-                  identity and drive meaningful engagement.
+                  We don&rsquo;t believe in creating content for the sake of
+                  posting, we focus on crafting stories that build communities,
+                  strengthen brand identity and drive meaningful engagement.
                 </p>
 
                 <p>
-                  Every project starts with a custom content deck, and finished
-                  content is delivered within 5-7 business days.
+                  Every project is approached with creativity, attention to
+                  detail and a commitment to delivering work that reflects the
+                  unique essence of the brand.
                 </p>
               </Copy>
 

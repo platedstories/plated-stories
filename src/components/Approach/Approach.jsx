@@ -13,19 +13,19 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
 // the last, so the row reads as a progression from 01 to 04.
 const POINTS = [
   {
-    lines: ["The team that talks", "you through every step"],
+    lines: ["Custom content deck", "built for your brand"],
     image: "https://ik.imagekit.io/platedstories/pair.jpeg",
   },
   {
-    lines: ["Shoots styled to your", "menu and your brand"],
+    lines: ["Dedicated shoot day", "for the entire month"],
     image: "https://ik.imagekit.io/platedstories/masaladosa.jpeg",
   },
   {
-    lines: ["Transparent pricing", "with no hidden fees"],
+    lines: ["Complete editing in", "5–7 business days"],
     image: "https://ik.imagekit.io/platedstories/ice2.jpeg",
   },
   {
-    lines: ["Proven track record", "with content that sells"],
+    lines: ["End-to-end planning", "& social management"],
     image: "https://ik.imagekit.io/platedstories/tadgola.jpeg",
   },
 ];
@@ -89,14 +89,14 @@ const Approach = () => {
 
           <Copy animateOnScroll={true} delay={0.1}>
             <h2 className="approach-title" id="approach-title">
-              How we plate stories <span>for food and beverage brands.</span>
+              How we craft stories <span>for F&amp;B and lifestyle brands.</span>
             </h2>
           </Copy>
 
           <Copy animateOnScroll={true} delay={0.3}>
             <p className="approach-sub">
-              See how our team blends food styling, photography and strategy
-              to make content people stop scrolling for.
+              Simple, strategic and seamless — blending aesthetics,
+              storytelling, strategy and brand growth from deck to delivery.
             </p>
           </Copy>
         </div>

@@ -309,11 +309,11 @@
   /* Set from a 1900px-wide artboard: 23px type on a 27px line, a ~111px
      first-line indent and a ~605px measure, all scaling with the viewport
      (in em, so they keep their proportion to the type). Never below 1rem. */
-  max-width: 26.3em;
+  max-width: 31em;
   font-family: var(--font-primary);
   font-size: var(--fs-md);
   font-weight: 500;
-  line-height: 1.17;
+  line-height: 1.22;
   letter-spacing: -0.015em;
   color: var(--hh-ink);
 }

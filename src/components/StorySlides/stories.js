@@ -4,7 +4,7 @@ export const stories = [
     profileName: "Plated Stories",
     title: ["We craft stories", "that people", "can taste"],
     linkLabel: "View Case Study",
-    linkSrc: "/sample-project",
+    linkSrc: "/work/food-beverages/cafe-srinivasa",
     storyImg: "/stories/story-1.jpg",
   },
   {
@@ -12,7 +12,7 @@ export const stories = [
     profileName: "Content Curation",
     title: ["Content built", "on storytelling,", "strategy and craft"],
     linkLabel: "View Case Study",
-    linkSrc: "/sample-project",
+    linkSrc: "/work/food-beverages/cafe-srinivasa",
     storyImg: "/stories/story-2.jpg",
   },
   {
@@ -20,7 +20,7 @@ export const stories = [
     profileName: "Creative Direction",
     title: ["Aesthetics,", "storytelling and", "brand growth"],
     linkLabel: "View Case Study",
-    linkSrc: "/sample-project",
+    linkSrc: "/work/food-beverages/cafe-srinivasa",
     storyImg: "/stories/story-3.jpg",
   },
   {
@@ -28,7 +28,7 @@ export const stories = [
     profileName: "Shooting",
     title: ["Premium production", "for food and", "lifestyle brands"],
     linkLabel: "View Case Study",
-    linkSrc: "/sample-project",
+    linkSrc: "/work/food-beverages/cafe-srinivasa",
     storyImg: "/stories/story-4.jpg",
   },
   {
@@ -36,7 +36,7 @@ export const stories = [
     profileName: "Editing",
     title: ["Finalized content", "delivered in", "5 to 7 days"],
     linkLabel: "View Case Study",
-    linkSrc: "/sample-project",
+    linkSrc: "/work/food-beverages/cafe-srinivasa",
     storyImg: "/stories/story-5.jpg",
   },
   {
@@ -44,7 +44,7 @@ export const stories = [
     profileName: "Social Management",
     title: ["End-to-end support", "from planning", "to publishing"],
     linkLabel: "View Case Study",
-    linkSrc: "/sample-project",
+    linkSrc: "/work/food-beverages/cafe-srinivasa",
     storyImg: "/stories/story-6.jpg",
   },
 ];

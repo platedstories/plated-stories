@@ -116,6 +116,31 @@ const Page = () => {
             <p>Signature Win</p>
             <h3>Mulbagal Dosa - a best-seller</h3>
           </div>
+
+          <div className="details">
+            <p>Mulbagal Reel Views</p>
+            <h3>349,288</h3>
+          </div>
+
+          <div className="details">
+            <p>Accounts Reached</p>
+            <h3>213,838</h3>
+          </div>
+
+          <div className="details">
+            <p>Avg. Watch Time</p>
+            <h3>16s</h3>
+          </div>
+
+          <div className="details">
+            <p>New Follows</p>
+            <h3>592</h3>
+          </div>
+
+          <div className="details">
+            <p>Engagement</p>
+            <h3>6.8K Likes &middot; 6.5K Shares &middot; 2.2K Saves &middot; 42 Comments &middot; 39 Reposts</h3>
+          </div>
         </Copy>
       </section>
 
@@ -127,7 +152,13 @@ const Page = () => {
 
         <div className="next-project-img">
           <div className="next-project-img-wrapper">
-            <img src={optimizeImageUrl("/project/next-project.jpg", 1200)} alt="" loading="lazy" decoding="async" />
+            <img
+              src={optimizeImageUrl("/work/cafe-srinivasa-mulbagal-insights.jpg", 960)}
+              alt="Instagram Reel Insights for Cafe Srinivasa Mulbagal Dosa reel"
+              loading="lazy"
+              decoding="async"
+              style={{ objectFit: "contain", backgroundColor: "#0b0d10" }}
+            />
           </div>
         </div>
 
@@ -139,6 +170,13 @@ const Page = () => {
             traction and played a key role in making the dish one of the
             cafe&rsquo;s best-selling offerings.
           </h3>
+
+          <p style={{ marginTop: "2rem" }}>
+            &ldquo;Working with Plated Stories has been a fantastic experience.
+            The quality of content, ideas and execution is top notch. Working
+            with their team is extremely fun and highly collaborative!&rdquo;
+            &mdash; Naman Jain, Founder, Cafe Srinivasa
+          </p>
 
           <div
             style={{

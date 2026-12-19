@@ -7,6 +7,20 @@ import Footer from "@/components/Footer/Footer";
 import React from "react";
 import { optimizeImageUrl } from "@/lib/media-delivery";
 import Copy from "@/components/Copy/Copy";
+import { teamMembers } from "@/components/TeamCards/teamMembers.js";
+
+const BRAND_FACTS = [
+  { label: "Tagline", value: "We craft stories that people can taste." },
+  {
+    label: "Services",
+    value: "Monthly / Project-Based Content Curation | Creative Direction | Shooting | Editing",
+  },
+  { label: "Personality", value: "Creative, Premium and Purposeful" },
+  {
+    label: "Audience",
+    value: "Anyone and everyone wanting to enhance their presence on Instagram through content.",
+  },
+];
 
 const Page = () => {
   return (
@@ -32,13 +46,44 @@ const Page = () => {
       <section className="studio-copy">
         <div className="container">
           <div className="studio-copy-img">
-            <img src={optimizeImageUrl("/studio/studio-header.jpg", 1920)} alt="" decoding="async" fetchPriority="high" />
+            <img src={optimizeImageUrl("/studio/studio-header.jpg", 1920)} alt="Plated Stories studio visual" decoding="async" fetchPriority="high" />
+          </div>
+
+          <div className="studio-facts">
+            {BRAND_FACTS.map((fact) => (
+              <div className="studio-fact" key={fact.label}>
+                <Copy animateOnScroll={true}>
+                  <p className="sm studio-fact-label">{fact.label}</p>
+                </Copy>
+                <Copy animateOnScroll={true}>
+                  <p className="studio-fact-value">{fact.value}</p>
+                </Copy>
+              </div>
+            ))}
           </div>
 
           {/* One Copy per paragraph, so each reveals as it scrolls in. A single
               trigger for the whole block staggered ~120 lines on phones, leaving
               the lower paragraphs blank for ~12s after the section arrived. */}
           <div className="studio-copy-body">
+            <Copy animateOnScroll={true}>
+              <p className="sm">About Us</p>
+            </Copy>
+            <Copy animateOnScroll={true}>
+              <p className="lg">
+                Plated Stories is a creative content agency specializing in
+                visual storytelling for F&amp;B and lifestyle brands. From
+                concept development and shoot planning to production, editing
+                and content delivery, we manage the entire creative process
+                end-to-end. Our work combines strategy, creativity and
+                high-quality execution to create content that not only looks
+                beautiful but also communicates a brand&rsquo;s identity,
+                engages its audience and supports business growth. Whether
+                it&rsquo;s a cafe, restaurant, home baker, jewellery brand or
+                interior design studio, we help brands tell stories that people
+                remember.
+              </p>
+            </Copy>
             <Copy animateOnScroll={true}>
               <p className="sm">Philosophy</p>
             </Copy>
@@ -119,6 +164,51 @@ const Page = () => {
                 interior design, lifestyle and consumer brands.
               </p>
             </Copy>
+          </div>
+        </div>
+      </section>
+
+      <section className="studio-team" aria-labelledby="studio-team-title">
+        <div className="container">
+          <div className="studio-team-head">
+            <Copy animateOnScroll={true}>
+              <p className="sm studio-team-eyebrow">The People</p>
+            </Copy>
+            <Copy animateOnScroll={true}>
+              <h2 id="studio-team-title">Behind the Stories</h2>
+            </Copy>
+          </div>
+
+          <div className="studio-team-list">
+            {teamMembers.map((member, index) => (
+              <article className="studio-team-item" key={member.id}>
+                <div className="studio-team-meta">
+                  <Copy animateOnScroll={true}>
+                    <p className="sm studio-team-index">
+                      {String(index + 1).padStart(2, "0")}
+                    </p>
+                  </Copy>
+                  <Copy animateOnScroll={true}>
+                    <h3 className="studio-team-name">{member.name}</h3>
+                  </Copy>
+                  {member.role ? (
+                    <Copy animateOnScroll={true}>
+                      <p className="sm studio-team-role">{member.role}</p>
+                    </Copy>
+                  ) : null}
+                </div>
+
+                <div className="studio-team-bio">
+                  {(member.paragraphs ?? [member.description]).map(
+                    (paragraph, pIndex) => (
+                      <Copy animateOnScroll={true} key={pIndex}>
+                        <p className="lg">{paragraph}</p>
+                      </Copy>
+                    )
+                  )}
+                </div>
+              </article>
+            ))}
           </div>
         </div>
       </section>

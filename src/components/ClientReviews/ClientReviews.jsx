@@ -116,26 +116,46 @@ const ClientReviews = () => {
 
   return (
     <div className="client-reviews" ref={clientReviewsContainerRef}>
-      {clientReviewsData.map((item, index) => (
-        <div className="review-card" key={item.clientName}>
+      {clientReviewsData.map((item, index) => {
+        const paragraphs = item.review.split("\n\n");
+        const isLong = item.review.length > 550;
+        const isMedium = !isLong && item.review.length > 320;
+        const sizeClass = isLong ? " is-long" : isMedium ? " is-medium" : "";
+
+        return (
           <div
-            className="review-card-container"
-            id={`review-card-${index + 1}`}
+            className="review-card"
+            key={`${item.clientName}-${item.clientCompany}`}
           >
-            <div className="review-card-content">
-              <div className="review-card-content-wrapper">
-                <h3 className="review-card-text lg">{item.review}</h3>
-                <div className="review-card-client-info">
-                  <p className="review-card-client cap">{item.clientName}</p>
-                  <p className="review-card-client-company sm">
-                    {item.clientCompany}
-                  </p>
+            <div
+              className={`review-card-container${sizeClass}`}
+              id={`review-card-${index + 1}`}
+            >
+              <div className="review-card-content">
+                <div className="review-card-content-wrapper">
+                  {paragraphs.length > 1 ? (
+                    <div className="review-card-text-group">
+                      {paragraphs.map((paragraph, pIndex) => (
+                        <p className="review-card-text" key={pIndex}>
+                          {paragraph}
+                        </p>
+                      ))}
+                    </div>
+                  ) : (
+                    <h3 className="review-card-text lg">{item.review}</h3>
+                  )}
+                  <div className="review-card-client-info">
+                    <p className="review-card-client cap">{item.clientName}</p>
+                    <p className="review-card-client-company sm">
+                      {item.clientCompany}
+                    </p>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
-        </div>
-      ))}
+        );
+      })}
     </div>
   );
 };

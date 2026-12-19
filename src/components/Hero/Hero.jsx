@@ -589,10 +589,13 @@ export default function Hero() {
           <div className="home-hero-statement">
             <p>
               <span className="home-hero-indent" aria-hidden="true" />
-              We don&rsquo;t just create content. We craft stories.{" "}
+              We craft stories that people can taste.{" "}
               <span className="home-hero-muted">
-                A creative content agency built on ideas, storytelling and an
-                uncompromising eye for quality.
+                We create high-quality visual content for restaurants, cafes,
+                lifestyle brands and entrepreneurs that goes beyond aesthetics.
+                Through strategic storytelling, creativity and premium
+                production, we help brands build meaningful connections and
+                stand out in a crowded digital world.
               </span>
             </p>
           </div>

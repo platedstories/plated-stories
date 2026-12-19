@@ -63,6 +63,30 @@
   overflow-wrap: break-word;
 }
 
+.client-reviews .review-card-text-group {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--quote-size) * 0.65);
+}
+
+.client-reviews .review-card-container.is-medium {
+  --quote-size: clamp(1.0625rem, 0.92rem + 0.55vw, 1.5rem);
+}
+
+.client-reviews .review-card-container.is-long {
+  --quote-size: clamp(0.9375rem, 0.85rem + 0.3vw, 1.15rem);
+}
+
+.client-reviews .review-card-container.is-long .review-card-text {
+  font-family: var(--font-primary);
+  font-size: var(--quote-size);
+  font-weight: 500;
+  text-transform: none;
+  line-height: 1.4;
+  letter-spacing: 0;
+  overflow-wrap: break-word;
+}
+
 .client-reviews .review-card-client-info {
   display: flex;
   flex-direction: column;
@@ -98,6 +122,11 @@
   color: var(--base-100);
 }
 
+.client-reviews #review-card-7 {
+  background-color: var(--base-100);
+  border: 1px solid var(--base-400);
+}
+
 .client-reviews p.sm.review-card-client-company {
   color: var(--base-100);
   opacity: 0.4;
@@ -105,7 +134,8 @@
 
 .client-reviews #review-card-1 p.sm.review-card-client-company,
 .client-reviews #review-card-4 p.sm.review-card-client-company,
-.client-reviews #review-card-5 p.sm.review-card-client-company {
+.client-reviews #review-card-5 p.sm.review-card-client-company,
+.client-reviews #review-card-7 p.sm.review-card-client-company {
   color: var(--base-400);
 }
 
@@ -145,5 +175,20 @@
     max-height: 86%;
     overflow: hidden;
     will-change: transform;
+  }
+
+  .client-reviews .review-card-container.is-medium {
+    width: min(56rem, 92%);
+    --quote-size: clamp(1.125rem, 0.9rem + 0.72vw, 1.75rem);
+  }
+
+  .client-reviews .review-card-container.is-long {
+    width: min(60rem, 92%);
+    --quote-size: clamp(0.95rem, 0.82rem + 0.42vw, 1.25rem);
+    overflow-y: auto;
+  }
+
+  .client-reviews .review-card-container.is-long .review-card-text {
+    line-height: 1.38;
   }
 }
