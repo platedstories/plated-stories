@@ -1,14 +1,12 @@
 /* ==========================================================================
-   About intro - statement, parallax still, and the Pre / Post / Results run.
-   Shares the Clients strip's side padding and 12-column rhythm, so its meta
-   row lines up with "Our clients" directly above it.
+   About intro - parallax still, and the Pre / Post / Results run.
+   Shares the Clients strip's side padding and 12-column rhythm.
    ========================================================================== */
 
 .about-intro {
   --ai-pad: 3rem;
   --ai-gap: 2rem;
   --ai-muted: rgba(26, 22, 20, 0.55);
-  --ai-line: rgba(26, 22, 20, 0.14);
   --ai-ease: cubic-bezier(0.22, 1, 0.36, 1);
   /* One reference pixel: the desktop body is drawn on a 1900px-wide
      artboard and every measurement scales with the viewport from there. */
@@ -16,123 +14,10 @@
 
   position: relative;
   z-index: 1;
-  padding: 2rem var(--ai-pad) 6rem;
+  padding: 2rem var(--ai-pad);
   background-color: var(--base-100);
   color: var(--base-400);
 }
-
-/* --- Hairlines ------------------------------------------------------------- */
-
-.about-rule {
-  display: block;
-  width: 100%;
-  height: 1px;
-  background-color: var(--ai-line);
-  transform-origin: 0% 50%;
-}
-
-/* --- Meta row -------------------------------------------------------------- */
-
-.about-meta-row {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: var(--ai-gap);
-  padding-top: 1.25rem;
-}
-
-.about-meta-item {
-  overflow: hidden;
-  font-family: var(--font-primary);
-  font-size: 1.15rem;
-  font-weight: 500;
-  line-height: 1.1;
-}
-
-.about-meta-item > span {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  will-change: transform, filter;
-}
-
-.about-meta-item:first-child {
-  grid-column: 1 / span 4;
-}
-
-.about-meta-item--mid {
-  grid-column: 5 / span 4;
-}
-
-.about-meta-item--end {
-  grid-column: 9 / span 4;
-  text-align: right;
-}
-
-/* Same filled disc with a cut-out plus as "Our clients"; it turns a quarter
-   when the row is hovered. */
-.about-icon {
-  position: relative;
-  flex: none;
-  width: 1.4rem;
-  height: 1.4rem;
-  border-radius: 50%;
-  background-color: var(--base-400);
-  transition: transform 0.7s var(--ai-ease), background-color 0.4s ease;
-}
-
-.about-icon::before,
-.about-icon::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  background-color: var(--base-100);
-  border-radius: 1px;
-  transform: translate(-50%, -50%);
-}
-
-.about-icon::before {
-  width: 0.7rem;
-  height: 2px;
-}
-
-.about-icon::after {
-  width: 2px;
-  height: 0.7rem;
-}
-
-/* --- Statement ------------------------------------------------------------- */
-
-.about-statement {
-  margin-top: 6rem;
-  max-width: 92%;
-  /* The first line starts on column 5, under "(What we do)". */
-  text-indent: calc((100% / 0.92 + var(--ai-gap)) / 3);
-  text-transform: none;
-  font-family: var(--font-primary);
-  font-weight: 500;
-  font-size: clamp(2.5rem, 5.6vw, 7rem);
-  line-height: 0.98;
-  letter-spacing: -0.045em;
-  color: var(--base-400);
-}
-
-.about-statement em {
-  font-style: normal;
-  color: var(--base-500);
-}
-
-.about-statement .about-statement-line {
-  /* Room for descenders inside each line mask. */
-  padding-bottom: 0.08em;
-  margin-bottom: -0.08em;
-  will-change: transform;
-}
-
-.about-statement .about-statement-word {
-  will-change: opacity;
-}
-
 
 /* --- Body: tall still on the left, lede + figure cards on the right ------- */
 
@@ -142,7 +27,6 @@
   column-gap: var(--ai-gap);
   /* The still runs the full height of the right-hand column. */
   align-items: stretch;
-  margin-top: 6rem;
 }
 
 .about-media {
@@ -269,7 +153,7 @@
   max-width: 40rem;
   text-indent: 18%;
   font-family: var(--font-primary);
-  font-size: 1.75rem;
+  font-size: var(--fs-lg);
   font-weight: 500;
   line-height: 1.2;
   letter-spacing: -0.02em;
@@ -355,14 +239,14 @@
   top: 1.5rem;
   right: 2.25rem;
   font-family: var(--font-primary);
-  font-size: 0.75rem;
+  font-size: var(--fs-2xs);
   font-weight: 500;
   color: var(--ai-muted);
 }
 
 .about-card-value {
   font-family: var(--font-primary);
-  font-size: clamp(2.75rem, 3.6vw, 4rem);
+  font-size: var(--fs-2xl);
   font-weight: 500;
   line-height: 1;
   letter-spacing: -0.04em;
@@ -383,7 +267,7 @@
   max-width: 13rem;
   text-align: right;
   font-family: var(--font-primary);
-  font-size: 1.3rem;
+  font-size: var(--fs-md);
   font-weight: 500;
   line-height: 1.2;
   color: var(--base-400);
@@ -392,7 +276,7 @@
 .about-card-copy {
   max-width: 22rem;
   font-family: var(--font-secondary);
-  font-size: 1.1rem;
+  font-size: var(--fs-base);
   line-height: 1.35;
   color: var(--ai-muted);
 }
@@ -443,54 +327,31 @@
   .about-intro {
     --ai-pad: 1.65rem;
     --ai-gap: 1rem;
-    padding-bottom: 6rem;
-  }
-
-  .about-meta-item {
-    font-size: 1rem;
-  }
-
-  .about-meta-item:first-child {
-    grid-column: 1 / span 6;
-  }
-
-  .about-meta-item--mid {
-    display: none;
-  }
-
-  .about-meta-item--end {
-    grid-column: 7 / span 6;
-  }
-
-  .about-statement {
-    margin-top: 4rem;
-    max-width: none;
-    text-indent: 18%;
-    font-size: clamp(2rem, 8.4vw, 3.25rem);
-    /* globals.css zeroes heading tracking on small screens with !important. */
-    letter-spacing: -0.035em !important;
+    padding-bottom: 4.5rem;
   }
 
   .about-body {
-    display: flex;
-    flex-direction: column;
-    gap: 4rem;
-    margin-top: 4rem;
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 1.75rem;
+    align-items: stretch;
+  }
+
+  .about-media {
+    grid-column: 1;
   }
 
   .about-media-frame {
-    flex: none;
+    flex: 1;
     min-height: 0;
     aspect-ratio: 4 / 5;
   }
 
   .about-content {
-    gap: 2.5rem;
+    grid-column: 2;
+    gap: 2rem;
   }
 
-  .about-lede {
-    font-size: 1.35rem;
-  }
 
   /* On a phone the lede runs 5-6 lines; a square that tall would crush it,
      so it keeps a fixed size at the lede's bottom-right instead. */
@@ -500,13 +361,13 @@
 
   .about-lede-cta {
     align-self: flex-end;
-    width: 3.75rem;
+    width: 3.5rem;
     border-radius: 0.75rem;
   }
 
   .about-card--figure {
-    min-height: 7rem;
-    padding: 1.5rem;
+    min-height: 6.5rem;
+    padding: 1.25rem 1.5rem;
   }
 
   .about-card-index {
@@ -515,31 +376,56 @@
   }
 
   .about-card--detail {
-    min-height: 17rem;
+    min-height: 15rem;
     padding: 1.5rem;
-    gap: 2rem;
+    gap: 1.75rem;
   }
 
-  .about-card-label {
-    font-size: 1.05rem;
-  }
 
-  .about-card-copy {
-    font-size: 0.95rem;
-  }
 
   .about-card-logos {
-    flex-direction: column;
-    align-items: flex-start;
+    flex-wrap: wrap;
     gap: 1rem;
-  }
-
-  .about-card-logos > span {
-    justify-content: flex-start;
   }
 
   .about-card-logo {
     height: 1.4rem;
+  }
+}
+
+@media (max-width: 720px) {
+  .about-body {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+  }
+
+  .about-media-frame {
+    flex: none;
+    aspect-ratio: 4 / 5;
+  }
+}
+
+@media (max-width: 540px) {
+  .about-intro {
+    --ai-pad: 1.25rem;
+  }
+
+  .about-card--detail {
+    grid-column: 1 / -1;
+    min-height: auto;
+    gap: 1.5rem;
+  }
+
+  .about-card-logos {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 1.25rem;
+  }
+
+  .about-card-logos > span {
+    flex: 0 1 auto;
+    justify-content: flex-start;
   }
 }
 
@@ -593,9 +479,8 @@
   .about-lede {
     max-width: calc(640 * var(--u));
     text-indent: calc(113 * var(--u));
-    font-size: calc(28 * var(--u));
     font-weight: 400;
-    line-height: calc(33 * var(--u));
+    line-height: 1.18;
     letter-spacing: -0.015em;
   }
 
@@ -612,7 +497,7 @@
   }
 
   .about-cards {
-    grid-template-rows: calc(143 * var(--u)) calc(427 * var(--u));
+    grid-template-rows: minmax(calc(143 * var(--u)), auto) minmax(calc(427 * var(--u)), auto);
     gap: calc(6 * var(--u));
   }
 
@@ -628,31 +513,27 @@
   .about-card-index {
     top: calc(40 * var(--u));
     right: calc(36 * var(--u));
-    font-size: max(10px, calc(11 * var(--u)));
   }
 
   .about-card-value {
-    font-size: calc(56 * var(--u));
     letter-spacing: -0.035em;
   }
 
   .about-card--detail {
     min-height: 0;
-    gap: 0;
+    gap: 1.5rem;
     padding: calc(38 * var(--u)) calc(36 * var(--u)) calc(38 * var(--u)) calc(38 * var(--u));
   }
 
   .about-card-label {
     max-width: calc(230 * var(--u));
-    font-size: calc(22 * var(--u));
     font-weight: 400;
-    line-height: calc(29 * var(--u));
+    line-height: 1.32;
   }
 
   .about-card-copy {
     max-width: calc(340 * var(--u));
-    font-size: calc(19 * var(--u));
-    line-height: calc(28 * var(--u));
+    line-height: 1.47;
   }
 
   .about-card-logos {
@@ -660,7 +541,39 @@
   }
 
   .about-card-logo {
-    height: calc(26 * var(--u));
+    height: max(1.25rem, calc(26 * var(--u)));
+  }
+}
+
+/* Tablet landscape / small laptop: keep the detail cards roomy and readable. */
+@media (min-width: 1001px) and (max-width: 1360px) {
+  .about-intro {
+    --ai-pad: 2rem;
+  }
+
+  .about-body {
+    grid-template-columns: 449fr 140fr 960fr;
+  }
+
+  .about-content {
+    gap: 3rem;
+  }
+
+  .about-cards {
+    grid-template-rows: minmax(7.5rem, auto) minmax(18rem, auto);
+  }
+
+  .about-card--figure {
+    padding: 1.25rem 1.75rem;
+  }
+
+  .about-card--detail {
+    padding: 1.75rem;
+  }
+
+  .about-card-index {
+    top: 1.25rem;
+    right: 1.5rem;
   }
 }
 
@@ -675,11 +588,6 @@
 
   .about-lede-cta:hover .about-lede-cta-arrow--next {
     transform: translate(0, 0);
-  }
-
-  .about-meta:hover .about-icon {
-    transform: rotate(90deg);
-    background-color: var(--base-500);
   }
 
   .about-media:hover .about-media-zoom :is(img, video) {
@@ -706,7 +614,6 @@
   .about-media-zoom .about-media-video,
   .about-media-plus,
   .about-card,
-  .about-icon,
   .about-lede-cta-arrow {
     transition: none;
   }

@@ -55,7 +55,11 @@ const Footer = () => {
       // Letters rise out of the mask as the footer scrolls in.
       const chars = mark.querySelectorAll(".footer-wordmark-char");
       // Far enough down to clear the mask's bottom padding before the rise.
-      gsap.set(chars, { yPercent: 140 });
+      // `y: 0` clears any pixel offset a previous run left inline (React
+      // StrictMode and hot reloads run this twice): GSAP parses that leftover
+      // as `y`, and since the tween only zeroes yPercent the letters stayed
+      // parked below the mask and the wordmark never appeared.
+      gsap.set(chars, { y: 0, yPercent: 140 });
       gsap.to(chars, {
         yPercent: 0,
         duration: 1.2,
@@ -169,7 +173,14 @@ const Footer = () => {
             <div className="footer-credits">
               <p className="footer-label">
                 Developed by{" "}
-                <span className="footer-credits-name">Blue Moon Creatives</span>
+                <a
+                  className="footer-credits-name footer-credits-link"
+                  href="https://www.instagram.com/intrfaze.lab/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Intrfaze
+                </a>
               </p>
               <p className="footer-label">
                 &copy; {year}{" "}

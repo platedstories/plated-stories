@@ -8,33 +8,6 @@ const CTACard = () => {
   return (
     <section className="cta">
       <div className="container">
-        <div className="cta-copy">
-          <div className="cta-col">
-            <Copy animateOnScroll={true}>
-              <p className="sm">What we do</p>
-            </Copy>
-          </div>
-
-          <div className="cta-col">
-            <Copy animateOnScroll={true}>
-              <p className="lg">
-                Monthly &amp; project-based content curation, creative direction,
-                shooting and editing for F&amp;B and lifestyle brands that want
-                their content to feel as considered as their craft.
-              </p>
-            </Copy>
-
-            <Button
-              animateOnScroll={true}
-              delay={0.25}
-              variant="dark"
-              href="/contact"
-            >
-              Start your story
-            </Button>
-          </div>
-        </div>
-
         <div className="cta-card">
           <div className="cta-card-copy">
             <div className="cta-card-col">
@@ -53,9 +26,14 @@ const CTACard = () => {
                 </p>
 
                 <p>
-                  We don&rsquo;t create content for the sake of posting. We focus
+                  We don't create content for the sake of posting. We focus
                   on crafting stories that build communities, strengthen brand
                   identity and drive meaningful engagement.
+                </p>
+
+                <p>
+                  Every project starts with a custom content deck, and finished
+                  content is delivered within 5-7 business days.
                 </p>
               </Copy>
 

@@ -60,14 +60,14 @@
 .cs-lightbox span.sm {
   font-family: var(--font-primary);
   text-transform: uppercase;
-  font-size: 0.85rem;
+  font-size: var(--fs-xs);
   font-weight: 500;
   line-height: 1.15;
   letter-spacing: 0.1rem;
 }
 
 .case-study .cs-copy {
-  font-size: clamp(1.05rem, 1.35vw, 1.4rem);
+  font-size: var(--fs-base);
   font-weight: 400;
   line-height: 1.5;
   color: var(--cs-dim);
@@ -118,7 +118,7 @@
 }
 
 .case-study .cs-contents-name {
-  font-size: 1.05rem;
+  font-size: var(--fs-base);
   line-height: 1.25;
 }
 
@@ -178,7 +178,7 @@
 }
 
 .case-study .cs-series-title {
-  font-size: clamp(2.25rem, 3.6vw, 4rem);
+  font-size: var(--fs-2xl);
 }
 
 .case-study .cs-series-head .cs-copy {
@@ -541,7 +541,7 @@
 }
 
 .case-study .cs-closing-title {
-  font-size: clamp(2.5rem, 7vw, 8rem);
+  font-size: var(--fs-5xl);
   margin-bottom: 1rem;
 }
 
@@ -569,7 +569,6 @@
   }
 
   .case-study span.sm {
-    font-size: 0.8rem;
     letter-spacing: 0.05rem;
   }
 
@@ -583,5 +582,16 @@
 @media (max-width: 600px) {
   .case-study .cs-gallery {
     column-count: 1;
+  }
+
+  .case-study .cs-contents-list a,
+  .case-study .cs-contents-list li > span {
+    grid-template-columns: 2rem minmax(0, 1fr) auto;
+    gap: 0.5rem;
+  }
+
+  .cs-lightbox-bar {
+    flex-wrap: wrap;
+    gap: 0.75rem;
   }
 }

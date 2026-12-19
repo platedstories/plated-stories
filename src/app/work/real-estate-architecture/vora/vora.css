@@ -1,0 +1,110 @@
+/* Vora - a single film, so a lean page: the Dine & Discover hero with the
+   film in place of its tile strip, then the brief and the closing. Frames
+   and the closing come from @/components/CaseStudy/CaseStudy.css. Scoped
+   under .vr-case, which sits alongside .case-study on the page root. */
+
+/* ----------------------------------------------------------------- hero */
+
+.vr-case .vr-hero {
+  position: relative;
+  /* Clears the fixed header. */
+  padding-top: clamp(7rem, 14vh, 11rem);
+  padding-bottom: clamp(2.5rem, 6vh, 5rem);
+}
+
+.vr-case .vr-hero-inner {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.75rem, 4vh, 3rem);
+}
+
+.vr-case .vr-hero-lead {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.vr-case .vr-hero-title {
+  font-size: var(--fs-6xl);
+}
+
+/* The film at its full 16:9, rounded and ruled like the hero tiles. Its
+   controls show on hover, as on every other reel. Held to a width whose
+   16:9 height fits a laptop screen under the title. */
+.vr-case .vr-film {
+  width: 100%;
+  max-width: 72rem;
+}
+
+.vr-case .vr-film .cs-frame {
+  margin-bottom: 0;
+  border: 1px solid var(--cs-line);
+  border-radius: 0.35rem;
+}
+
+.vr-case .vr-film .cs-frame--video,
+.vr-case .vr-film .cs-frame video {
+  aspect-ratio: 16 / 9;
+}
+
+/* ---------------------------------------------------------------- brief */
+
+.vr-case .vr-brief {
+  padding: clamp(4rem, 11vh, 9rem) 0 clamp(3rem, 7vh, 6rem);
+}
+
+.vr-case .vr-brief-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.vr-case .vr-brief-title {
+  font-size: var(--fs-3xl);
+}
+
+.vr-case .vr-brief-inner .cs-copy {
+  margin-top: 1rem;
+  max-width: 44rem;
+}
+
+.vr-case .vr-meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  max-width: 60rem;
+  margin-top: clamp(1.5rem, 3vh, 2.5rem);
+  padding-top: 2rem;
+  border-top: 1px solid var(--cs-line);
+}
+
+.vr-case .vr-meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.vr-case .vr-meta-value {
+  font-size: var(--fs-base);
+  line-height: 1.35;
+}
+
+/* ----------------------------------------------------------- responsive */
+
+@media (max-width: 1000px) {
+  .vr-case .vr-hero {
+    padding-top: 7.5rem;
+    padding-bottom: 2.5rem;
+  }
+
+  .vr-case .vr-brief-inner .cs-copy {
+    max-width: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .vr-case .vr-meta {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+}

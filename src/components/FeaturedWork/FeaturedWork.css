@@ -4,10 +4,16 @@
   height: 100%;
   /* No side padding of its own: the surrounding .container's 2rem gutter
      lines the grid up with the logo and nav, as on the rest of the site. */
-  padding: 8rem 0;
+  padding: 8rem 0 0;
   display: flex;
   flex-direction: column;
   gap: 3rem;
+}
+
+/* Last item of the grid, so it sits one row-gap under the cards. */
+.featured-work-list .featured-work-cta {
+  display: flex;
+  justify-content: center;
 }
 
 .featured-work-list .row {
@@ -49,6 +55,7 @@
   z-index: 1;
   top: 1rem;
   left: 1rem;
+  max-width: calc(100% - 2rem);
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
@@ -58,7 +65,7 @@
 }
 
 .featured-work-list .featured-work-item-copy h3 {
-  font-size: 1.5rem;
+  font-size: var(--fs-md);
   letter-spacing: -0.01rem;
   color: var(--base-100);
 }
@@ -81,4 +88,24 @@
 .featured-work-list .featured-work-item-link:hover {
   text-decoration: none;
   color: inherit;
+}
+
+@media (max-width: 1000px) {
+  .featured-work-list {
+    padding: 3.5rem 0 0;
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .featured-work-list .row {
+    flex-direction: column;
+  }
+
+  .featured-work-list .featured-work-item-copy {
+    top: 0.75rem;
+    left: 0.75rem;
+    max-width: calc(100% - 1.5rem);
+  }
+
 }

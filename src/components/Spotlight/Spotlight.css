@@ -58,7 +58,11 @@
   text-transform: uppercase;
   font-family: var(--font-secondary);
   font-weight: 900;
-  font-size: 4.25rem;
+  /* Capped by the cell width too: each word sits in a 1/5 share of a 125%
+     row, and "SHOOTING" is ~4.7em wide - at a fixed size it split mid-word
+     ("SHOOTI / NG") below ~1400px. */
+  font-size: min(var(--fs-2xl), 4.8vw);
+  white-space: nowrap;
   line-height: 0.9;
   letter-spacing: -0.125rem;
 }
@@ -75,12 +79,13 @@
 
 @media (max-width: 1000px) {
   .spotlight .marquees {
-    height: 100svh;
+    height: auto;
+    padding: 3.5rem 0;
   }
 
   .spotlight .marquee-container {
-    width: 250%;
-    height: 150px;
+    width: 240%;
+    height: clamp(130px, 22vw, 190px);
   }
 
   .spotlight #marquee-2 .marquee,
@@ -88,7 +93,13 @@
     transform: translate3d(-35%, -50%, 0);
   }
 
+  .spotlight .marquee-img-item.marquee-text-item {
+    flex: 0 0 auto;
+    padding: 0 0.75rem;
+  }
+
   .spotlight .marquee-img-item h1 {
-    font-size: 2.5rem;
+    font-size: var(--fs-2xl);
+    letter-spacing: -0.02em !important;
   }
 }

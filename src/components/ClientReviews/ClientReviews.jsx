@@ -4,6 +4,7 @@ import { clientReviewsData } from "./clientReviewsData.js";
 import { useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { SCRUB, pinEnd } from "@/lib/scroll";
 import { useGSAP } from "@gsap/react";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
@@ -52,16 +53,16 @@ const ClientReviews = () => {
           scrollTrigger: {
             trigger: clientReviewsContainerRef.current,
             start: "top top",
-            // One viewport of scrolling per handover, recalculated on
-            // refresh so a resize (or a mobile URL bar) can't strand the
+            // One shared pin step per handover (see lib/scroll), recalculated
+            // on refresh so a resize (or a mobile URL bar) can't strand the
             // timeline against a stale end position.
-            end: () => `+=${(cards.length - 1) * window.innerHeight}`,
+            end: pinEnd(cards.length - 1),
             pin: true,
             pinSpacing: true,
             // Pins refresh in document order - a pin above this one changes
             // where this one starts, so it has to be measured first.
             refreshPriority: 1,
-            scrub: 1,
+            scrub: SCRUB,
             anticipatePin: 1,
             invalidateOnRefresh: true,
           },

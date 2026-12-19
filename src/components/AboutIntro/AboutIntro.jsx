@@ -1,10 +1,9 @@
 "use client";
 import "./AboutIntro.css";
-import React, { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
-import { SplitText } from "gsap/SplitText";
-import { waitForFonts } from "@/lib/fonts";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { SCRUB } from "@/lib/scroll";
 import { useGSAP } from "@gsap/react";
 import { workCategories } from "@/app/work/workCategories.js";
 import { clientBranding } from "@/components/Clients/clientBranding.js";
@@ -12,7 +11,7 @@ import OptimizedVideo from "@/components/OptimizedVideo/OptimizedVideo";
 import { optimizeImageUrl } from "@/lib/media-delivery";
 import { useViewTransition } from "@/hooks/useViewTransition";
 
-gsap.registerPlugin(useGSAP, SplitText, ScrollTrigger);
+gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 // Baked by Nini's reels served through ImageKit. `orig-true` bypasses
 // account-level video transformations because the uploads are pre-compressed.
@@ -20,7 +19,6 @@ const MEDIA_SOURCES = [
   "https://ik.imagekit.io/platedstories/21D4F911-799D-4C94-883E-CC6821C46B14-compressed.mp4?tr=orig-true",
   "https://ik.imagekit.io/platedstories/B36CFB63-FE97-488E-952D-E08CEFD82B7D-compressed.mp4?tr=orig-true",
 ];
-const FOUNDED = 2025;
 
 // Counted from the work list, so the figures stay true as projects are added.
 const STATS = [
@@ -48,13 +46,6 @@ const LOGOS = LOGO_CLIENTS.map((slug) => ({
   name: PROJECTS.find((project) => project.slug === slug)?.name ?? slug,
   ...clientBranding[slug],
 })).filter((client) => client.logo);
-
-// Words wrapped in <em> in the statement pick up the brand accent.
-const STATEMENT = [
-  "A story-first content studio turning food, spaces and craft into",
-  { accent: "visual stories" },
-  "people remember.",
-];
 
 const pad = (n) => String(n).padStart(2, "0");
 
@@ -87,7 +78,6 @@ function ClientMark({ client }) {
 export default function AboutIntro() {
   const sectionRef = useRef(null);
   const { navigateWithTransition } = useViewTransition();
-  const statementRef = useRef(null);
   const mediaRefs = useRef([]);
   const fadeTimerRef = useRef(null);
   const [mediaIndex, setMediaIndex] = useState(0);
@@ -125,8 +115,6 @@ export default function AboutIntro() {
       const section = sectionRef.current;
       const q = gsap.utils.selector(section);
       const mm = gsap.matchMedia();
-      let split;
-      let cancelled = false;
 
       mm.add(
         {
@@ -140,84 +128,6 @@ export default function AboutIntro() {
             });
             return;
           }
-
-          // --- Meta row: hairline draws in, labels rise out of focus. -------
-          gsap
-            .timeline({
-              scrollTrigger: { trigger: q(".about-meta")[0], start: "top 88%", once: true },
-            })
-            .fromTo(
-              q(".about-meta .about-rule"),
-              { scaleX: 0 },
-              { scaleX: 1, duration: 1.4, ease: "expo.inOut" }
-            )
-            .fromTo(
-              q(".about-meta-item > span"),
-              { yPercent: 110, filter: "blur(8px)" },
-              {
-                yPercent: 0,
-                filter: "blur(0px)",
-                duration: 1,
-                stagger: 0.08,
-                ease: "power3.out",
-              },
-              0.35
-            );
-
-          // --- Statement: lines rise, then words ink in as you scroll. -----
-          const buildStatement = async () => {
-            await waitForFonts(statementRef.current);
-            if (cancelled || !statementRef.current) return;
-
-            split = SplitText.create(statementRef.current, {
-              type: "lines,words",
-              mask: "lines",
-              linesClass: "about-statement-line",
-              wordsClass: "about-statement-word",
-            });
-
-            // SplitText drops text-indent into the first line; carry it over.
-            const indent = getComputedStyle(statementRef.current).textIndent;
-            if (indent && indent !== "0px" && split.lines[0]) {
-              split.lines[0].style.paddingLeft = indent;
-              statementRef.current.style.textIndent = "0";
-            }
-
-            gsap.fromTo(
-              split.lines,
-              { yPercent: 105 },
-              {
-                yPercent: 0,
-                duration: 1.2,
-                stagger: 0.09,
-                ease: "power4.out",
-                scrollTrigger: {
-                  trigger: statementRef.current,
-                  start: "top 85%",
-                  once: true,
-                },
-              }
-            );
-
-            gsap.fromTo(
-              split.words,
-              { opacity: 0.16 },
-              {
-                opacity: 1,
-                stagger: 0.1,
-                ease: "none",
-                scrollTrigger: {
-                  trigger: statementRef.current,
-                  start: "top 75%",
-                  end: "bottom 45%",
-                  scrub: 0.6,
-                },
-              }
-            );
-
-            ScrollTrigger.refresh();
-          };
-          buildStatement();
 
           // --- Image: unmasks upward, then drifts against the scroll. ------
           const frame = q(".about-media-frame")[0];
@@ -251,7 +161,7 @@ export default function AboutIntro() {
                 trigger: frame,
                 start: "top bottom",
                 end: "bottom top",
-                scrub: true,
+                scrub: SCRUB,
               },
             }
           );
@@ -316,8 +226,6 @@ export default function AboutIntro() {
       );
 
       return () => {
-        cancelled = true;
-        split?.revert();
         mm.revert();
       };
     },
@@ -325,39 +233,7 @@ export default function AboutIntro() {
   );
 
   return (
-    <section className="about-intro" ref={sectionRef} aria-labelledby="about-intro-title">
-      {/* Meta row */}
-      <div className="about-meta">
-        <span className="about-rule" aria-hidden="true" />
-        <div className="about-meta-row">
-          <p className="about-meta-item">
-            <span>
-              <i className="about-icon" aria-hidden="true" />
-              About us
-            </span>
-          </p>
-          <p className="about-meta-item about-meta-item--mid">
-            <span>(What we do)</span>
-          </p>
-          <p className="about-meta-item about-meta-item--end">
-            <span>(Est. {FOUNDED}&copy;)</span>
-          </p>
-        </div>
-      </div>
-
-      {/* Statement */}
-      <h2 className="about-statement" id="about-intro-title" ref={statementRef}>
-        {STATEMENT.map((part, i) =>
-          typeof part === "string" ? (
-            <React.Fragment key={i}>{part} </React.Fragment>
-          ) : (
-            <React.Fragment key={i}>
-              <em>{part.accent}</em>{" "}
-            </React.Fragment>
-          )
-        )}
-      </h2>
-
+    <section className="about-intro" ref={sectionRef} aria-label="About Plated Stories">
       {/* Reel on the left; lede and figure cards on the right */}
       <div className="about-body">
         <figure className="about-media">

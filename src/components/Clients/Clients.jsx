@@ -3,6 +3,7 @@ import "./Clients.css";
 import React, { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { SCRUB } from "@/lib/scroll";
 import { useGSAP } from "@gsap/react";
 import { useViewTransition } from "@/hooks/useViewTransition";
 import { workCategories } from "@/app/work/workCategories.js";
@@ -106,7 +107,7 @@ export default function Clients() {
             trigger: hero,
             start: "bottom bottom",
             end: "bottom 15%",
-            scrub: true,
+            scrub: SCRUB,
             invalidateOnRefresh: true,
           },
         })

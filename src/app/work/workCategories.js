@@ -1,9 +1,15 @@
+import { bafticSeries } from "@/lib/baftic-media";
 import { cafeSrinivasaSeries } from "@/lib/cafe-srinivasa-media";
 import { cafeTohSections } from "@/lib/cafe-toh-media";
 import { dineAndDiscoverSections } from "@/lib/dine-and-discover-media";
 import { hiveCafeSections } from "@/lib/hive-cafe-media";
+import { kyomiSeries } from "@/lib/kyomi-media";
 import { homeBakersSections } from "@/lib/home-bakers-media";
 import { maisonFauxSections } from "@/lib/maison-faux-media";
+import { midashSeries } from "@/lib/midash-media";
+import { myWatchMerchantSeries } from "@/lib/my-watch-merchant-media";
+import { ukiyoInteriorsSeries } from "@/lib/ukiyo-interiors-media";
+import { voraSections } from "@/lib/vora-media";
 import { mediaFromSections } from "@/components/CaseStudy/media";
 
 // The three niches we shoot for, and the client projects under each.
@@ -74,18 +80,46 @@ const categoriesData = [
     key: "luxury-fashion",
     title: "Luxury & Fashion",
     projects: [
-      { name: "Baftic", images: previews(25) },
-      { name: "Kyomi", images: previews(28) },
-      { name: "Midash", images: previews(31) },
-      { name: "My Watch Merchant", images: previews(34) },
+      {
+        name: "Baftic",
+        ...mediaFromSections(bafticSeries),
+        // Reels only, like Maison Faux - the cards use a frame from each.
+        images: mediaFromSections(bafticSeries).videos.map(
+          (src) => `${src.split("?")[0]}/ik-thumbnail.jpg`
+        ),
+      },
+      { name: "Kyomi", ...mediaFromSections(kyomiSeries) },
+      {
+        name: "Midash",
+        ...mediaFromSections(midashSeries),
+        // Reels only, like Baftic - the cards use a frame from each.
+        images: mediaFromSections(midashSeries).videos.map(
+          (src) => `${src.split("?")[0]}/ik-thumbnail.jpg`
+        ),
+      },
+      {
+        name: "My Watch Merchant",
+        ...mediaFromSections(myWatchMerchantSeries),
+        // Reels only, like Baftic - the cards use a frame from each.
+        images: mediaFromSections(myWatchMerchantSeries).videos.map(
+          (src) => `${src.split("?")[0]}/ik-thumbnail.jpg`
+        ),
+      },
     ],
   },
   {
     key: "real-estate-architecture",
     title: "Real Estate & Architecture",
     projects: [
-      { name: "Ukiyo Interiors", images: previews(37) },
-      { name: "Vora", images: previews(40) },
+      { name: "Ukiyo Interiors", ...mediaFromSections(ukiyoInteriorsSeries) },
+      {
+        name: "Vora",
+        ...mediaFromSections(voraSections),
+        // One film, no stills - the cards use a frame from it.
+        images: mediaFromSections(voraSections).videos.map(
+          (src) => `${src.split("?")[0]}/ik-thumbnail.jpg`
+        ),
+      },
     ],
   },
 ];

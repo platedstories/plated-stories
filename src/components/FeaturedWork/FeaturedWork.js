@@ -7,6 +7,7 @@ import { useGSAP } from "@gsap/react";
 import { workCategories } from "@/app/work/workCategories.js";
 import { useViewTransition } from "@/hooks/useViewTransition";
 import { optimizeImageUrl } from "@/lib/media-delivery";
+import Button from "@/components/Button/Button";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -111,6 +112,12 @@ export default function FeaturedWork() {
           ))}
         </div>
       ))}
+
+      <div className="featured-work-cta">
+        <Button animateOnScroll={true} delay={0.25} variant="dark" href="/work">
+          See more
+        </Button>
+      </div>
     </div>
   );
 }

@@ -3,7 +3,7 @@ import ClientLayout from "@/client-layout";
 
 export const metadata = {
   title: "Plated Stories",
-  description: "by Blue Moon Creatives",
+  description: "by Intrfaze",
   // Icons come from the file conventions in this folder: favicon.ico,
   // icon.png and apple-icon.png.
 };

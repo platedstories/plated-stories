@@ -5,6 +5,7 @@ import { brandGalleryItems } from "./galleryItems.js";
 import Copy from "@/components/Copy/Copy";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { SCRUB } from "@/lib/scroll";
 import CustomEase from "gsap/CustomEase";
 import { useGSAP } from "@gsap/react";
 import OptimizedVideo from "@/components/OptimizedVideo/OptimizedVideo";
@@ -105,7 +106,7 @@ export default function BrandGallery() {
               trigger: item,
               start: "top bottom",
               end: "bottom top",
-              scrub: true,
+              scrub: SCRUB,
             },
           }
         );
@@ -120,13 +121,15 @@ export default function BrandGallery() {
         <div className="brand-gallery-note">
           <Copy animateOnScroll={true}>
             <p className="lg">
-              We are a creative content agency specializing
+              {/* The {" "} before each <br /> keeps a word gap once a
+                  breakpoint hides the break and the copy reflows. */}
+              We are a creative content agency specializing{" "}
               <br />
-              in visual storytelling for F&amp;B and lifestyle brands.
+              in visual storytelling for F&amp;B and lifestyle brands.{" "}
               <br />
-              From concept development and shoot planning to
+              From concept development and shoot planning to{" "}
               <br />
-              production, editing and content delivery, we manage the
+              production, editing and content delivery, we manage the{" "}
               <br />
               entire creative process end-to-end.
             </p>

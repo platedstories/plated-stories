@@ -109,9 +109,37 @@
 }
 
 @media (max-width: 999px) {
+  .showreel {
+    height: auto;
+    padding: 2rem 1.25rem;
+  }
+
+  .showreel .showreel-container {
+    transform: none;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    max-height: 75svh;
+    border-radius: 1rem;
+  }
+
+  .showreel .volume-icon {
+    width: 3.25rem;
+    height: 3.25rem;
+  }
+
   /* No scroll effect on small screens: the reel plays plain. */
   .showreel .showreel-words,
   .showreel .showreel-dim {
     display: none;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 999px) {
+  .showreel {
+    padding: 3rem 1.65rem;
+  }
+
+  .showreel .showreel-container {
+    aspect-ratio: 16 / 10;
   }
 }
