@@ -13,26 +13,32 @@ import { isVideo } from "@/components/CaseStudy/media";
 import OptimizedVideo from "@/components/OptimizedVideo/OptimizedVideo";
 import { optimizeImageUrl } from "@/lib/media-delivery";
 
-// Real stills and reels pulled from the shared studio pool and case-study
-// media, in place of the generic placeholder art that used to live in
-// /public/spotlight - the marquee now previews the actual work.
+// One still per box, every one different - studio shots alongside the case
+// studies (Cafe Srinivasa, Kyomi, Ukiyo Interiors). Listed in box order,
+// four to a row, and ordered so neighbouring boxes never show the same
+// subject or palette. Add a sixteenth-plus entry only alongside a new box.
+const IK = "https://ik.imagekit.io/platedstories/";
 const SPOTLIGHT_MEDIA = [
-  "https://ik.imagekit.io/platedstories/compressed_image.jpeg",
-  "https://ik.imagekit.io/platedstories/34.heic",
-  "https://ik.imagekit.io/platedstories/compressed_image%20(1).jpeg",
-  "https://ik.imagekit.io/platedstories/compressed_image%20(2).jpeg",
-  "https://ik.imagekit.io/platedstories/2.heic",
-  "https://ik.imagekit.io/platedstories/compressed_image.jpeg",
-  "https://ik.imagekit.io/platedstories/34.heic",
-  "https://ik.imagekit.io/platedstories/compressed_image%20(1).jpeg",
-  "https://ik.imagekit.io/platedstories/compressed_image%20(2).jpeg",
-  "https://ik.imagekit.io/platedstories/2.heic",
-  "https://ik.imagekit.io/platedstories/compressed_image.jpeg",
-  "https://ik.imagekit.io/platedstories/34.heic",
-  "https://ik.imagekit.io/platedstories/compressed_image%20(1).jpeg",
-  "https://ik.imagekit.io/platedstories/1.%20Monsoon%20Vibe-compress-video-to-size.mp4?tr=w-1280,q-50",
-  "https://ik.imagekit.io/platedstories/6.%20Cost%20more%20than%20car%20(1).mp4?tr=orig-true",
-  "https://ik.imagekit.io/platedstories/1.%20Monsoon%20Vibe-compress-video-to-size.mp4?tr=w-1280,q-50",
+  // Row 1 - Curation
+  `${IK}compressed_image.jpeg`,
+  `${IK}nthbgrvfec.jpeg`,
+  `${IK}muldosa.jpeg`,
+  `${IK}rtvecwxq.jpeg`,
+  // Row 2 - Direction
+  `${IK}compressed_image%20(1).jpeg`,
+  `${IK}fcv.jpeg`,
+  `${IK}ice2.jpeg`,
+  `${IK}vfecdws.jpeg`,
+  // Row 3 - Shooting
+  `${IK}bissi%20belle.jpeg`,
+  `${IK}brvfecdw.jpeg`,
+  `${IK}tadgola.jpeg`,
+  `${IK}2.heic`,
+  // Row 4 - Editing
+  `${IK}34.heic`,
+  `${IK}pair3.jpeg`,
+  `${IK}kwebw.jpeg`,
+  `${IK}compressed_image%20(2).jpeg`,
 ];
 
 const SpotlightImage = ({ number }) => {

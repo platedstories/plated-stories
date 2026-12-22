@@ -118,9 +118,6 @@ const ClientReviews = () => {
     <div className="client-reviews" ref={clientReviewsContainerRef}>
       {clientReviewsData.map((item, index) => {
         const paragraphs = item.review.split("\n\n");
-        const isLong = item.review.length > 550;
-        const isMedium = !isLong && item.review.length > 320;
-        const sizeClass = isLong ? " is-long" : isMedium ? " is-medium" : "";
 
         return (
           <div
@@ -128,7 +125,7 @@ const ClientReviews = () => {
             key={`${item.clientName}-${item.clientCompany}`}
           >
             <div
-              className={`review-card-container${sizeClass}`}
+              className="review-card-container"
               id={`review-card-${index + 1}`}
             >
               <div className="review-card-content">

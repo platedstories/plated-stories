@@ -5,7 +5,8 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import Copy from "@/components/Copy/Copy";
-import { optimizeImageUrl } from "@/lib/media-delivery";
+import { optimizeImageUrl, optimizeVideoUrl } from "@/lib/media-delivery";
+import { isVideo } from "@/components/CaseStudy/media";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -43,7 +44,24 @@ const FAQS = [
   },
 ];
 
-const IMAGE = "https://ik.imagekit.io/platedstories/masaladosa.jpeg";
+// What the framed box beside the answers cycles through: stills from the
+// case studies that appear nowhere else on the homepage, with two landscape
+// films mixed in. The films are 16:9, so
+// they sit in the 16:10 frame with almost no crop. Reels load from the
+// original file (`tr=orig-true`), as everywhere else on the site.
+const IK = "https://ik.imagekit.io/platedstories/";
+const MEDIA = [
+  { src: `${IK}xcfvbmn.jpeg`, alt: "Scrambled paneer focaccia waffle" },
+  { src: `${IK}yhrtg.jpeg`, alt: "A plated dish shot on orange" },
+  { src: `${IK}Process%20&%20Result-compressed.mp4?tr=orig-true`, alt: "Vora interiors film" },
+  { src: `${IK}dte.jpeg`, alt: "Peach spritz" },
+  { src: `${IK}fgchvjb.jpeg`, alt: "Maharashtrian mezze" },
+  { src: `${IK}6.%20Cost%20more%20than%20car-compressed.mp4?tr=orig-true`, alt: "My Watch Merchant film" },
+  { src: `${IK}rsdgfh.jpeg`, alt: "Habibi bowl" },
+  { src: `${IK}bwds.jpeg`, alt: "Noodles with cocktail-hour bites" },
+];
+const STILL_MS = 3500;
+const VIDEO_MS = 6000;
 const TIME_ZONE = "Asia/Kolkata";
 
 const formatTime = (date) =>
@@ -68,6 +86,114 @@ function LocalTime() {
   }, []);
 
   return <span suppressHydrationWarning>{time || "\u00a0"}</span>;
+}
+
+// The framed box: stacked layers crossfading on a timer - a still holds for
+// STILL_MS, a film plays for VIDEO_MS. It only runs while on screen, only
+// the current and next films are given a source (so eight files are not
+// fetched up front), and with reduced motion it stays on the first frame.
+function FaqMedia() {
+  const boxRef = useRef(null);
+  const videoRefs = useRef({});
+  const [index, setIndex] = useState(0);
+  const [inView, setInView] = useState(false);
+  const [still, setStill] = useState(false);
+
+  useEffect(() => {
+    const box = boxRef.current;
+    if (!box || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting),
+      { threshold: 0.2 }
+    );
+    observer.observe(box);
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setStill(motion.matches);
+    return () => observer.disconnect();
+  }, []);
+
+  const current = MEDIA[index].src;
+  const nextIndex = (index + 1) % MEDIA.length;
+
+  useEffect(() => {
+    if (!inView || still) return;
+    const id = setTimeout(
+      () => setIndex(nextIndex),
+      isVideo(current) ? VIDEO_MS : STILL_MS
+    );
+    return () => clearTimeout(id);
+  }, [inView, still, current, nextIndex]);
+
+  // Only the film on show plays, from its start each time it comes round.
+  useEffect(() => {
+    Object.entries(videoRefs.current).forEach(([src, video]) => {
+      if (!video) return;
+      if (src === current && inView) {
+        video.currentTime = 0;
+        video.play().catch(() => {});
+      } else if (!video.paused) {
+        video.pause();
+      }
+    });
+  }, [current, inView]);
+
+  return (
+    <div className="faq-media" ref={boxRef}>
+      <div className="faq-media-stage">
+        {MEDIA.map((item, i) => {
+          const active = i === index;
+          const className = `faq-media-layer${active ? " is-active" : ""}`;
+          if (isVideo(item.src)) {
+            const load = active || i === nextIndex;
+            return (
+              <video
+                key={item.src}
+                ref={(el) => {
+                  videoRefs.current[item.src] = el;
+                }}
+                className={className}
+                src={load ? optimizeVideoUrl(item.src, 1280) : undefined}
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                aria-label={item.alt}
+                aria-hidden={!active}
+              />
+            );
+          }
+          return (
+            <img
+              key={item.src}
+              className={className}
+              src={optimizeImageUrl(item.src, 900)}
+              alt={active ? item.alt : ""}
+              aria-hidden={!active}
+              loading="lazy"
+              decoding="async"
+            />
+          );
+        })}
+
+        {/* Where the cycle is: one tick per frame, the live one filling. */}
+        <div className="faq-media-ticks" aria-hidden="true">
+          {MEDIA.map((item, i) => (
+            <span
+              key={item.src}
+              className={`faq-media-tick${i === index ? " is-active" : ""}${
+                i < index ? " is-done" : ""
+              }`}
+              style={
+                i === index
+                  ? { "--tick-ms": `${isVideo(item.src) ? VIDEO_MS : STILL_MS}ms` }
+                  : undefined
+              }
+            />
+          ))}
+        </div>
+      </div>
+    </div>
+  );
 }
 
 const FAQ = () => {
@@ -139,14 +265,7 @@ const FAQ = () => {
 
       <div className="faq-body">
         <aside className="faq-aside">
-          <div className="faq-media">
-            <img
-              src={optimizeImageUrl(IMAGE, 900)}
-              alt="Masala dosa plated for a shoot"
-              loading="lazy"
-              decoding="async"
-            />
-          </div>
+          <FaqMedia />
 
           <dl className="faq-facts">
             <div className="faq-fact">

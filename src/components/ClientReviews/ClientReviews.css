@@ -9,10 +9,11 @@
   background-color: var(--base-100);
   padding-bottom: 2rem;
 
-  /* Every space inside a card - its padding, the gap under the quote, the
-     gap between the two credit lines - is a multiple of the quote's own type
-     size, so the card's proportions hold at any viewport instead of the type
-     scaling while fixed rem gaps stay put. */
+  /* One quote size for every review, whatever its length, so the cards read
+     as a set. Every space inside a card - its padding, the gap under the
+     quote, the gap between the two credit lines - is a multiple of it, so the
+     card's proportions hold at any viewport. Sized so the longest review
+     still fits the desktop stage on a short laptop screen. */
   --quote-size: var(--fs-lg);
 }
 
@@ -69,24 +70,6 @@
   gap: calc(var(--quote-size) * 0.65);
 }
 
-.client-reviews .review-card-container.is-medium {
-  --quote-size: clamp(1.0625rem, 0.92rem + 0.55vw, 1.5rem);
-}
-
-.client-reviews .review-card-container.is-long {
-  --quote-size: clamp(0.9375rem, 0.85rem + 0.3vw, 1.15rem);
-}
-
-.client-reviews .review-card-container.is-long .review-card-text {
-  font-family: var(--font-primary);
-  font-size: var(--quote-size);
-  font-weight: 500;
-  text-transform: none;
-  line-height: 1.4;
-  letter-spacing: 0;
-  overflow-wrap: break-word;
-}
-
 .client-reviews .review-card-client-info {
   display: flex;
   flex-direction: column;
@@ -140,11 +123,6 @@
 }
 
 @media (min-width: 1000px) {
-  /* The stacked cards are a showcase: the quote steps up to the 2x size. */
-  .client-reviews {
-    --quote-size: var(--fs-xl);
-  }
-
   /* One viewport-tall stage. The cards are stacked on top of each other
      inside it and the pinned timeline slides each one up over the last, so
      the section owns exactly one screen of layout no matter how many
@@ -170,25 +148,11 @@
      because the height follows the text the card grows taller to match. That
      portrait-ish proportion is the point - a full-width card reads as a
      banner, not as something someone said. */
+  /* One width for every card, so only the height changes with the review. */
   .client-reviews .review-card-container {
-    width: min(50rem, 90%);
+    width: min(38rem, 90%);
     max-height: 86%;
-    overflow: hidden;
-    will-change: transform;
-  }
-
-  .client-reviews .review-card-container.is-medium {
-    width: min(56rem, 92%);
-    --quote-size: clamp(1.125rem, 0.9rem + 0.72vw, 1.75rem);
-  }
-
-  .client-reviews .review-card-container.is-long {
-    width: min(60rem, 92%);
-    --quote-size: clamp(0.95rem, 0.82rem + 0.42vw, 1.25rem);
     overflow-y: auto;
-  }
-
-  .client-reviews .review-card-container.is-long .review-card-text {
-    line-height: 1.38;
+    will-change: transform;
   }
 }

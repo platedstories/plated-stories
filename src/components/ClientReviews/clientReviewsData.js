@@ -1,13 +1,6 @@
 export const clientReviewsData = [
   {
     review:
-      "Aayush responded to my hiring post for a photographer when he was just starting out work. I often think of the day I thought of giving him a chance - I didn't know it then but it changed the entire trajectory of my business.\n\nIn the 2 years that we've worked together now, I've seen him evolve from a young budding stylist to a much more confident photographer who knows exactly what he brings to the table. Apart from his creativity and skill with the camera, he's also one of the most sincere and disciplined professionals I know and that naturally propels him towards success in all that he does.\n\nHis tenacity and commitment at his age is admirable and I wish to see him grow by leaps and bounds in all his endeavours - which I know he will.",
-    clientName: "Pooja Ganeriwala",
-    clientCompany: "Founder · Love & Flour by Pooja",
-    brandName: "Love & Flour by Pooja",
-  },
-  {
-    review:
       "Working with Plated Stories has been an absolute pleasure. They have an incredible eye for capturing moments naturally and turning them into beautiful visual stories. The entire experience is always smooth, fun and stress free. I would highly recommend them to anyone looking for videography.",
     clientName: "Khushi Bafna",
     clientCompany: "Founder · Baftic",
