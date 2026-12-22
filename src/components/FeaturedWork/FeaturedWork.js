@@ -1,12 +1,13 @@
 "use client";
 import "./FeaturedWork.css";
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { workCategories } from "@/app/work/workCategories.js";
 import { useViewTransition } from "@/hooks/useViewTransition";
 import { optimizeImageUrl } from "@/lib/media-delivery";
+import { isVideo } from "@/components/CaseStudy/media";
 import Button from "@/components/Button/Button";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
@@ -18,7 +19,9 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
 // isn't there any more.
 const FEATURED_SLUGS = [
   "cafe-srinivasa",
-  "home-bakers",
+  // Home Bakers has no shot media of its own yet (its page runs on studio
+  // placeholders), so Maison Faux - real reels - takes its slot.
+  "maison-faux",
   "hive-cafe",
   "cafe-toh",
   "dine-and-discover",
@@ -32,6 +35,124 @@ const ALL_PROJECTS = workCategories.flatMap((category) =>
 const FEATURED = FEATURED_SLUGS.map((slug) =>
   ALL_PROJECTS.find((project) => project.slug === slug)
 ).filter(Boolean);
+
+// What each card rotates through: the project's own stills and reels only.
+// Reel-frame thumbnails ("ik-thumbnail") are dropped - ImageKit's video
+// quota currently refuses most of them - and so are the shared studio
+// placeholders a project without stills of its own falls back to.
+const STUDIO_PLACEHOLDERS = /compressed_image(%20\(\d\))?\.jpeg|\/(2|34)\.heic/;
+const MAX_ITEMS = 6;
+
+// Videos play the original file: ImageKit's transform quota is used up, and
+// a transformed URL it hasn't cached already comes back 403.
+const playable = (src) => `${src.split("?")[0]}?tr=orig-true`;
+
+const cardMedia = (project) => {
+  const stills = (project.images ?? []).filter(
+    (src) => !src.includes("ik-thumbnail") && !STUDIO_PLACEHOLDERS.test(src)
+  );
+  const reels = [
+    ...new Set(
+      [project.heroVideo, ...(project.videos ?? [])].filter(Boolean).map(playable)
+    ),
+  ];
+  // Two stills, then a reel, so a card never sits on video for long.
+  const items = [];
+  let s = 0;
+  let r = 0;
+  while (items.length < MAX_ITEMS && (s < stills.length || r < reels.length)) {
+    if (s < stills.length) items.push(stills[s++]);
+    if (items.length < MAX_ITEMS && s < stills.length && s % 2 === 1) items.push(stills[s++]);
+    if (items.length < MAX_ITEMS && r < reels.length) items.push(reels[r++]);
+  }
+  return items;
+};
+
+// How long each card holds a frame. Neighbouring boxes are offset by half
+// of it, so the grid changes one box at a time, alternating.
+const HOLD_MS = 6000;
+
+const RotatingMedia = ({ items, name, offset }) => {
+  const stageRef = useRef(null);
+  const [current, setCurrent] = useState(0);
+  const [prev, setPrev] = useState(-1);
+  const [inView, setInView] = useState(false);
+  const [still, setStill] = useState(false);
+
+  useEffect(() => {
+    setStill(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    const el = stageRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), {
+      rootMargin: "100px 0px",
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!inView || still || items.length < 2) return;
+    let interval;
+    const advance = () =>
+      setCurrent((c) => {
+        setPrev(c);
+        return (c + 1) % items.length;
+      });
+    const start = setTimeout(() => {
+      advance();
+      interval = setInterval(advance, HOLD_MS);
+    }, HOLD_MS / 2 + offset);
+    return () => {
+      clearTimeout(start);
+      clearInterval(interval);
+    };
+  }, [inView, still, items.length, offset]);
+
+  // Play the reel on screen, pause the rest.
+  useEffect(() => {
+    stageRef.current?.querySelectorAll("video").forEach((video) => {
+      const active = Number(video.dataset.index) === current && inView;
+      if (active) {
+        video.currentTime = 0;
+        video.play().catch(() => {});
+      } else video.pause();
+    });
+  }, [current, inView]);
+
+  const next = (current + 1) % items.length;
+
+  return (
+    <div className="featured-work-media" ref={stageRef}>
+      {items.map((src, i) => {
+        // Only the frame on screen, the one fading out and the one coming
+        // next are given a source; the rest stay empty until their turn.
+        const load = i === current || i === prev || i === next;
+        const className = `featured-work-media-layer${i === current ? " is-active" : ""}`;
+        return isVideo(src) ? (
+          <video
+            key={src}
+            className={className}
+            data-index={i}
+            src={load ? src : undefined}
+            muted
+            loop
+            playsInline
+            preload={load ? "auto" : "none"}
+            aria-hidden={i !== current}
+          />
+        ) : (
+          <img
+            key={src}
+            className={className}
+            src={load ? optimizeImageUrl(src, 1200) : undefined}
+            alt={i === current ? name : ""}
+            decoding="async"
+          />
+        );
+      })}
+    </div>
+  );
+};
 
 const ROWS = FEATURED.reduce((rows, project, i) => {
   if (i % 2 === 0) rows.push([project]);
@@ -88,7 +209,7 @@ export default function FeaturedWork() {
     <div className="featured-work-list" ref={featuredWorkContainerRef}>
       {ROWS.map((row, rowIndex) => (
         <div className="row" key={rowIndex}>
-          {row.map((project) => (
+          {row.map((project, colIndex) => (
             <div className="featured-work-item" key={project.slug}>
               <a
                 href={project.href}
@@ -100,11 +221,12 @@ export default function FeaturedWork() {
                     <h3>{project.name}</h3>
                     <p className="sm">{project.category}</p>
                   </div>
-                  <img
-                    src={optimizeImageUrl(project.images[0], 1200)}
-                    alt={project.name}
-                    loading="lazy"
-                    decoding="async"
+                  <RotatingMedia
+                    items={cardMedia(project)}
+                    name={project.name}
+                    // Left boxes, then right boxes: alternate columns change
+                    // half a beat apart, and each row a little later again.
+                    offset={(colIndex % 2) * (HOLD_MS / 2) + rowIndex * 400}
                   />
                 </div>
               </a>
