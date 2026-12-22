@@ -174,23 +174,6 @@ function FaqMedia() {
             />
           );
         })}
-
-        {/* Where the cycle is: one tick per frame, the live one filling. */}
-        <div className="faq-media-ticks" aria-hidden="true">
-          {MEDIA.map((item, i) => (
-            <span
-              key={item.src}
-              className={`faq-media-tick${i === index ? " is-active" : ""}${
-                i < index ? " is-done" : ""
-              }`}
-              style={
-                i === index
-                  ? { "--tick-ms": `${isVideo(item.src) ? VIDEO_MS : STILL_MS}ms` }
-                  : undefined
-              }
-            />
-          ))}
-        </div>
       </div>
     </div>
   );

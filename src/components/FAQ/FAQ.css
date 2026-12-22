@@ -111,50 +111,6 @@
   transform: scale(1);
 }
 
-/* Progress: one short bar per frame along the bottom edge; the live one
-   fills over that frame's own duration. */
-.faq-media-ticks {
-  position: absolute;
-  left: 0.75rem;
-  right: 0.75rem;
-  bottom: 0.75rem;
-  display: flex;
-  gap: 0.3rem;
-  pointer-events: none;
-}
-
-.faq-media-tick {
-  position: relative;
-  flex: 1;
-  height: 2px;
-  border-radius: 2px;
-  background-color: rgb(255 255 255 / 0.35);
-  overflow: hidden;
-}
-
-.faq-media-tick::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-color: #fff;
-  transform: scaleX(0);
-  transform-origin: left;
-}
-
-.faq-media-tick.is-done::after {
-  transform: scaleX(1);
-}
-
-.faq-media-tick.is-active::after {
-  animation: faq-tick var(--tick-ms, 3500ms) linear forwards;
-}
-
-@keyframes faq-tick {
-  to {
-    transform: scaleX(1);
-  }
-}
-
 .faq-facts {
   margin-top: 1.5rem;
 }
@@ -371,10 +327,6 @@
   .faq-media-layer {
     transition: none;
     transform: none;
-  }
-
-  .faq-media-ticks {
-    display: none;
   }
 
   .faq-panel,
